@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "DuckDuckGo → Start Redirect",
+  "version": "1.0.0",
+  "description": "Redirects duckduckgo.com (and www) to start.duckduckgo.com, preserving your path and query — useful for a clean, cookie-fresh search origin.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["declarativeNetRequest", "webNavigation", "tabs"],
+  "host_permissions": [
+    "*://duckduckgo.com/*",
+    "*://www.duckduckgo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module",
+    "scripts": ["background.js"]
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ddg_to_start",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DuckDuckGo → Start",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ddg-start-redirect@smolkapps",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+web-ext.zip
+*.log
+.DS_Store
+coverage/
+src/rules.json
+.vite/
