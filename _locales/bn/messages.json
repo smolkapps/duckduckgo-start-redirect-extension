@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "DuckDuckGo → Start রিডাইরেক্ট",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "পাথ, সার্চ কোয়েরি ও URL অংশ অক্ষুণ্ণ রেখে duckduckgo.com ও www.duckduckgo.com-কে start.duckduckgo.com-এ পাঠায়।",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "সক্রিয়। DuckDuckGo ভিজিট রিডাইরেক্ট হচ্ছে।",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "এই ট্যাবটি DuckDuckGo-তে আছে — রিডাইরেক্ট হচ্ছে…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "রিডাইরেক্ট নিয়ম",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "$APEX_HOST$ এবং $WWW_HOST$-কে $TARGET_HOST$-এ রিডাইরেক্ট করে। পাথ ও কোয়েরি অক্ষুণ্ণ থাকে।",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

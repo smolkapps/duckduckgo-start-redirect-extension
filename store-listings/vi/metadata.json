@@ -1,0 +1,8 @@
+{
+  "locale": "vi",
+  "name": "Chuyển hướng DuckDuckGo → Start",
+  "summary": "Chuyển hướng duckduckgo.com và www.duckduckgo.com sang start.duckduckgo.com, giữ nguyên đường dẫn, truy vấn và đoạn hash.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

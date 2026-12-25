@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "DuckDuckGo → Start ಮರುನಿರ್ದೇಶನ",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ಪಾಥ್, ಹುಡುಕಾಟ ಪ್ರಶ್ನೆ ಮತ್ತು URL ಭಾಗವನ್ನು ಉಳಿಸಿ duckduckgo.com ಹಾಗೂ www.duckduckgo.com ಅನ್ನು start.duckduckgo.com ಗೆ ಕಳುಹಿಸುತ್ತದೆ.",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "ಸಕ್ರಿಯ. DuckDuckGo ಭೇಟಿಗಳನ್ನು ಮರುನಿರ್ದೇಶಿಸಲಾಗುತ್ತಿದೆ.",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "ಈ ಟ್ಯಾಬ್ DuckDuckGo ನಲ್ಲಿದೆ — ಮರುನಿರ್ದೇಶಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "ಮರುನಿರ್ದೇಶನ ನಿಯಮ",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "$APEX_HOST$ ಮತ್ತು $WWW_HOST$ ಅನ್ನು $TARGET_HOST$ ಗೆ ಮರುನಿರ್ದೇಶಿಸುತ್ತದೆ. ಪಾಥ್ ಮತ್ತು ಪ್ರಶ್ನೆ ಉಳಿಯುತ್ತವೆ.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

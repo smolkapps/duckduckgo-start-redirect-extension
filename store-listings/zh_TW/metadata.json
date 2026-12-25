@@ -1,0 +1,8 @@
+{
+  "locale": "zh_TW",
+  "name": "DuckDuckGo → Start 重新導向",
+  "summary": "將 duckduckgo.com 與 www.duckduckgo.com 自動重新導向至 start.duckduckgo.com，完整保留路徑、搜尋參數與 URL 片段。",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

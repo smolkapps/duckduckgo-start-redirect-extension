@@ -1,0 +1,8 @@
+{
+  "locale": "hr",
+  "name": "Preusmjeravanje DuckDuckGo → Start",
+  "summary": "Preusmjerava duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com uz očuvanje putanje, upita i URL fragmenta.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

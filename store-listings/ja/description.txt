@@ -1,0 +1,14 @@
+DuckDuckGo → Start リダイレクトは、URL のパス・検索クエリ・ハッシュフラグメントをそのまま維持しながら、duckduckgo.com および www.duckduckgo.com へのアクセスを自動的に start.duckduckgo.com へ転送する拡張機能です。
+
+start.duckduckgo.com を使う理由
+start.duckduckgo.com は duckduckgo.com とは別のオリジンとして動作するため、Cookie をクリーンに保った検索開始ページとして利用されています。アドレスバーを手動で書き換えたり専用ブックマークを用意したりしなくても、通常どおり検索するだけで start.duckduckgo.com が開きます。
+
+仕組み
+• ネットワーク層でのリダイレクト（declarativeNetRequest）：ページ読み込み前にメインフレームのリクエストを書き換えるため、画面のちらつきがなく、「戻る」ボタンの履歴も重複しません。
+• ナビゲーション時のフォールバック（webNavigation.onBeforeNavigate）：静的ルールを通らない遷移でも、Chrome と Firefox の双方で同じ厳密なホスト判定を実行します。
+• 完全一致によるホスト判定：対象は duckduckgo.com と www.duckduckgo.com のみです。start. / html. / lite. / links. などのサブドメインや iframe 内には影響しません。
+• HTTPS への自動アップグレード：http:// でのアクセスも https://start.duckduckgo.com へ安全に転送します。
+
+プライバシーと権限
+• データ収集なし、アクセス解析なし、外部サーバーへの通信も一切ありません。
+• 要求する権限はすべてブラウザ内部でのリダイレクト処理およびポップアップでの状態表示にのみ使用されます。

@@ -1,0 +1,14 @@
+DuckDuckGo → Start -ohjaus siirtää käynnit osoitteista duckduckgo.com ja www.duckduckgo.com automaattisesti osoitteeseen start.duckduckgo.com säilyttäen URL-polun, hakuparametrit ja tunnisteosan ennallaan.
+
+Miksi start.duckduckgo.com?
+start.duckduckgo.com on erillinen DuckDuckGo-alkuperä (origin), jota käytetään puhtaaseen, evästeettömämpään aloitushakuun. Osoitepalkkia ei tarvitse muokata käsin eikä erillisiä kirjanmerkkejä ylläpitää: jokainen duckduckgo.com-haku avautuu suoraan osoitteessa start.duckduckgo.com.
+
+Toimintaperiaate
+• Verkkotason ohjaus (declarativeNetRequest): Muuttaa pääkehyksen pyynnön ennen kuin duckduckgo.com latautuu – ilman sivun välähdystä tai ylimääräistä Takaisin-painikkeen merkintää.
+• Navigoinnin varmistus (webNavigation.onBeforeNavigate): Suorittaa saman tarkan verkkotunnustarkistuksen Chromessa ja Firefoxissa, jos siirtymä ohittaa staattisen säännön.
+• Tarkka verkkotunnusrajaus: Vain duckduckgo.com ja www.duckduckgo.com ohjataan. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com sekä upotetut kehykset jätetään ennalleen.
+• HTTPS-päivitys: Salaamattomat http://-pyynnöt päivitetään osoitteeseen https://start.duckduckgo.com.
+
+Tietosuoja ja käyttöoikeudet
+• Ei tiedonkeruuta, ei analytiikkaa eikä ulkoisia verkkopyyntöjä.
+• Käyttöoikeuksia tarvitaan ainoastaan selaimen sisäiseen uudelleenohjaukseen ja välilehden tilan näyttämiseen ponnahdusikkunassa.

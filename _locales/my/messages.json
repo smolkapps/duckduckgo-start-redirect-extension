@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "DuckDuckGo → Start လမ်းကြောင်းလွှဲ",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "duckduckgo.com နှင့် www.duckduckgo.com ကို လမ်းကြောင်းနှင့် ရှာဖွေမှုမပျက်ဘဲ start.duckduckgo.com သို့ လွှဲပေးသည်။",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "ဖွင့်ထားသည်။ DuckDuckGo အဝင်များကို လမ်းကြောင်းလွှဲပေးနေသည်။",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "ဤတက်ဘ်သည် DuckDuckGo တွင်ရှိနေသည် — လွှဲပေးနေသည်…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "လမ်းကြောင်းလွှဲမှု သတ်မှတ်ချက်",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "$APEX_HOST$ နှင့် $WWW_HOST$ တို့ကို $TARGET_HOST$ သို့ လွှဲပေးသည်။ လမ်းကြောင်းနှင့် ရှာဖွေမှုစာသား မပျက်ပါ။",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

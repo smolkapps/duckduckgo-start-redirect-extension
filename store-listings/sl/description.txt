@@ -1,0 +1,14 @@
+Preusmeritev DuckDuckGo → Start samodejno preusmeri obiske z naslovov duckduckgo.com in www.duckduckgo.com na start.duckduckgo.com, pri čemer ohrani pot URL-ja, iskalne parametre in fragment nespremenjene.
+
+Zakaj start.duckduckgo.com?
+start.duckduckgo.com je ločen izvor (origin) iskalnika DuckDuckGo, ki ga uporabniki pogosto izberejo za začetek iskanja s svežim stanjem piškotkov. Namesto ročnega popravljanja naslovne vrstice ali uporabe posebnih zaznamkov se vsako iskanje na duckduckgo.com odpre neposredno na start.duckduckgo.com.
+
+Kako deluje
+• Preusmeritev na omrežni ravni (declarativeNetRequest): Prepiše zahtevo glavnega okvirja, še preden se duckduckgo.com naloži – brez utripanja strani in brez podvojenih vnosov v zgodovini gumba Nazaj.
+• Navigacijska varovalka (webNavigation.onBeforeNavigate): Izvede enako natančno preverjanje gostitelja v brskalnikih Chrome in Firefox, če prehod zaobide statično pravilo.
+• Natančno ujemanje gostitelja: Preusmerita se samo duckduckgo.com in www.duckduckgo.com. Poddomene start., html., lite., links. ter vdelani okvirji ostanejo nedotaknjeni.
+• Nadgradnja na HTTPS: Zahteve prek http:// se samodejno nadgradijo na https://start.duckduckgo.com.
+
+Zasebnost in dovoljenja
+• Brez zbiranja podatkov, brez telemetrije in brez zunanjih omrežnih klicev.
+• Dovoljenja se uporabljajo izključno lokalno v brskalniku za izvedbo preusmeritve in prikaz stanja v pojavnem oknu.

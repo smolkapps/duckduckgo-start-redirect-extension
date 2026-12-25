@@ -1,0 +1,8 @@
+{
+  "locale": "ml",
+  "name": "DuckDuckGo → Start റീഡയറക്ട്",
+  "summary": "duckduckgo.com, www.duckduckgo.com എന്നിവ പാത്തും ക്വറിയും നിലനിർത്തി start.duckduckgo.com-ലേക്ക് റീഡയറക്ട് ചെയ്യുന്നു.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

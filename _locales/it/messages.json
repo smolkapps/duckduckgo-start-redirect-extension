@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "Reindirizzamento DuckDuckGo → Start",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "Reindirizza duckduckgo.com e www.duckduckgo.com a start.duckduckgo.com mantenendo percorso, query di ricerca e frammento.",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "Attivo. Le visite a DuckDuckGo vengono reindirizzate.",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "Questa scheda è su DuckDuckGo — reindirizzamento…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "Mappatura di reindirizzamento",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "Reindirizza $APEX_HOST$ e $WWW_HOST$ a $TARGET_HOST$. Percorso e query vengono mantenuti.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

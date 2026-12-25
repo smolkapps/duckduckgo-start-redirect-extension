@@ -1,0 +1,8 @@
+{
+  "locale": "ro",
+  "name": "Redirecționare DuckDuckGo → Start",
+  "summary": "Redirecționează duckduckgo.com și www.duckduckgo.com către start.duckduckgo.com, păstrând calea, căutarea și fragmentul URL.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

@@ -1,0 +1,14 @@
+Redirection DuckDuckGo → Start achemine automatiquement les visites de duckduckgo.com et www.duckduckgo.com vers start.duckduckgo.com tout en préservant le chemin, les paramètres de recherche et le fragment d’URL.
+
+Pourquoi start.duckduckgo.com ?
+start.duckduckgo.com constitue une origine distincte de DuckDuckGo, appréciée pour lancer ses recherches depuis une origine propre côté cookies. Plus besoin de modifier la barre d’adresse à la main ni d’utiliser un favori dédié : chaque recherche sur duckduckgo.com s’ouvre directement sur start.duckduckgo.com.
+
+Fonctionnement
+• Redirection réseau (declarativeNetRequest) : Réécrit la requête de cadre principal avant le chargement de duckduckgo.com, sans flash visuel ni entrée supplémentaire dans l’historique du bouton Précédent.
+• Relais de navigation (webNavigation.onBeforeNavigate) : Exécute la même logique exacte sur Chrome et Firefox lorsqu’une navigation échappe aux règles statiques.
+• Filtrage strict du nom d’hôte : Seuls duckduckgo.com et www.duckduckgo.com sont redirigés. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com et les cadres intégrés restent intacts.
+• Passage automatique en HTTPS : Les adresses en http:// basculent vers https://start.duckduckgo.com.
+
+Confidentialité et autorisations
+• Aucune collecte de données, aucune télémétrie et aucun appel réseau externe.
+• Les autorisations servent uniquement en local dans votre navigateur pour effectuer la redirection et afficher l’état dans la fenêtre contextuelle.

@@ -1,0 +1,14 @@
+Přesměrování DuckDuckGo → Start automaticky převádí návštěvy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com při plném zachování cesty URL, vyhledávacích parametrů i fragmentu adresy.
+
+Proč start.duckduckgo.com?
+start.duckduckgo.com funguje jako samostatný origin DuckDuckGo, který uživatelé využívají pro čisté vyhledávání bez starých cookies. Nemusíte ručně upravovat adresní řádek ani udržovat speciální záložky – každé hledání na duckduckgo.com se rovnou otevře na start.duckduckgo.com.
+
+Jak rozšíření funguje
+• Síťové přesměrování (declarativeNetRequest): Přepíše požadavek hlavního rámce ještě před načtením duckduckgo.com, bez probliknutí stránky a bez duplicitní položky v historii tlačítka Zpět.
+• Záložní zachycení navigace (webNavigation.onBeforeNavigate): Používá totožnou kontrolu domény v prohlížečích Chrome i Firefox, pokud přechod obejde statické pravidlo.
+• Přesná shoda domény: Přepisuje výhradně duckduckgo.com a www.duckduckgo.com. Subdomény start., html., lite., links. i vnořené rámce zůstávají beze změny.
+• Přechod na HTTPS: Nešifrované požadavky http:// se automaticky převádějí na https://start.duckduckgo.com.
+
+Soukromí a oprávnění
+• Žádný sběr dat, žádná analytika a žádné vlastní síťové požadavky.
+• Oprávnění slouží pouze lokálně v prohlížeči k provedení přesměrování a zobrazení stavu karty ve vyskakovacím okně.

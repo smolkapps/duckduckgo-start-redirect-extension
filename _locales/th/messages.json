@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "เปลี่ยนเส้นทาง DuckDuckGo → Start",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "เปลี่ยนเส้นทาง duckduckgo.com และ www.duckduckgo.com ไปยัง start.duckduckgo.com โดยคงพาธ คำค้นหา และส่วนท้าย URL เดิมไว้",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "ทำงานอยู่ การเข้าชม DuckDuckGo จะถูกเปลี่ยนเส้นทาง",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "แท็บนี้อยู่บน DuckDuckGo — กำลังเปลี่ยนเส้นทาง…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "รูปแบบการเปลี่ยนเส้นทาง",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "เปลี่ยนเส้นทาง $APEX_HOST$ และ $WWW_HOST$ ไปยัง $TARGET_HOST$ โดยคงพาธและคำค้นหาไว้ครบถ้วน",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

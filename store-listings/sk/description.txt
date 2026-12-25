@@ -1,0 +1,14 @@
+Presmerovanie DuckDuckGo → Start automaticky smeruje návštevy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com, pričom zachováva cestu URL, vyhľadávacie parametre aj fragment adresy.
+
+Prečo start.duckduckgo.com?
+start.duckduckgo.com predstavuje samostatný origin vyhľadávača DuckDuckGo, obľúbený na vyhľadávanie s čistým stavom súborov cookie. Namiesto ručného prepisovania panela s adresou alebo udržiavania vlastných záložiek sa každé hľadanie na duckduckgo.com otvorí priamo na start.duckduckgo.com.
+
+Ako to funguje
+• Presmerovanie na sieťovej vrstve (declarativeNetRequest): Prepíše požiadavku hlavného rámca ešte pred načítaním duckduckgo.com – bez prebliknutia stránky a bez zbytočných záznamov v histórii tlačidla Späť.
+• Záložná kontrola navigácie (webNavigation.onBeforeNavigate): Uplatňuje rovnakú presnú kontrolu domény v prehliadačoch Chrome a Firefox, ak navigácia obíde statické pravidlo.
+• Presná zhoda hostiteľa: Menia sa iba domény duckduckgo.com a www.duckduckgo.com. Subdomény start., html., lite., links. a vnútorné rámce zostávajú nedotknuté.
+• Prechod na HTTPS: Požiadavky cez http:// sa automaticky prepnú na https://start.duckduckgo.com.
+
+Súkromie a povolenia
+• Žiadny zber údajov, žiadna telemetria a žiadne externé sieťové pripojenia.
+• Povolenia sa využívajú iba lokálne v prehliadači na vykonanie presmerovania a zobrazenie stavu karty.

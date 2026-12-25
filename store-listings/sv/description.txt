@@ -1,0 +1,14 @@
+DuckDuckGo → Start Omdirigering skickar automatiskt besök från duckduckgo.com och www.duckduckgo.com vidare till start.duckduckgo.com medan URL-sökväg, sökparametrar och fragment behålls oförändrade.
+
+Varför start.duckduckgo.com?
+start.duckduckgo.com är ett separat ursprung (origin) hos DuckDuckGo som ofta används för en ren söksida utan gamla kakor. Du slipper ändra adressfältet manuellt eller hålla reda på extra bokmärken – varje sökning på duckduckgo.com öppnas direkt på start.duckduckgo.com.
+
+Så fungerar det
+• Omdirigering på nätverksnivå (declarativeNetRequest): Skriver om huvudförfrågan innan duckduckgo.com laddas, utan sidblink och utan extra steg i Bakåt-historiken.
+• Navigeringsreserv (webNavigation.onBeforeNavigate): Kör exakt samma värdmatchning i Chrome och Firefox om en navigering går förbi den statiska regeln.
+• Exakt värdnamnskontroll: Endast duckduckgo.com och www.duckduckgo.com skrivs om. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com och underordnade ramar lämnas orörda.
+• HTTPS-uppgradering: Anrop via http:// uppgraderas alltid till https://start.duckduckgo.com.
+
+Integritet och behörigheter
+• Ingen datainsamling, ingen telemetri och inga externa nätverksanrop.
+• Behörigheterna används enbart lokalt i webbläsaren för att utföra omdirigeringen och visa status i verktygsfältets popup.

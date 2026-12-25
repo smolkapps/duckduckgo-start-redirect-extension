@@ -1,0 +1,8 @@
+{
+  "locale": "id",
+  "name": "Pengalih DuckDuckGo → Start",
+  "summary": "Mengalihkan duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com dengan tetap menjaga path, kueri, dan fragmen URL.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

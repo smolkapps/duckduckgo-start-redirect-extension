@@ -1,0 +1,8 @@
+{
+  "locale": "te",
+  "name": "DuckDuckGo → Start దారిమళ్లింపు",
+  "summary": "పాత్, శోధన ప్రశ్న, URL భాగాన్ని అలాగే ఉంచి duckduckgo.com మరియు www.duckduckgo.com ను start.duckduckgo.com కు మళ్లిస్తుంది.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

@@ -1,0 +1,14 @@
+DuckDuckGo → Start 重定向可将针对 duckduckgo.com 和 www.duckduckgo.com 的访问自动跳转至 start.duckduckgo.com，同时完整保留 URL 路径、搜索参数与哈希片段。
+
+为什么使用 start.duckduckgo.com？
+start.duckduckgo.com 是独立于 duckduckgo.com 的单独源（origin），常用于保持干净、清爽 Cookie 状态的搜索入口。无需手动修改地址栏或维护额外书签，从地址栏发起的每一次 DuckDuckGo 搜索都会直接打开 start.duckduckgo.com。
+
+工作原理
+• 网络层重定向（declarativeNetRequest）：在页面加载前直接改写主框架请求，无页面闪烁，也不会在“后退”按钮历史中留下多余记录。
+• 导航兜底机制（webNavigation.onBeforeNavigate）：当个别跳转未触发静态规则时，在 Chrome 与 Firefox 中执行完全一致的精确域名匹配。
+• 精确主机匹配：仅改写 duckduckgo.com 与 www.duckduckgo.com；start.、html.、lite.、links. 等功能子域名以及内嵌框架均不受影响。
+• 自动升级 HTTPS：所有 http:// 请求均直接升级为 https://start.duckduckgo.com。
+
+隐私与权限
+• 零数据收集、零统计遥测、无任何外部网络请求。
+• 所需权限仅在浏览器本地用于执行域名重定向及在工具栏弹窗中显示当前标签页状态。

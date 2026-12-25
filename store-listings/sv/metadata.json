@@ -1,0 +1,8 @@
+{
+  "locale": "sv",
+  "name": "DuckDuckGo → Start Omdirigering",
+  "summary": "Omdirigerar duckduckgo.com och www.duckduckgo.com till start.duckduckgo.com och bevarar sökväg, sökfråga och URL-fragment.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

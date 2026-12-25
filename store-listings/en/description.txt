@@ -1,0 +1,14 @@
+DuckDuckGo → Start Redirect automatically sends visits from duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com while keeping your URL path, search query, parameters, and hash fragment intact.
+
+Why start.duckduckgo.com?
+start.duckduckgo.com is a separate DuckDuckGo origin often preferred for a clean, cookie-fresh search page. Instead of editing the address bar by hand or maintaining a custom bookmark, any search or link targeting duckduckgo.com lands directly on start.duckduckgo.com.
+
+How it works
+• Network-layer redirect (declarativeNetRequest): Rewrites main-frame requests before duckduckgo.com loads, avoiding page flashes and extra Back-button history entries.
+• Navigation fallback (webNavigation.onBeforeNavigate): Applies the same exact-host rewrite logic across Chrome and Firefox if a navigation bypasses static rules.
+• Exact host matching: Only duckduckgo.com and www.duckduckgo.com are rewritten. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com, and subframes are left untouched.
+• HTTPS upgrade: Plain http:// requests to DuckDuckGo are upgraded to https://start.duckduckgo.com.
+
+Privacy and permissions
+• Zero data collection, zero analytics, and no external network requests.
+• Permissions (declarativeNetRequest, webNavigation, tabs, and host access for duckduckgo.com) are used strictly inside your browser to perform the redirect and show current tab status in the toolbar popup.

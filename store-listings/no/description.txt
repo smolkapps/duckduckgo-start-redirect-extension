@@ -1,0 +1,14 @@
+DuckDuckGo → Start Videresending sender automatisk besøk fra duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com, samtidig som URL-sti, søkeparametere og fragment bevares uendret.
+
+Hvorfor start.duckduckgo.com?
+start.duckduckgo.com er et eget DuckDuckGo-origin som ofte brukes for en ren og informasjonskapsel-frisk søkeside. Du slipper å endre adressefeltet manuelt eller vedlikeholde egne bokmerker – hvert søk via duckduckgo.com åpnes rett på start.duckduckgo.com.
+
+Slik fungerer utvidelsen
+• Videresending på nettverksnivå (declarativeNetRequest): Skriver om forespørselen før duckduckgo.com lastes inn, uten sideblink og uten ekstra oppføringer i Tilbake-knappens historikk.
+• Navigasjonsreserve (webNavigation.onBeforeNavigate): Kjører nøyaktig samme vertssjekk i Chrome og Firefox dersom en navigering ikke fanges av den statiske regelen.
+• Nøyaktig vertsmatch: Kun duckduckgo.com og www.duckduckgo.com skrives om. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com og underordnede rammer berøres ikke.
+• HTTPS-oppgradering: Okrypterte http://-oppslag oppgraderes til https://start.duckduckgo.com.
+
+Personvern og tillatelser
+• Ingen datainnsamling, ingen analyse og ingen egne nettverkskall.
+• Tillatelsene brukes kun lokalt i nettleseren for å utføre videresendingen og vise status i verktøylinjen.

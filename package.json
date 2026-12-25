@@ -11,7 +11,9 @@
     "build": "npm run gen:rules && vite build && tsx scripts/postbuild.ts",
     "zip": "tsx scripts/zip.ts",
     "package": "npm run build && npm run zip",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:i18n",
+    "test:unit": "vitest run",
+    "test:i18n": "python3 -m unittest discover -s tests -v",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },

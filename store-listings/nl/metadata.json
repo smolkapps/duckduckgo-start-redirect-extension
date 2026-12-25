@@ -1,0 +1,8 @@
+{
+  "locale": "nl",
+  "name": "DuckDuckGo → Start Doorsturing",
+  "summary": "Stuurt duckduckgo.com en www.duckduckgo.com door naar start.duckduckgo.com met behoud van pad, zoekopdracht en URL-fragment.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

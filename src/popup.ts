@@ -4,23 +4,51 @@
  * landed on a rewritable host with the redirect disabled. Purely cosmetic — the
  * real work is done by DNR + the background fallback.
  */
-import { isRewritableHost, rewriteUrl } from "./rewrite.js";
+import {
+  applyDocumentLocale,
+  getMessage,
+  renderCodeInterpolatedMessage,
+} from "./i18n.js";
+import {
+  SOURCE_HOSTS,
+  TARGET_HOST,
+  isRewritableHost,
+  rewriteUrl,
+} from "./rewrite.js";
 
-const api: typeof chrome =
-  (globalThis as unknown as { browser?: typeof chrome }).browser ?? chrome;
+function getExtensionApi(): typeof chrome | undefined {
+  const g = globalThis as unknown as {
+    browser?: typeof chrome;
+    chrome?: typeof chrome;
+  };
+  return g.browser ?? g.chrome;
+}
 
 async function currentTab(): Promise<chrome.tabs.Tab | undefined> {
   try {
-    const tabs = await api.tabs.query({ active: true, currentWindow: true });
-    return tabs[0];
+    const api = getExtensionApi();
+    const tabs = await api?.tabs?.query({ active: true, currentWindow: true });
+    return tabs?.[0];
   } catch {
     return undefined;
   }
 }
 
-async function render(): Promise<void> {
-  const status = document.getElementById("status");
+export async function renderPopup(doc: Document = document): Promise<void> {
+  applyDocumentLocale(doc);
+
+  const footer = doc.getElementById("footer");
+  if (footer) {
+    renderCodeInterpolatedMessage(footer, "popupFooter", [
+      SOURCE_HOSTS[0],
+      SOURCE_HOSTS[1],
+      TARGET_HOST,
+    ]);
+  }
+
+  const status = doc.getElementById("status");
   if (!status) return;
+
   const tab = await currentTab();
   const url = tab?.url ?? "";
   let host = "";
@@ -32,13 +60,13 @@ async function render(): Promise<void> {
 
   if (host && isRewritableHost(host)) {
     const next = rewriteUrl(url);
-    status.textContent = "This tab is on DuckDuckGo — redirecting…";
+    status.textContent = getMessage("statusRedirecting");
     if (next && tab?.id != null) {
-      api.tabs.update(tab.id, { url: next });
+      getExtensionApi()?.tabs?.update(tab.id, { url: next });
     }
   } else {
-    status.textContent = "Active. Visits to DuckDuckGo are redirected.";
+    status.textContent = getMessage("statusActive");
   }
 }
 
-void render();
+void renderPopup();

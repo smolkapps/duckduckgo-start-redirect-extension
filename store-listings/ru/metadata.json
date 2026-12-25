@@ -1,0 +1,8 @@
+{
+  "locale": "ru",
+  "name": "Перенаправление DuckDuckGo → Start",
+  "summary": "Перенаправляет duckduckgo.com и www.duckduckgo.com на start.duckduckgo.com, сохраняя путь, поисковый запрос и фрагмент URL.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

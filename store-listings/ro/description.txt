@@ -1,0 +1,14 @@
+Redirecționare DuckDuckGo → Start trimite automat vizitele de pe duckduckgo.com și www.duckduckgo.com către start.duckduckgo.com, păstrând neschimbate calea URL, parametrii de căutare și fragmentul hash.
+
+De ce start.duckduckgo.com?
+start.duckduckgo.com este o origine separată a DuckDuckGo, preferată adesea pentru o pagină de căutare curată din punctul de vedere al cookie-urilor. Fără editarea manuală a barei de adrese și fără marcaje suplimentare, orice căutare pe duckduckgo.com se deschide direct pe start.duckduckgo.com.
+
+Cum funcționează
+• Redirecționare la nivel de rețea (declarativeNetRequest): Rescrie cererea cadrului principal înainte de încărcarea duckduckgo.com, fără clipirea paginii și fără intrări dublate în istoricul butonului Înapoi.
+• Rezervă de navigare (webNavigation.onBeforeNavigate): Aplică aceeași verificare exactă a domeniului în Chrome și Firefox dacă o navigare ocolește regula statică.
+• Potrivire exactă a gazdei: Numai duckduckgo.com și www.duckduckgo.com sunt redirecționate. Subdomeniile start., html., lite., links. și cadrele încorporate rămân neatinse.
+• Trecere la HTTPS: Cererile http:// sunt actualizate direct la https://start.duckduckgo.com.
+
+Confidențialitate și permisiuni
+• Zero colectare de date, zero telemetrie și nicio conexiune externă proprie.
+• Permisiunile sunt folosite strict local în browser pentru efectuarea redirecționării și afișarea stării filei curente.

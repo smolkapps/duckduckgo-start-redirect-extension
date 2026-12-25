@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "DuckDuckGo → Start 리디렉션",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "경로, 검색어, URL 해시를 그대로 유지하면서 duckduckgo.com과 www.duckduckgo.com을 start.duckduckgo.com으로 리디렉션합니다.",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "활성화됨. DuckDuckGo 접속이 자동 리디렉션됩니다.",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "이 탭은 DuckDuckGo에 있습니다 — 리디렉션 중…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "리디렉션 규칙",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "$APEX_HOST$ 및 $WWW_HOST$ 주소를 $TARGET_HOST$ 주소로 리디렉션합니다. 경로와 검색어는 유지됩니다.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+התוסף הפניית DuckDuckGo אל Start מעביר אוטומטית גלישה מ-duckduckgo.com ומ-www.duckduckgo.com אל start.duckduckgo.com, תוך שמירה מלאה על נתיב הכתובת, פרמטרי החיפוש ומקטע ה-hash.
+
+למה start.duckduckgo.com?
+הכתובת start.duckduckgo.com פועלת כמקור (origin) נפרד של DuckDuckGo ומשמשת לחיפוש מדף נקי מעוגיות קודמות. במקום לערוך ידנית את שורת הכתובת או לתחזק סימניות מיוחדות, כל חיפוש דרך duckduckgo.com נפתח ישירות ב-start.duckduckgo.com.
+
+איך זה עובד
+• הפניה בשכבת הרשת (declarativeNetRequest): משכתבת את בקשת המסגרת הראשית לפני טעינת duckduckgo.com, ללא הבהוב דף וללא רשומות כפולות בכפתור החזרה.
+• גיבוי ניווט (webNavigation.onBeforeNavigate): מפעיל את אותה בדיקת דומיין מדויקת ב-Chrome וב-Firefox אם ניווט עוקף את הכלל הסטטי.
+• התאמת מארח מדויקת: רק duckduckgo.com ו-www.duckduckgo.com מופנים. תתי-הדומיינים start.‎, html.‎, lite.‎, links.‎ ומסגרות משנה נשארים ללא שינוי.
+• שדרוג ל-HTTPS: פניות http://‎ משודרגות אוטומטית אל https://start.duckduckgo.com.
+
+פרטיות והרשאות
+• ללא איסוף נתונים, ללא טלמטריה וללא בקשות רשת חיצוניות.
+• ההרשאות פועלות באופן מקומי בלבד בדפדפן לצורך ביצוע ההפניה והצגת מצב הכרטיסייה בחלונית הסרגל.

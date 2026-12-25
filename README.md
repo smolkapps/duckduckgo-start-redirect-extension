@@ -84,26 +84,33 @@ Output lands in `dist/` (a complete, loadable extension) and `web-ext.zip`
 ## Project layout
 
 ```
+_locales/         45 WebExtension locale bundles (incl. Burmese `my`)
+store-listings/   localized Chrome Web Store / AMO descriptions & policy revision metadata
 src/
   rewrite.ts      pure host-rewrite logic (the only thing with real behavior)
   rules.ts        builds the declarativeNetRequest ruleset from rewrite.ts
   background.ts   MV3 service worker + webNavigation fallback
-  popup.html/.ts  status popup
+  i18n.ts         cross-browser WebExtension i18n + RTL/Bidi-safe DOM helper
+  popup.html/.ts  localized status popup
   manifest.json   MV3 manifest (Chrome + Firefox via browser_specific_settings)
 scripts/
   gen-rules.ts    src/rules.ts → src/rules.json
-  postbuild.ts    copy static assets into dist/ + validate manifest references
+  postbuild.ts    copy static assets & _locales/ into dist/ + validate manifest & i18n
   zip.ts          dist/ → web-ext.zip
-test/             vitest suites for rewrite, rules, and the background handler
+test/             vitest suites for rewrite, rules, background, and popup i18n
+tests/            Python verification suite (`test_extension_i18n.py`) for all 45 locales
 ```
 
 ## Tests
 
-The unit tests cover the load-bearing logic exhaustively: apex/www rewriting,
-query/path/fragment preservation, http→https upgrade, the loop guard, exact-host
-matching (rejecting suffix spoofs and sibling subdomains), DNR rule shape, and
-the background navigation handler (main-frame-only, tab guards, default vs.
-injected navigator). See `test/`.
+The unit and localization suites cover the load-bearing logic exhaustively:
+apex/www rewriting, query/path/fragment preservation, http→https upgrade, the
+loop guard, exact-host matching (rejecting suffix spoofs and sibling
+subdomains), DNR rule shape, the background navigation handler, popup
+`browser.i18n`/`chrome.i18n` rendering (including RTL Bidi isolation and tall
+scripts), and deterministic validation across all 45 `_locales/` bundles and
+`store-listings/` (key/placeholder parity, `appName <= 45`, `appDesc <= 132`,
+NFC normalization, and policy-revision sync). See `test/` and `tests/`.
 
 ## License
 

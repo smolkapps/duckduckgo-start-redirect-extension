@@ -1,0 +1,8 @@
+{
+  "locale": "fi",
+  "name": "DuckDuckGo → Start -ohjaus",
+  "summary": "Ohjaa osoitteet duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com säilyttäen polun ja hakukyselyn.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

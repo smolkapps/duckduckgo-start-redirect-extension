@@ -1,0 +1,14 @@
+DuckDuckGo → Start Redirección envía automáticamente las visitas de duckduckgo.com y www.duckduckgo.com a start.duckduckgo.com conservando intactos la ruta, la consulta de búsqueda, los parámetros y el fragmento de la URL.
+
+¿Por qué start.duckduckgo.com?
+start.duckduckgo.com es un origen distinto de DuckDuckGo muy utilizado para iniciar búsquedas desde una página limpia y sin cookies acumuladas. Con esta extensión no necesitas editar la barra de direcciones a mano ni usar marcadores especiales: cualquier búsqueda en duckduckgo.com abre directamente start.duckduckgo.com.
+
+Cómo funciona
+• Redirección a nivel de red (declarativeNetRequest): Reescribe la petición de la pestaña principal antes de que cargue duckduckgo.com, sin parpadeos ni entradas duplicadas al pulsar Atrás.
+• Respaldo de navegación (webNavigation.onBeforeNavigate): Aplica la misma lógica exacta de coincidencia de dominio en Chrome y Firefox cuando una transición no pasa por la regla estática.
+• Coincidencia exacta de dominio: Solo actúa sobre duckduckgo.com y www.duckduckgo.com. Subdominios como start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com o links.duckduckgo.com, así como los marcos incrustados, no se modifican.
+• Cambio automático a HTTPS: Las peticiones http:// se actualizan siempre a https://start.duckduckgo.com.
+
+Privacidad y permisos
+• Sin recopilación de datos, sin analíticas y sin conexiones externas propias.
+• Los permisos solicitados se usan únicamente en tu navegador para ejecutar la redirección y mostrar el estado en la ventana emergente.

@@ -1,0 +1,14 @@
+Przekierowanie DuckDuckGo → Start automatycznie kieruje wejścia z duckduckgo.com oraz www.duckduckgo.com na start.duckduckgo.com, zachowując bez zmian ścieżkę URL, parametry wyszukiwania oraz fragment adresu.
+
+Dlaczego start.duckduckgo.com?
+start.duckduckgo.com stanowi osobne źródło (origin) w domenie DuckDuckGo, często wybierane do rozpoczynania wyszukiwania z czystym stanem plików cookie. Zamiast ręcznie edytować pasek adresu lub utrzymywać osobne zakładki, każde zapytanie do duckduckgo.com trafia od razu na start.duckduckgo.com.
+
+Jak to działa
+• Przekierowanie w warstwie sieci (declarativeNetRequest): Przepisuje żądanie głównej ramki przed wczytaniem duckduckgo.com — bez mignięcia strony i bez dodatkowego wpisu w historii przycisku Wstecz.
+• Mechanizm zapasowy (webNavigation.onBeforeNavigate): Stosuje identyczne dopasowanie nazwy hosta w Chrome i Firefoksie, gdy nawigacja ominie regułę statyczną.
+• Ścisłe dopasowanie domeny: Przekierowywane są wyłącznie duckduckgo.com i www.duckduckgo.com. Subdomeny start., html., lite., links. oraz ramki podrzędne pozostają nienaruszone.
+• Wymuszenie HTTPS: Żądania http:// są automatycznie przełączane na https://start.duckduckgo.com.
+
+Prywatność i uprawnienia
+• Brak zbierania danych, brak telemetrii i żadnych zewnętrznych połączeń sieciowych.
+• Uprawnienia działają wyłącznie lokalnie w przeglądarce w celu wykonania przekierowania i wyświetlenia stanu karty w okienku rozszerzenia.

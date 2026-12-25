@@ -1,0 +1,8 @@
+{
+  "locale": "ko",
+  "name": "DuckDuckGo → Start 리디렉션",
+  "summary": "경로, 검색어, URL 해시를 그대로 유지하면서 duckduckgo.com과 www.duckduckgo.com을 start.duckduckgo.com으로 리디렉션합니다.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

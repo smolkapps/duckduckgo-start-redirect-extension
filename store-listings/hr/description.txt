@@ -1,0 +1,14 @@
+Preusmjeravanje DuckDuckGo → Start automatski šalje posjete s adresa duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com, zadržavajući URL putanju, parametre pretraživanja i fragment nepromijenjenima.
+
+Zašto start.duckduckgo.com?
+start.duckduckgo.com zasebno je ishodište (origin) tražilice DuckDuckGo koje mnogi koriste za čisto pretraživanje bez nakupljenih kolačića. Umjesto ručnog uređivanja adresne trake ili održavanja posebnih oznaka, svako pretraživanje na duckduckgo.com otvara se izravno na start.duckduckgo.com.
+
+Kako radi
+• Preusmjeravanje na mrežnoj razini (declarativeNetRequest): Prepisuje zahtjev glavnog okvira prije učitavanja duckduckgo.com — bez bljeska stranice i bez dvostrukih zapisa u povijesti gumba Natrag.
+• Pričuvno praćenje navigacije (webNavigation.onBeforeNavigate): Primjenjuje istu točnu provjeru domene u preglednicima Chrome i Firefox ako navigacija zaobiđe statičko pravilo.
+• Točno podudaranje domene: Preusmjeravaju se isključivo duckduckgo.com i www.duckduckgo.com. Poddomene start., html., lite., links. te ugrađeni okviri ostaju netaknuti.
+• Nadogradnja na HTTPS: Zahtjevi putem http:// automatski prelaze na https://start.duckduckgo.com.
+
+Privatnost i dopuštenja
+• Bez prikupljanja podataka, bez analitike i bez vanjskih mrežnih zahtjeva.
+• Dopuštenja se koriste isključivo lokalno u pregledniku za preusmjeravanje i prikaz stanja u skočnom prozoru.

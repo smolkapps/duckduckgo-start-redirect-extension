@@ -1,0 +1,8 @@
+{
+  "locale": "bn",
+  "name": "DuckDuckGo → Start রিডাইরেক্ট",
+  "summary": "পাথ, সার্চ কোয়েরি ও URL অংশ অক্ষুণ্ণ রেখে duckduckgo.com ও www.duckduckgo.com-কে start.duckduckgo.com-এ পাঠায়।",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}

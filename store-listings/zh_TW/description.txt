@@ -1,0 +1,14 @@
+DuckDuckGo → Start 重新導向會自動將前往 duckduckgo.com 與 www.duckduckgo.com 的連線導向至 start.duckduckgo.com，並完整保留原本的 URL 路徑、搜尋查詢參數與雜湊片段。
+
+為什麼選擇 start.duckduckgo.com？
+start.duckduckgo.com 是與 duckduckgo.com 分離的獨立來源（origin），許多使用者偏好透過它維持乾淨的 Cookie 搜尋起點。安裝此擴充功能後，不必手動修改網址列或另外管理書籤，每次從網址列搜尋都會直接開啟 start.duckduckgo.com。
+
+運作方式
+• 網路層重新導向（declarativeNetRequest）：在頁面載入前即改寫主框架請求，不會出現畫面閃爍，也不會在「上一頁」紀錄中產生重複項目。
+• 導覽備援機制（webNavigation.onBeforeNavigate）：若特定導覽未觸發靜態規則，會在 Chrome 與 Firefox 中執行完全相同的精確網域比對。
+• 精確主機比對：僅處理 duckduckgo.com 與 www.duckduckgo.com；start.、html.、lite.、links. 等子網域與內嵌框架皆不受影響。
+• 自動升級 HTTPS：所有 http:// 連線皆會自動升級至 https://start.duckduckgo.com。
+
+隱私權與權限
+• 不收集任何資料、不含分析追蹤，也不會發送任何外部網路請求。
+• 所有權限僅在瀏覽器本機執行重新導向，以及於工具列彈出視窗顯示目前分頁狀態。

@@ -1,0 +1,14 @@
+Pengubah Hala DuckDuckGo → Start menghantar lawatan daripada duckduckgo.com dan www.duckduckgo.com secara automatik ke start.duckduckgo.com sambil mengekalkan laluan URL, parameter carian dan fragmen hash.
+
+Mengapa start.duckduckgo.com?
+start.duckduckgo.com ialah origin berasingan DuckDuckGo yang kerap digunakan untuk halaman permulaan carian yang bersih daripada kuki terkumpul. Tanpa perlu menyunting bar alamat secara manual atau menyimpan penanda buku khas, setiap carian di duckduckgo.com terus dibuka pada start.duckduckgo.com.
+
+Cara ia berfungsi
+• Ubah hala peringkat rangkaian (declarativeNetRequest): Menulis semula permintaan bingkai utama sebelum duckduckgo.com dimuatkan — tiada kelipan halaman dan tiada entri berganda pada sejarah butang Undur.
+• Sandaran navigasi (webNavigation.onBeforeNavigate): Menjalankan semakan hos tepat yang sama pada Chrome dan Firefox jika navigasi memintas peraturan statik.
+• Padanan hos tepat: Hanya duckduckgo.com dan www.duckduckgo.com diubah hala. Subdomain start., html., lite., links. serta bingkai terbenam tidak disentuh.
+• Naik taraf HTTPS: Permintaan http:// dinaik taraf terus ke https://start.duckduckgo.com.
+
+Privasi dan kebenaran
+• Tiada pengumpulan data, tiada telemetri dan tiada panggilan rangkaian luaran.
+• Kebenaran digunakan secara setempat sahaja di dalam pelayar anda untuk melakukan ubah hala dan memaparkan status tab.

@@ -1,0 +1,14 @@
+Redirecció DuckDuckGo → Start envia automàticament les visites de duckduckgo.com i www.duckduckgo.com cap a start.duckduckgo.com mantenint intactes la ruta de l’URL, els paràmetres de cerca i el fragment.
+
+Per què start.duckduckgo.com?
+start.duckduckgo.com és un origen diferenciat de DuckDuckGo emprat habitualment per cercar des d’una pàgina neta pel que fa a les galetes. Sense editar manualment la barra d’adreces ni desar adreces d’interès especials, qualsevol cerca a duckduckgo.com s’obre directament a start.duckduckgo.com.
+
+Com funciona
+• Redirecció a la capa de xarxa (declarativeNetRequest): Reescriu la petició del marc principal abans que es carregui duckduckgo.com, evitant parpellejos i entrades duplicades al botó Enrere.
+• Respatller de navegació (webNavigation.onBeforeNavigate): Aplica la mateixa comprovació exacta de domini a Chrome i Firefox quan una navegació evita la regla estàtica.
+• Coincidència exacta d’amfitrió: Només modifica duckduckgo.com i www.duckduckgo.com. Subdominis com start., html., lite., links. i els marcs incrustats no es toquen.
+• Actualització a HTTPS: Les peticions http:// passen directament a https://start.duckduckgo.com.
+
+Privadesa i permisos
+• Cap recollida de dades, cap telemetria i cap connexió externa pròpia.
+• Els permisos s’utilitzen únicament de manera local al navegador per executar la redirecció i mostrar l’estat a la finestra emergent.

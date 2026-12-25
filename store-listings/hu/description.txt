@@ -1,0 +1,14 @@
+A DuckDuckGo → Start Átirányítás automatikusan a start.duckduckgo.com címre irányítja a duckduckgo.com és a www.duckduckgo.com megnyitásait, miközben változatlanul megőrzi az URL-útvonalat, a keresési paramétereket és a töredéket (hash).
+
+Miért a start.duckduckgo.com?
+A start.duckduckgo.com a DuckDuckGo különálló originje, amelyet sokan a tiszta, süti-mentesebb keresési felület miatt használnak. A címsor kézi átírása vagy külön könyvjelzők helyett minden duckduckgo.com-keresés közvetlenül a start.duckduckgo.com oldalon nyílik meg.
+
+Működés
+• Hálózati szintű átirányítás (declarativeNetRequest): Még a duckduckgo.com betöltése előtt átírja a főkeret kérését – nincs felvillanó oldal, sem dupla bejegyzés a Vissza gomb előzményeiben.
+• Navigációs tartalék (webNavigation.onBeforeNavigate): Ugyanazt a pontos állomásnév-ellenőrzést futtatja Chrome-ban és Firefoxban, ha egy navigáció elkerülné a statikus szabályt.
+• Pontos tartományegyezés: Kizárólag a duckduckgo.com és a www.duckduckgo.com címeket írja át. A start., html., lite. és links. aldomainek, valamint a beágyazott keretek érintetlenek maradnak.
+• HTTPS-frissítés: A titkosítatlan http:// kéréseket automatikusan https://start.duckduckgo.com címre emeli.
+
+Adatvédelem és engedélyek
+• Nincs adatgyűjtés, nincs analitika és nincsenek külső hálózati kérések.
+• Az engedélyek kizárólag helyben, a böngészőn belül szolgálják az átirányítást és a felugró ablak állapotkijelzését.

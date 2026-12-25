@@ -1,0 +1,14 @@
+DuckDuckGo → Start Weiterleitung schickt Aufrufe von duckduckgo.com und www.duckduckgo.com automatisch an start.duckduckgo.com und behält dabei URL-Pfad, Suchparameter und Hash-Fragment unverändert bei.
+
+Warum start.duckduckgo.com?
+start.duckduckgo.com ist eine eigene Origin von DuckDuckGo, die häufig für eine saubere, Cookie-frische Suchseite genutzt wird. Statt den Hostnamen in der Adressleiste manuell anzupassen oder eigene Lesezeichen zu pflegen, landet jede Suche über duckduckgo.com direkt auf start.duckduckgo.com.
+
+Funktionsweise
+• Weiterleitung auf Netzwerkebene (declarativeNetRequest): Schreibt Hauptframe-Anfragen vor dem Laden von duckduckgo.com um – ohne kurzes Aufblitzen der Seite und ohne doppelten Verlaufseintrag beim Zurück-Button.
+• Navigations-Fallback (webNavigation.onBeforeNavigate): Wendet dieselbe exakte Hostprüfung in Chrome und Firefox an, falls eine Navigation nicht von der statischen Regel erfasst wird.
+• Exakter Host-Abgleich: Nur duckduckgo.com und www.duckduckgo.com werden umgeleitet. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com sowie eingebettete Frames bleiben unberührt.
+• HTTPS-Upgrade: Unverschlüsselte http://-Aufrufe werden direkt auf https://start.duckduckgo.com gehoben.
+
+Datenschutz und Berechtigungen
+• Keine Datenerhebung, keine Telemetrie und keine eigenen Netzwerkanfragen.
+• Alle Berechtigungen arbeiten ausschließlich lokal im Browser, um die Weiterleitung auszuführen und den Status im Popup anzuzeigen.

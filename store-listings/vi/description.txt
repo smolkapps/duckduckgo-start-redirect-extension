@@ -1,0 +1,14 @@
+Chuyển hướng DuckDuckGo → Start tự động đưa các lượt truy cập từ duckduckgo.com và www.duckduckgo.com sang start.duckduckgo.com trong khi giữ nguyên đường dẫn URL, tham số tìm kiếm và phần hash.
+
+Vì sao dùng start.duckduckgo.com?
+start.duckduckgo.com là một origin riêng biệt của DuckDuckGo, thường được chọn để bắt đầu tìm kiếm từ trang sạch cookie. Thay vì sửa thanh địa chỉ thủ công hay lưu dấu trang riêng, mọi lượt tìm kiếm trên duckduckgo.com đều mở thẳng tại start.duckduckgo.com.
+
+Cách hoạt động
+• Chuyển hướng ở tầng mạng (declarativeNetRequest): Viết lại yêu cầu khung chính trước khi duckduckgo.com tải xong — không nháy trang và không tạo mục trùng trong lịch sử nút Quay lại.
+• Dự phòng điều hướng (webNavigation.onBeforeNavigate): Áp dụng cùng logic khớp tên miền chính xác trên Chrome và Firefox nếu một thao tác điều hướng bỏ qua quy tắc tĩnh.
+• Khớp tên miền chính xác: Chỉ chuyển hướng duckduckgo.com và www.duckduckgo.com. Các tên miền phụ start., html., lite., links. cùng các khung nhúng được giữ nguyên.
+• Tự động nâng cấp HTTPS: Mọi yêu cầu http:// đều được chuyển sang https://start.duckduckgo.com.
+
+Quyền riêng tư và quyền truy cập
+• Không thu thập dữ liệu, không theo dõi phân tích và không gửi yêu cầu mạng ra bên ngoài.
+• Các quyền chỉ chạy cục bộ trong trình duyệt để thực hiện chuyển hướng và hiển thị trạng thái thẻ trong hộp thoại bật lên.

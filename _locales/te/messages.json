@@ -1,0 +1,48 @@
+{
+  "appName": {
+    "message": "DuckDuckGo → Start దారిమళ్లింపు",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "పాత్, శోధన ప్రశ్న, URL భాగాన్ని అలాగే ఉంచి duckduckgo.com మరియు www.duckduckgo.com ను start.duckduckgo.com కు మళ్లిస్తుంది.",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "DuckDuckGo → Start",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "సక్రియం. DuckDuckGo సందర్శనలు దారిమళ్లించబడుతున్నాయి.",
+    "description": "Popup status line when the extension is active and standing by."
+  },
+  "statusRedirecting": {
+    "message": "ఈ ట్యాబ్ DuckDuckGo లో ఉంది — దారిమళ్లిస్తోంది…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "flowAriaLabel": {
+    "message": "దారిమళ్లింపు నియమం",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "$APEX_HOST$ మరియు $WWW_HOST$ లను $TARGET_HOST$ కు దారిమళ్లిస్తుంది. పాత్ మరియు ప్రశ్న భద్రంగా ఉంటాయి.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  }
+}

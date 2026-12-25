@@ -1,0 +1,8 @@
+{
+  "locale": "ta",
+  "name": "DuckDuckGo → Start வழிமாற்றி",
+  "summary": "duckduckgo.com, www.duckduckgo.com தளங்களைப் பாதை மற்றும் தேடலை மாற்றாமல் start.duckduckgo.com-க்கு வழிமாற்றுகிறது.",
+  "description_file": "description.txt",
+  "policy_revision": "2026-12-25.v1",
+  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+}
