@@ -6,3 +6,5 @@ web-ext.zip
 coverage/
 src/rules.json
 .vite/
+__pycache__/
+*.py[cod]
