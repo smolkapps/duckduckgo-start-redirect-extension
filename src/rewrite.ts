@@ -1,14 +1,12 @@
 /**
- * Core, pure URL-rewriting logic for the DuckDuckGo → start.duckduckgo.com
- * redirector. Kept free of any WebExtension API so it can be unit-tested in
- * plain Node/jsdom and reused identically by the static declarativeNetRequest
- * rule generator and the webNavigation runtime fallback.
+ * Core, pure URL-rewriting logic for redirecting duckduckgo.com and
+ * www.duckduckgo.com to start.duckduckgo.com. Kept free of WebExtension APIs
+ * so it can be unit-tested in plain Node/jsdom and reused identically by the
+ * static declarativeNetRequest rule generator and the toolbar popup.
  *
- * Author's intent: visiting the canonical DuckDuckGo search host should land on
- * `start.duckduckgo.com` instead (which the author uses for cookie clearing /
- * a fresh settings origin). We rewrite ONLY the bare apex and its `www`
- * variant — never `start.` itself (loop), and never other functional subdomains
- * such as `html.`/`lite.`/`duckduckgo.com`-suffixed lookalike hosts.
+ * We rewrite ONLY the bare apex and its `www` variant — never `start.` itself
+ * (loop guard), and never sibling functional subdomains such as `html.`,
+ * `lite.`, or lookalike suffix-spoof hosts.
  */
 
 /** The destination host every matched request is rewritten to. */
@@ -19,7 +17,18 @@ export const TARGET_HOST = "start.duckduckgo.com";
  * Comparison is always case-insensitive and exact (no suffix matching), so a
  * spoof host like `duckduckgo.com.evil.example` is never matched.
  */
-export const SOURCE_HOSTS: ReadonlyArray<string> = ["duckduckgo.com", "www.duckduckgo.com"];
+export const SOURCE_HOSTS: ReadonlyArray<string> = [
+  "duckduckgo.com",
+  "www.duckduckgo.com",
+];
+
+/**
+ * Exact host-permission match patterns required for DNR redirect rules.
+ * Kept aligned with `host_permissions` in `src/manifest.json`.
+ */
+export const HOST_ORIGINS: ReadonlyArray<string> = SOURCE_HOSTS.map(
+  (host) => `*://${host}/*`,
+);
 
 /**
  * Decide whether a given hostname is one we should rewrite.
@@ -36,8 +45,8 @@ export function isRewritableHost(host: string): boolean {
  * the URL should be left untouched. Path, query string, and fragment are all
  * preserved verbatim; only the host is swapped.
  *
- * Returns `null` (rather than throwing) for unparseable input so callers in the
- * extension's hot path can treat "no change" and "bad input" identically.
+ * Returns `null` (rather than throwing) for unparseable input so callers can
+ * treat "no change" and "bad input" identically.
  */
 export function rewriteUrl(rawUrl: string): string | null {
   let url: URL;

@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start റീഡയറക്ട്",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (അനൗദ്യോഗികം)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "duckduckgo.com, www.duckduckgo.com എന്നിവ പാത്തും ക്വറിയും നിലനിർത്തി start.duckduckgo.com-ലേക്ക് റീഡയറക്ട് ചെയ്യുന്നു.",
+    "message": "അനൗദ്യോഗിക ടൂൾ: duckduckgo.com, www.duckduckgo.com എന്നിവ പാതയും ചോദ്യവും നിലനിർത്തി start.duckduckgo.com-ലേക്ക് മാറ്റുന്നു.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (അനൗദ്യോഗികം)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "സജീവം. DuckDuckGo സന്ദർശനങ്ങൾ റീഡയറക്ട് ചെയ്യുന്നു.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "സജീവം. duckduckgo.com സന്ദർശനങ്ങൾ start.duckduckgo.com-ലേക്ക് തിരിച്ചുവിടുന്നു.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "ഈ ടാബ് DuckDuckGo-യിലാണ് — റീഡയറക്ട് ചെയ്യുന്നു…",
+    "message": "ഈ ടാബ് start.duckduckgo.com-ലേക്ക് തിരിച്ചുവിടുന്നു…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "സൈറ്റ് അനുമതി ഓഫാണ്. duckduckgo.com തിരിച്ചുവിടാൻ അനുമതി നൽകുക.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "സൈറ്റ് അനുമതി നൽകുക",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "റീഡയറക്ട് ക്രമം",
+    "message": "തിരിച്ചുവിടൽ നിയമം",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$, $WWW_HOST$ എന്നിവ $TARGET_HOST$ എന്നതിലേക്ക് റീഡയറക്ട് ചെയ്യുന്നു. പാത്തും ക്വറിയും നിലനിർത്തുന്നു.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$, $WWW_HOST$ എന്നിവ പാതയും ചോദ്യവും നിലനിർത്തി $TARGET_HOST$-ലേക്ക് മാറ്റുന്നു.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "സ്വതന്ത്ര എക്സ്റ്റൻഷൻ. DuckDuckGo, Inc.-യുമായി ബന്ധമോ അംഗീകാരമോ ഇല്ല.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

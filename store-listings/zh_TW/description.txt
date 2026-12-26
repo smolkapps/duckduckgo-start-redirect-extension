@@ -1,14 +1,16 @@
-DuckDuckGo → Start 重新導向會自動將前往 duckduckgo.com 與 www.duckduckgo.com 的連線導向至 start.duckduckgo.com，並完整保留原本的 URL 路徑、搜尋查詢參數與雜湊片段。
+Start Redirect（非官方）會將造訪 duckduckgo.com 與 www.duckduckgo.com 的連線自動重新導向至 start.duckduckgo.com，同時完整保留路徑、搜尋字詞、參數與 URL 片段。
 
-為什麼選擇 start.duckduckgo.com？
-start.duckduckgo.com 是與 duckduckgo.com 分離的獨立來源（origin），許多使用者偏好透過它維持乾淨的 Cookie 搜尋起點。安裝此擴充功能後，不必手動修改網址列或另外管理書籤，每次從網址列搜尋都會直接開啟 start.duckduckgo.com。
+這是一個獨立的開放原始碼擴充功能，與 DuckDuckGo, Inc. 沒有隸屬、贊助或官方背書關係。
+
+為什麼要使用 start.duckduckgo.com？
+start.duckduckgo.com 運作於與 duckduckgo.com 分離的來源，因此儲存在 duckduckgo.com 上的網站設定可能不會沿用。如果你習慣在 start.duckduckgo.com 上搜尋，又不想手動修改網址列或維護單獨書籤，可以使用這個擴充功能。
 
 運作方式
-• 網路層重新導向（declarativeNetRequest）：在頁面載入前即改寫主框架請求，不會出現畫面閃爍，也不會在「上一頁」紀錄中產生重複項目。
-• 導覽備援機制（webNavigation.onBeforeNavigate）：若特定導覽未觸發靜態規則，會在 Chrome 與 Firefox 中執行完全相同的精確網域比對。
-• 精確主機比對：僅處理 duckduckgo.com 與 www.duckduckgo.com；start.、html.、lite.、links. 等子網域與內嵌框架皆不受影響。
-• 自動升級 HTTPS：所有 http:// 連線皆會自動升級至 https://start.duckduckgo.com。
+• 靜態網路層重新導向（declarativeNetRequestWithHostAccess）：在 duckduckgo.com 載入前直接改寫頂層頁面請求，不會出現畫面閃爍、不需背景常駐程式，也不會在「上一頁」按鈕留下多餘紀錄。
+• 精確主機比對：僅改寫 duckduckgo.com 與 www.duckduckgo.com。start.duckduckgo.com、html.duckduckgo.com、lite.duckduckgo.com、links.duckduckgo.com 與子框架皆保持不變。
+• 自動升級 HTTPS：一般的 http:// 造訪會直接重新導向至 https://start.duckduckgo.com。
+• 清楚的存取狀態：若網站存取權限遭到關閉（例如在 Firefox 中，或 Chrome 設為「按一下時」），彈出視窗會提示你並提供開啟權限的按鈕。
 
 隱私權與權限
-• 不收集任何資料、不含分析追蹤，也不會發送任何外部網路請求。
-• 所有權限僅在瀏覽器本機執行重新導向，以及於工具列彈出視窗顯示目前分頁狀態。
+• 零資料收集、零分析追蹤，且不發出任何外部網路請求。
+• 僅要求 declarativeNetRequestWithHostAccess、activeTab（點擊工具列圖示檢查或重新導向目前分頁時使用），以及僅限 duckduckgo.com 與 www.duckduckgo.com 的主機權限，不會要求讀取瀏覽紀錄。

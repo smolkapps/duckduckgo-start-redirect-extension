@@ -1,14 +1,16 @@
-Pengalih DuckDuckGo → Start secara otomatis mengarahkan kunjungan dari duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com sambil mempertahankan path URL, parameter pencarian, dan fragmen hash.
+Start Redirect (Tidak resmi) mengarahkan kunjungan dari duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com sambil menjaga path, kueri pencarian, parameter, dan fragmen hash tetap utuh.
+
+Ini adalah ekstensi sumber terbuka independen. Ekstensi ini tidak berafiliasi, disponsori, atau didukung oleh DuckDuckGo, Inc.
 
 Mengapa start.duckduckgo.com?
-start.duckduckgo.com adalah origin terpisah milik DuckDuckGo yang sering dipilih untuk halaman pencarian yang bersih dari cookie lama. Tanpa perlu mengedit bilah alamat secara manual atau menyimpan markah khusus, setiap pencarian ke duckduckgo.com langsung terbuka di start.duckduckgo.com.
+start.duckduckgo.com berjalan di origin terpisah dari duckduckgo.com, sehingga setelan situs yang tersimpan di duckduckgo.com mungkin tidak terbawa. Gunakan ekstensi ini jika Anda lebih suka mencari di start.duckduckgo.com tanpa mengedit bilah alamat secara manual atau menyimpan markah terpisah.
 
 Cara kerja
-• Pengalihan tingkat jaringan (declarativeNetRequest): Menulis ulang permintaan frame utama sebelum duckduckgo.com dimuat — tanpa kedipan halaman dan tanpa entri ganda pada tombol Kembali.
-• Cadangan navigasi (webNavigation.onBeforeNavigate): Menjalankan pencocokan host yang persis sama di Chrome dan Firefox apabila navigasi melewati aturan statis.
-• Pencocokan host eksak: Hanya duckduckgo.com dan www.duckduckgo.com yang dialihkan. Subdomain start., html., lite., links., serta iframe tidak disentuh.
-• Peningkatan ke HTTPS: Permintaan http:// otomatis ditingkatkan ke https://start.duckduckgo.com.
+• Pengalihan jaringan statis (declarativeNetRequestWithHostAccess): Menulis ulang permintaan halaman utama sebelum duckduckgo.com dimuat, tanpa kedipan halaman, tanpa skrip latar belakang, dan tanpa entri tambahan di tombol Kembali.
+• Pencocokan host persis: Hanya duckduckgo.com dan www.duckduckgo.com yang ditulis ulang. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com, dan subframe tidak diubah.
+• Peningkatan HTTPS otomatis: Kunjungan http:// ke duckduckgo.com atau www.duckduckgo.com dialihkan ke https://start.duckduckgo.com.
+• Status akses situs jelas: Jika akses situs dimatikan (misalnya di Firefox atau setelan "Saat diklik" di Chrome), jendela pop-up memberi tahu Anda dan menyediakan tombol untuk mengaktifkannya.
 
 Privasi dan izin
-• Tanpa pengumpulan data, tanpa analitik, dan tanpa koneksi jaringan eksternal.
-• Semua izin bekerja sepenuhnya secara lokal di browser Anda untuk menjalankan pengalihan dan menampilkan status pada popup.
+• Tanpa pengumpulan data, tanpa analitik, dan tanpa permintaan jaringan eksternal.
+• Hanya meminta declarativeNetRequestWithHostAccess, activeTab (saat Anda mengeklik ikon untuk memeriksa atau mengalihkan tab saat ini), serta akses terbatas ke duckduckgo.com dan www.duckduckgo.com. Tidak meminta izin riwayat penjelajahan.

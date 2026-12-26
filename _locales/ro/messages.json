@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Redirecționare DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Neoficial)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Redirecționează duckduckgo.com și www.duckduckgo.com către start.duckduckgo.com, păstrând calea, căutarea și fragmentul URL.",
+    "message": "Extensie neoficială: trimite duckduckgo.com și www.duckduckgo.com la start.duckduckgo.com păstrând calea și căutarea.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Neoficial)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Activ. Vizitele pe DuckDuckGo sunt redirecționate.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Activă. Vizitele pe duckduckgo.com sunt redirecționate către start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Această filă este pe DuckDuckGo — se redirecționează…",
+    "message": "Se redirecționează această filă către start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "Accesul la site este oprit. Permite accesul pentru a redirecționa duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Permite accesul la site",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "Regulă de redirecționare",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Redirecționează $APEX_HOST$ și $WWW_HOST$ către $TARGET_HOST$. Calea și interogarea sunt păstrate.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Redirecționează $APEX_HOST$ și $WWW_HOST$ către $TARGET_HOST$, păstrând calea, căutarea și fragmentul.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Extensie independentă. Neafiliată și neaprobată de DuckDuckGo, Inc.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

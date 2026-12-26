@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Ανακατεύθυνση DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Ανεπίσημο)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Ανακατευθύνει τα duckduckgo.com και www.duckduckgo.com στο start.duckduckgo.com, διατηρώντας διαδρομή, ερώτημα και fragment.",
+    "message": "Ανεπίσημο εργαλείο: στέλνει duckduckgo.com και www.duckduckgo.com στο start.duckduckgo.com κρατώντας διαδρομή και αναζήτηση.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Ανεπίσημο)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Ενεργό. Οι επισκέψεις στο DuckDuckGo ανακατευθύνονται.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Ενεργό. Οι επισκέψεις στο duckduckgo.com ανακατευθύνονται στο start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Αυτή η καρτέλα είναι στο DuckDuckGo — ανακατεύθυνση…",
+    "message": "Ανακατεύθυνση αυτής της καρτέλας στο start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "Η πρόσβαση ιστότοπου είναι ανενεργή. Επιτρέψτε την για ανακατεύθυνση του duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Να επιτρέπεται πρόσβαση",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "Αντιστοίχιση ανακατεύθυνσης",
+    "message": "Κανόνας ανακατεύθυνσης",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Ανακατευθύνει τα $APEX_HOST$ και $WWW_HOST$ στο $TARGET_HOST$. Η διαδρομή και το ερώτημα διατηρούνται.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Ανακατευθύνει τα $APEX_HOST$ και $WWW_HOST$ στο $TARGET_HOST$, διατηρώντας διαδρομή και αναζήτηση.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Ανεξάρτητη επέκταση. Δεν συνδέεται ούτε υποστηρίζεται από την DuckDuckGo, Inc.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

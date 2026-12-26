@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start 重新導向",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect（非官方）",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "將 duckduckgo.com 與 www.duckduckgo.com 自動重新導向至 start.duckduckgo.com，完整保留路徑、搜尋參數與 URL 片段。",
+    "message": "非官方工具：將 duckduckgo.com 與 www.duckduckgo.com 重新導向至 start.duckduckgo.com，保留路徑與搜尋參數。",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect（非官方）",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "運作中。造訪 DuckDuckGo 時將自動重新導向。",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "運作中。造訪 duckduckgo.com 時會自動重新導向至 start.duckduckgo.com。",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "此分頁位於 DuckDuckGo — 正在重新導向…",
+    "message": "正在將此分頁重新導向至 start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "網站存取權限已關閉。請允許存取以重新導向 duckduckgo.com。",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "允許網站存取",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "重新導向規則",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "將 $APEX_HOST$ 與 $WWW_HOST$ 重新導向至 $TARGET_HOST$，保留路徑與查詢參數。",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "將 $APEX_HOST$ 與 $WWW_HOST$ 重新導向至 $TARGET_HOST$，保留路徑、查詢與片段。",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "獨立擴充功能，與 DuckDuckGo, Inc. 無關，亦未獲其背書或認可。",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Pengubah Hala DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Tidak rasmi)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Mengubah hala duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com sambil mengekalkan laluan, carian dan fragmen.",
+    "message": "Alat tidak rasmi: mengalih duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com dengan laluan dan carian kekal.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Tidak rasmi)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktif. Lawatan ke DuckDuckGo diubah hala.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Aktif. Lawatan ke duckduckgo.com dialihkan ke start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Tab ini pada DuckDuckGo — mengubah hala…",
+    "message": "Mengalihkan tab ini ke start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "Akses tapak dimatikan. Benarkan akses untuk mengalihkan duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Benarkan akses tapak",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "Pemetaan ubah hala",
+    "message": "Peraturan pengalihan",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Mengubah hala $APEX_HOST$ dan $WWW_HOST$ ke $TARGET_HOST$. Laluan dan pertanyaan dikekalkan.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Mengalihkan $APEX_HOST$ dan $WWW_HOST$ ke $TARGET_HOST$ dengan laluan, pertanyaan dan hash kekal.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Sambungan bebas. Tidak bergabung atau disokong oleh DuckDuckGo, Inc.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

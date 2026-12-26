@@ -1,14 +1,16 @@
-Chuyển hướng DuckDuckGo → Start tự động đưa các lượt truy cập từ duckduckgo.com và www.duckduckgo.com sang start.duckduckgo.com trong khi giữ nguyên đường dẫn URL, tham số tìm kiếm và phần hash.
+Start Redirect (Không chính thức) tự động chuyển các lượt truy cập từ duckduckgo.com và www.duckduckgo.com sang start.duckduckgo.com mà vẫn giữ nguyên đường dẫn, từ khóa tìm kiếm, tham số và phần hash của URL.
+
+Đây là tiện ích mã nguồn mở độc lập, không liên kết, không được tài trợ hay chứng thực bởi DuckDuckGo, Inc.
 
 Vì sao dùng start.duckduckgo.com?
-start.duckduckgo.com là một origin riêng biệt của DuckDuckGo, thường được chọn để bắt đầu tìm kiếm từ trang sạch cookie. Thay vì sửa thanh địa chỉ thủ công hay lưu dấu trang riêng, mọi lượt tìm kiếm trên duckduckgo.com đều mở thẳng tại start.duckduckgo.com.
+start.duckduckgo.com chạy trên một origin tách biệt với duckduckgo.com, nên các cài đặt trang đã lưu trên duckduckgo.com có thể không được chuyển sang. Hãy dùng tiện ích này nếu bạn muốn tìm kiếm trên start.duckduckgo.com mà không cần tự sửa thanh địa chỉ hay lưu dấu trang riêng.
 
 Cách hoạt động
-• Chuyển hướng ở tầng mạng (declarativeNetRequest): Viết lại yêu cầu khung chính trước khi duckduckgo.com tải xong — không nháy trang và không tạo mục trùng trong lịch sử nút Quay lại.
-• Dự phòng điều hướng (webNavigation.onBeforeNavigate): Áp dụng cùng logic khớp tên miền chính xác trên Chrome và Firefox nếu một thao tác điều hướng bỏ qua quy tắc tĩnh.
-• Khớp tên miền chính xác: Chỉ chuyển hướng duckduckgo.com và www.duckduckgo.com. Các tên miền phụ start., html., lite., links. cùng các khung nhúng được giữ nguyên.
-• Tự động nâng cấp HTTPS: Mọi yêu cầu http:// đều được chuyển sang https://start.duckduckgo.com.
+• Chuyển hướng tĩnh ở tầng mạng (declarativeNetRequestWithHostAccess): Viết lại yêu cầu trang chính trước khi duckduckgo.com kịp tải, không chớp trang, không chạy worker nền và không tạo mục thừa cho nút Quay lại.
+• Khớp đúng tên miền: Chỉ viết lại duckduckgo.com và www.duckduckgo.com. Các địa chỉ start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com và khung nhúng vẫn giữ nguyên.
+• Tự động nâng cấp HTTPS: Truy cập http:// tới duckduckgo.com hoặc www.duckduckgo.com được chuyển sang https://start.duckduckgo.com.
+• Trạng thái quyền rõ ràng: Nếu quyền truy cập trang bị tắt (ví dụ trên Firefox hoặc Chrome ở chế độ "Khi nhấp"), cửa sổ bật lên sẽ thông báo và hiển thị nút cấp quyền.
 
-Quyền riêng tư và quyền truy cập
-• Không thu thập dữ liệu, không theo dõi phân tích và không gửi yêu cầu mạng ra bên ngoài.
-• Các quyền chỉ chạy cục bộ trong trình duyệt để thực hiện chuyển hướng và hiển thị trạng thái thẻ trong hộp thoại bật lên.
+Quyền riêng tư và quyền hạn
+• Không thu thập dữ liệu, không phân tích theo dõi, không gửi yêu cầu mạng ra bên ngoài.
+• Chỉ yêu cầu declarativeNetRequestWithHostAccess, activeTab (khi bạn bấm biểu tượng để kiểm tra hoặc chuyển hướng thẻ hiện tại) và quyền giới hạn cho duckduckgo.com, www.duckduckgo.com. Không yêu cầu quyền đọc lịch sử duyệt web.

@@ -1,8 +1,8 @@
 {
   "locale": "es_419",
-  "name": "DuckDuckGo → Start Redirección",
-  "summary": "Redirige duckduckgo.com y www.duckduckgo.com a start.duckduckgo.com manteniendo tu ruta, búsqueda y fragmento de URL.",
+  "name": "Start Redirect (No oficial)",
+  "summary": "Herramienta no oficial: redirige duckduckgo.com y www.duckduckgo.com a start.duckduckgo.com conservando ruta y consulta.",
   "description_file": "description.txt",
-  "policy_revision": "2026-12-25.v1",
-  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+  "policy_revision": "2026-12-26.v2",
+  "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"
 }

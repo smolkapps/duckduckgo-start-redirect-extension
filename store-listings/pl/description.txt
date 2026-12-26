@@ -1,14 +1,16 @@
-Przekierowanie DuckDuckGo → Start automatycznie kieruje wejścia z duckduckgo.com oraz www.duckduckgo.com na start.duckduckgo.com, zachowując bez zmian ścieżkę URL, parametry wyszukiwania oraz fragment adresu.
+Start Redirect (Nieoficjalne) przekierowuje odwiedziny z duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com, zachowując ścieżkę, zapytanie wyszukiwania, parametry i fragment URL.
+
+To niezależne rozszerzenie o otwartym kodzie źródłowym. Nie jest powiązane, sponsorowane ani zatwierdzone przez DuckDuckGo, Inc.
 
 Dlaczego start.duckduckgo.com?
-start.duckduckgo.com stanowi osobne źródło (origin) w domenie DuckDuckGo, często wybierane do rozpoczynania wyszukiwania z czystym stanem plików cookie. Zamiast ręcznie edytować pasek adresu lub utrzymywać osobne zakładki, każde zapytanie do duckduckgo.com trafia od razu na start.duckduckgo.com.
+start.duckduckgo.com działa w osobnym pochodzeniu niż duckduckgo.com, więc ustawienia zapisane na duckduckgo.com mogą się nie przenosić. Użyj tego rozszerzenia, jeśli wolisz wyszukiwać na start.duckduckgo.com bez ręcznej edycji paska adresu ani osobnej zakładki.
 
 Jak to działa
-• Przekierowanie w warstwie sieci (declarativeNetRequest): Przepisuje żądanie głównej ramki przed wczytaniem duckduckgo.com — bez mignięcia strony i bez dodatkowego wpisu w historii przycisku Wstecz.
-• Mechanizm zapasowy (webNavigation.onBeforeNavigate): Stosuje identyczne dopasowanie nazwy hosta w Chrome i Firefoksie, gdy nawigacja ominie regułę statyczną.
-• Ścisłe dopasowanie domeny: Przekierowywane są wyłącznie duckduckgo.com i www.duckduckgo.com. Subdomeny start., html., lite., links. oraz ramki podrzędne pozostają nienaruszone.
-• Wymuszenie HTTPS: Żądania http:// są automatycznie przełączane na https://start.duckduckgo.com.
+• Statyczne przekierowanie sieciowe (declarativeNetRequestWithHostAccess): Przepisuje główne żądanie strony przed załadowaniem duckduckgo.com, bez mignięcia strony, bez skryptu w tle i bez dodatkowego wpisu w historii przycisku Wstecz.
+• Dokładne dopasowanie hosta: Przepisywane są wyłącznie duckduckgo.com i www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com oraz ramki podrzędne pozostają nietknięte.
+• Automatyczne przejście na HTTPS: Zwykłe wejścia http:// na duckduckgo.com lub www.duckduckgo.com trafiają na https://start.duckduckgo.com.
+• Czytelny stan uprawnień: Jeśli dostęp do witryny jest wyłączony (np. w Firefox lub w Chrome w trybie „Po kliknięciu”), okienko rozszerzenia o tym informuje i udostępnia przycisk do jego włączenia.
 
 Prywatność i uprawnienia
-• Brak zbierania danych, brak telemetrii i żadnych zewnętrznych połączeń sieciowych.
-• Uprawnienia działają wyłącznie lokalnie w przeglądarce w celu wykonania przekierowania i wyświetlenia stanu karty w okienku rozszerzenia.
+• Zero zbierania danych, zero analityki i żadnych zewnętrznych połączeń sieciowych.
+• Wymaga wyłącznie declarativeNetRequestWithHostAccess, activeTab (po kliknięciu ikony, aby sprawdzić lub przekierować bieżącą kartę) oraz dostępu ograniczonego do duckduckgo.com i www.duckduckgo.com. Nie prosi o dostęp do historii przeglądania.

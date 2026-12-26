@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Preusmjeravanje DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Neslužbeno)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Preusmjerava duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com uz očuvanje putanje, upita i URL fragmenta.",
+    "message": "Neslužbeni alat: preusmjerava duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com čuvajući putanju i upit.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Neslužbeno)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktivno. Posjeti DuckDuckGou se preusmjeravaju.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Aktivno. Posjeti na duckduckgo.com preusmjeravaju se na start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Ova je kartica na DuckDuckGou — preusmjeravanje…",
+    "message": "Preusmjeravanje ove kartice na start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "Pristup web-lokaciji je isključen. Dopustite pristup za preusmjeravanje duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Dopusti pristup web-lokaciji",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "Pravilo preusmjeravanja",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Preusmjerava $APEX_HOST$ i $WWW_HOST$ na $TARGET_HOST$. Putanja i upit ostaju sačuvani.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Preusmjerava $APEX_HOST$ i $WWW_HOST$ na $TARGET_HOST$ uz očuvanu putanju, upit i fragment.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Neovisno proširenje. Nije povezano s tvrtkom DuckDuckGo, Inc. niti ga ona podržava.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

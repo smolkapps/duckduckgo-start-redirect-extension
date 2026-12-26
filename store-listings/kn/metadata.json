@@ -1,8 +1,8 @@
 {
   "locale": "kn",
-  "name": "DuckDuckGo → Start ಮರುನಿರ್ದೇಶನ",
-  "summary": "ಪಾಥ್, ಹುಡುಕಾಟ ಪ್ರಶ್ನೆ ಮತ್ತು URL ಭಾಗವನ್ನು ಉಳಿಸಿ duckduckgo.com ಹಾಗೂ www.duckduckgo.com ಅನ್ನು start.duckduckgo.com ಗೆ ಕಳುಹಿಸುತ್ತದೆ.",
+  "name": "Start Redirect (ಅನಧಿಕೃತ)",
+  "summary": "ಅನಧಿಕೃತ ಸಾಧನ: duckduckgo.com ಮತ್ತು www.duckduckgo.com ಅನ್ನು ಪಥ-ಕ್ವೆರಿ ಸಮೇತ start.duckduckgo.com ಗೆ ಕಳುಹಿಸುತ್ತದೆ.",
   "description_file": "description.txt",
-  "policy_revision": "2026-12-25.v1",
-  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+  "policy_revision": "2026-12-26.v2",
+  "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"
 }

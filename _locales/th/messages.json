@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "เปลี่ยนเส้นทาง DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (ไม่เป็นทางการ)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "เปลี่ยนเส้นทาง duckduckgo.com และ www.duckduckgo.com ไปยัง start.duckduckgo.com โดยคงพาธ คำค้นหา และส่วนท้าย URL เดิมไว้",
+    "message": "เครื่องมือไม่เป็นทางการ: ส่ง duckduckgo.com และ www.duckduckgo.com ไป start.duckduckgo.com โดยคงเส้นทางและคำค้น",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (ไม่เป็นทางการ)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "ทำงานอยู่ การเข้าชม DuckDuckGo จะถูกเปลี่ยนเส้นทาง",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "ทำงานอยู่ การเข้าชม duckduckgo.com จะถูกเปลี่ยนทางไป start.duckduckgo.com",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "แท็บนี้อยู่บน DuckDuckGo — กำลังเปลี่ยนเส้นทาง…",
+    "message": "กำลังเปลี่ยนทางแท็บนี้ไปยัง start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "ปิดสิทธิ์เข้าถึงเว็บไซต์อยู่ โปรดอนุญาตเพื่อเปลี่ยนทาง duckduckgo.com",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "อนุญาตการเข้าถึงเว็บไซต์",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "รูปแบบการเปลี่ยนเส้นทาง",
+    "message": "กฎการเปลี่ยนเส้นทาง",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "เปลี่ยนเส้นทาง $APEX_HOST$ และ $WWW_HOST$ ไปยัง $TARGET_HOST$ โดยคงพาธและคำค้นหาไว้ครบถ้วน",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "เปลี่ยนทาง $APEX_HOST$ และ $WWW_HOST$ ไปยัง $TARGET_HOST$ โดยคงเส้นทาง คำค้น และแฮชไว้",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "ส่วนขยายอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก DuckDuckGo, Inc.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

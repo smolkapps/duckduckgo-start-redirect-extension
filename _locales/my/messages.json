@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start လမ်းကြောင်းလွှဲ",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (တရားဝင်မဟုတ်)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "duckduckgo.com နှင့် www.duckduckgo.com ကို လမ်းကြောင်းနှင့် ရှာဖွေမှုမပျက်ဘဲ start.duckduckgo.com သို့ လွှဲပေးသည်။",
+    "message": "တရားဝင်မဟုတ်သောကိရိယာ- duckduckgo.com နှင့် www.duckduckgo.com ကို လမ်းကြောင်းနှင့်ရှာဖွေမှုမပျက် start.duckduckgo.com သို့လွှဲ။",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (တရားဝင်မဟုတ်)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "ဖွင့်ထားသည်။ DuckDuckGo အဝင်များကို လမ်းကြောင်းလွှဲပေးနေသည်။",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "ဖွင့်ထားသည်။ duckduckgo.com ဝင်ရောက်မှုများကို start.duckduckgo.com သို့ လွှဲပေးနေသည်။",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "ဤတက်ဘ်သည် DuckDuckGo တွင်ရှိနေသည် — လွှဲပေးနေသည်…",
+    "message": "ဤတက်ဘ်ကို start.duckduckgo.com သို့ လွှဲပေးနေသည်…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "ဝဘ်ဆိုက်ခွင့်ပြုချက် ပိတ်ထားသည်။ duckduckgo.com လွှဲရန် ခွင့်ပြုပါ။",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "ဝဘ်ဆိုက်ခွင့်ပြုချက် ပေးမည်",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "လမ်းကြောင်းလွှဲမှု သတ်မှတ်ချက်",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ နှင့် $WWW_HOST$ တို့ကို $TARGET_HOST$ သို့ လွှဲပေးသည်။ လမ်းကြောင်းနှင့် ရှာဖွေမှုစာသား မပျက်ပါ။",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$ နှင့် $WWW_HOST$ ကို လမ်းကြောင်း၊ ရှာဖွေမှုနှင့် အပိုင်းမပျက်ဘဲ $TARGET_HOST$ သို့ လွှဲသည်။",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "သီးခြား extension ဖြစ်သည်။ DuckDuckGo, Inc. နှင့် ဆက်နွယ်မှု သို့မဟုတ် ထောက်ခံချက် မရှိပါ။",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start Omdirigering",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Inofficiell)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Omdirigerar duckduckgo.com och www.duckduckgo.com till start.duckduckgo.com och bevarar sökväg, sökfråga och URL-fragment.",
+    "message": "Inofficiellt verktyg som skickar duckduckgo.com och www.duckduckgo.com till start.duckduckgo.com med sökväg och fråga kvar.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Inofficiell)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktiv. Besök på DuckDuckGo omdirigeras.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Aktiv. Besök på duckduckgo.com skickas vidare till start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Den här fliken är på DuckDuckGo — omdirigerar…",
+    "message": "Omdirigerar denna flik till start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "Webbplatsåtkomst är av. Tillåt åtkomst för att omdirigera duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Tillåt webbplatsåtkomst",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "Omdirigeringsregel",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Omdirigerar $APEX_HOST$ och $WWW_HOST$ till $TARGET_HOST$. Sökväg och sökfråga bevaras.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Skickar $APEX_HOST$ och $WWW_HOST$ till $TARGET_HOST$ och behåller sökväg, fråga och hash.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Oberoende tillägg. Inte anslutet till eller godkänt av DuckDuckGo, Inc.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

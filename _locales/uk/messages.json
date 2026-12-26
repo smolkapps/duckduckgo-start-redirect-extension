@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Переспрямування DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Неофіційне)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Переспрямовує duckduckgo.com і www.duckduckgo.com на start.duckduckgo.com зі збереженням шляху, запиту та фрагмента URL.",
+    "message": "Неофіційний інструмент: веде з duckduckgo.com і www.duckduckgo.com на start.duckduckgo.com, зберігаючи шлях і запит.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Неофіційне)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Активно. Переходи на DuckDuckGo переспрямовуються.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Активно. Переходи на duckduckgo.com переспрямовуються на start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Ця вкладка на DuckDuckGo — переспрямування…",
+    "message": "Переспрямування цієї вкладки на start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "Доступ до сайту вимкнено. Дозвольте доступ для переспрямування duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Дозволити доступ до сайту",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "Правило переспрямування",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Переспрямовує $APEX_HOST$ і $WWW_HOST$ на $TARGET_HOST$. Шлях і пошуковий запит зберігаються.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Переспрямовує $APEX_HOST$ і $WWW_HOST$ на $TARGET_HOST$, зберігаючи шлях, запит і фрагмент.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Незалежне розширення. Не пов'язане з DuckDuckGo, Inc. і не схвалене компанією.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

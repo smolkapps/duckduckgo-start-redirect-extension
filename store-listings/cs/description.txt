@@ -1,14 +1,16 @@
-Přesměrování DuckDuckGo → Start automaticky převádí návštěvy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com při plném zachování cesty URL, vyhledávacích parametrů i fragmentu adresy.
+Start Redirect (Neoficiální) přesměrovává návštěvy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com a ponechává cestu, vyhledávací dotaz, parametry i fragment URL beze změny.
 
-Proč start.duckduckgo.com?
-start.duckduckgo.com funguje jako samostatný origin DuckDuckGo, který uživatelé využívají pro čisté vyhledávání bez starých cookies. Nemusíte ručně upravovat adresní řádek ani udržovat speciální záložky – každé hledání na duckduckgo.com se rovnou otevře na start.duckduckgo.com.
+Jde o nezávislé open-source rozšíření. Není nijak spojeno, sponzorováno ani schváleno společností DuckDuckGo, Inc.
 
-Jak rozšíření funguje
-• Síťové přesměrování (declarativeNetRequest): Přepíše požadavek hlavního rámce ještě před načtením duckduckgo.com, bez probliknutí stránky a bez duplicitní položky v historii tlačítka Zpět.
-• Záložní zachycení navigace (webNavigation.onBeforeNavigate): Používá totožnou kontrolu domény v prohlížečích Chrome i Firefox, pokud přechod obejde statické pravidlo.
-• Přesná shoda domény: Přepisuje výhradně duckduckgo.com a www.duckduckgo.com. Subdomény start., html., lite., links. i vnořené rámce zůstávají beze změny.
-• Přechod na HTTPS: Nešifrované požadavky http:// se automaticky převádějí na https://start.duckduckgo.com.
+Proč používat start.duckduckgo.com?
+start.duckduckgo.com běží na odděleném původu od duckduckgo.com, takže nastavení uložená na duckduckgo.com se nemusí přenést. Použijte toto rozšíření, pokud dáváte přednost vyhledávání na start.duckduckgo.com bez ručního přepisování adresního řádku nebo zvláštní záložky.
+
+Jak to funguje
+• Statické síťové přesměrování (declarativeNetRequestWithHostAccess): Přepisuje hlavní požadavek dříve, než se načte duckduckgo.com, bez probliknutí stránky, bez skriptu na pozadí a bez zbytečného záznamu pro tlačítko Zpět.
+• Přesná shoda domény: Přepisují se jen duckduckgo.com a www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com ani vnořené rámce se nemění.
+• Automatický přechod na HTTPS: Obyčejné návštěvy http:// na duckduckgo.com nebo www.duckduckgo.com se přesměrují na https://start.duckduckgo.com.
+• Jasný stav oprávnění: Pokud je přístup k webu vypnutý (například ve Firefoxu nebo v Chromu v režimu „Při kliknutí“), vyskakovací okno vás upozorní a nabídne tlačítko pro povolení.
 
 Soukromí a oprávnění
-• Žádný sběr dat, žádná analytika a žádné vlastní síťové požadavky.
-• Oprávnění slouží pouze lokálně v prohlížeči k provedení přesměrování a zobrazení stavu karty ve vyskakovacím okně.
+• Žádný sběr dat, žádná analytika a žádné externí síťové požadavky.
+• Vyžaduje pouze declarativeNetRequestWithHostAccess, activeTab (po kliknutí na ikonu pro kontrolu nebo přesměrování aktivního panelu) a přístup omezený na duckduckgo.com a www.duckduckgo.com. Nežádá oprávnění ke čtení historie prohlížení.

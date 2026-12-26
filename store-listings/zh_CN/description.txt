@@ -1,14 +1,16 @@
-DuckDuckGo → Start 重定向可将针对 duckduckgo.com 和 www.duckduckgo.com 的访问自动跳转至 start.duckduckgo.com，同时完整保留 URL 路径、搜索参数与哈希片段。
+Start Redirect（非官方）会将对 duckduckgo.com 和 www.duckduckgo.com 的访问自动重定向至 start.duckduckgo.com，同时完整保留网址路径、搜索词、参数和锚点片段。
 
-为什么使用 start.duckduckgo.com？
-start.duckduckgo.com 是独立于 duckduckgo.com 的单独源（origin），常用于保持干净、清爽 Cookie 状态的搜索入口。无需手动修改地址栏或维护额外书签，从地址栏发起的每一次 DuckDuckGo 搜索都会直接打开 start.duckduckgo.com。
+这是一个独立的开源扩展程序，与 DuckDuckGo, Inc. 没有任何隶属、赞助或官方背书关系。
+
+为什么要使用 start.duckduckgo.com？
+start.duckduckgo.com 运行在与 duckduckgo.com 分离的源上，因此保存在 duckduckgo.com 上的网站设置可能不会同步过去。如果你更习惯在 start.duckduckgo.com 上搜索，又不想每次手动修改地址栏或维护单独书签，可以使用此扩展程序。
 
 工作原理
-• 网络层重定向（declarativeNetRequest）：在页面加载前直接改写主框架请求，无页面闪烁，也不会在“后退”按钮历史中留下多余记录。
-• 导航兜底机制（webNavigation.onBeforeNavigate）：当个别跳转未触发静态规则时，在 Chrome 与 Firefox 中执行完全一致的精确域名匹配。
-• 精确主机匹配：仅改写 duckduckgo.com 与 www.duckduckgo.com；start.、html.、lite.、links. 等功能子域名以及内嵌框架均不受影响。
-• 自动升级 HTTPS：所有 http:// 请求均直接升级为 https://start.duckduckgo.com。
+• 静态网络层重定向（declarativeNetRequestWithHostAccess）：在 duckduckgo.com 加载之前直接改写顶层页面请求，没有页面闪烁、没有后台常驻脚本，也不会在“后退”按钮中留下多余历史记录。
+• 精确主机名匹配：仅改写 duckduckgo.com 和 www.duckduckgo.com。start.duckduckgo.com、html.duckduckgo.com、lite.duckduckgo.com、links.duckduckgo.com 以及子框架均不受影响。
+• 自动升级 HTTPS：普通的 http:// 访问会自动跳转至 https://start.duckduckgo.com。
+• 清晰的权限状态提示：若网站访问权限被关闭（例如在 Firefox 中，或 Chrome 设为“点击时”），弹窗会明确提示并提供授权按钮。
 
 隐私与权限
-• 零数据收集、零统计遥测、无任何外部网络请求。
-• 所需权限仅在浏览器本地用于执行域名重定向及在工具栏弹窗中显示当前标签页状态。
+• 零数据收集、零统计分析、无外部网络请求。
+• 仅请求 declarativeNetRequestWithHostAccess、activeTab（点击工具栏图标检查或跳转当前标签页时使用）以及仅限 duckduckgo.com 与 www.duckduckgo.com 的主机权限，不请求读取浏览历史权限。

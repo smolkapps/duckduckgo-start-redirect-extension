@@ -1,14 +1,16 @@
-DuckDuckGo → Start Weiterleitung schickt Aufrufe von duckduckgo.com und www.duckduckgo.com automatisch an start.duckduckgo.com und behält dabei URL-Pfad, Suchparameter und Hash-Fragment unverändert bei.
+Start Redirect (Inoffiziell) leitet Aufrufe von duckduckgo.com und www.duckduckgo.com automatisch auf start.duckduckgo.com um und behält dabei Pfad, Suchanfrage, Parameter und Hash-Fragment bei.
+
+Dies ist eine unabhängige Open-Source-Erweiterung. Sie steht in keiner Verbindung zu DuckDuckGo, Inc. und wird von dort weder gesponsert noch unterstützt.
 
 Warum start.duckduckgo.com?
-start.duckduckgo.com ist eine eigene Origin von DuckDuckGo, die häufig für eine saubere, Cookie-frische Suchseite genutzt wird. Statt den Hostnamen in der Adressleiste manuell anzupassen oder eigene Lesezeichen zu pflegen, landet jede Suche über duckduckgo.com direkt auf start.duckduckgo.com.
+start.duckduckgo.com läuft auf einem eigenen Ursprung getrennt von duckduckgo.com, sodass auf duckduckgo.com gespeicherte Website-Einstellungen möglicherweise nicht übernommen werden. Nutze diese Erweiterung, wenn du lieber auf start.duckduckgo.com suchst, ohne die Adresszeile von Hand anzupassen oder ein eigenes Lesezeichen zu pflegen.
 
-Funktionsweise
-• Weiterleitung auf Netzwerkebene (declarativeNetRequest): Schreibt Hauptframe-Anfragen vor dem Laden von duckduckgo.com um – ohne kurzes Aufblitzen der Seite und ohne doppelten Verlaufseintrag beim Zurück-Button.
-• Navigations-Fallback (webNavigation.onBeforeNavigate): Wendet dieselbe exakte Hostprüfung in Chrome und Firefox an, falls eine Navigation nicht von der statischen Regel erfasst wird.
-• Exakter Host-Abgleich: Nur duckduckgo.com und www.duckduckgo.com werden umgeleitet. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com sowie eingebettete Frames bleiben unberührt.
-• HTTPS-Upgrade: Unverschlüsselte http://-Aufrufe werden direkt auf https://start.duckduckgo.com gehoben.
+So funktioniert es
+• Statische Netzwerk-Weiterleitung (declarativeNetRequestWithHostAccess): Schreibt Hauptdokument-Anfragen um, bevor duckduckgo.com lädt. Kein kurzes Aufblitzen, kein Hintergrund-Worker und kein zusätzlicher Eintrag für die Zurück-Taste.
+• Exakter Host-Abgleich: Nur duckduckgo.com und www.duckduckgo.com werden umgeschrieben. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com sowie Subframes bleiben unberührt.
+• Automatisches HTTPS-Upgrade: Einfache http://-Aufrufe von duckduckgo.com oder www.duckduckgo.com landen direkt auf https://start.duckduckgo.com.
+• Klarer Zugriffsstatus: Ist der Website-Zugriff deaktiviert (etwa in Firefox oder in Chrome unter „Beim Klicken“), weist das Popup darauf hin und bietet eine Schaltfläche zum Freigeben.
 
 Datenschutz und Berechtigungen
-• Keine Datenerhebung, keine Telemetrie und keine eigenen Netzwerkanfragen.
-• Alle Berechtigungen arbeiten ausschließlich lokal im Browser, um die Weiterleitung auszuführen und den Status im Popup anzuzeigen.
+• Keine Datenerfassung, keine Analysen und keine externen Netzwerkanfragen.
+• Fordert ausschließlich declarativeNetRequestWithHostAccess, activeTab (beim Klick auf das Symbol zum Prüfen oder Umleiten des aktiven Tabs) sowie Host-Zugriff auf duckduckgo.com und www.duckduckgo.com an. Es wird kein Zugriff auf den Browserverlauf angefordert.

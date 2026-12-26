@@ -1,7 +1,7 @@
 {
   "name": "duckduckgo-start-redirect-extension",
-  "version": "1.0.0",
-  "description": "Firefox/Chrome MV3 WebExtension that redirects duckduckgo.com to start.duckduckgo.com.",
+  "version": "1.1.0",
+  "description": "Unofficial Chrome/Firefox MV3 extension that redirects duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com.",
   "type": "module",
   "license": "MIT",
   "author": "smolkai <smolkai@users.noreply.github.com>",

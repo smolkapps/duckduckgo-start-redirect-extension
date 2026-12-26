@@ -1,14 +1,16 @@
-Presmerovanie DuckDuckGo → Start automaticky smeruje návštevy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com, pričom zachováva cestu URL, vyhľadávacie parametre aj fragment adresy.
+Start Redirect (Neoficiálne) presmerúva návštevy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com a zachováva cestu, vyhľadávací dopyt, parametre aj fragment URL.
 
-Prečo start.duckduckgo.com?
-start.duckduckgo.com predstavuje samostatný origin vyhľadávača DuckDuckGo, obľúbený na vyhľadávanie s čistým stavom súborov cookie. Namiesto ručného prepisovania panela s adresou alebo udržiavania vlastných záložiek sa každé hľadanie na duckduckgo.com otvorí priamo na start.duckduckgo.com.
+Toto je nezávislé open-source rozšírenie. Nie je prepojené, sponzorované ani schválené spoločnosťou DuckDuckGo, Inc.
+
+Prečo používať start.duckduckgo.com?
+start.duckduckgo.com funguje na oddelenom pôvode od duckduckgo.com, takže nastavenia uložené na duckduckgo.com sa nemusia preniesť. Použite toto rozšírenie, ak uprednostňujete vyhľadávanie na start.duckduckgo.com bez ručného upravovania adresného riadka či osobitnej záložky.
 
 Ako to funguje
-• Presmerovanie na sieťovej vrstve (declarativeNetRequest): Prepíše požiadavku hlavného rámca ešte pred načítaním duckduckgo.com – bez prebliknutia stránky a bez zbytočných záznamov v histórii tlačidla Späť.
-• Záložná kontrola navigácie (webNavigation.onBeforeNavigate): Uplatňuje rovnakú presnú kontrolu domény v prehliadačoch Chrome a Firefox, ak navigácia obíde statické pravidlo.
-• Presná zhoda hostiteľa: Menia sa iba domény duckduckgo.com a www.duckduckgo.com. Subdomény start., html., lite., links. a vnútorné rámce zostávajú nedotknuté.
-• Prechod na HTTPS: Požiadavky cez http:// sa automaticky prepnú na https://start.duckduckgo.com.
+• Statické sieťové presmerovanie (declarativeNetRequestWithHostAccess): Prepíše hlavnú požiadavku ešte pred načítaním duckduckgo.com, bez prebliknutia stránky, bez skriptu na pozadí a bez záznamu navyše v tlačidle Späť.
+• Presná zhoda hostiteľa: Prepisujú sa iba duckduckgo.com a www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com a vnorený obsah zostávajú nedotknuté.
+• Automatický prechod na HTTPS: Bežné návštevy http:// na duckduckgo.com alebo www.duckduckgo.com sa presmerujú na https://start.duckduckgo.com.
+• Jasný stav prístupu k webu: Ak je prístup k doméne vypnutý (napríklad vo Firefoxe alebo v Chrome v režime „Po kliknutí“), vyskakovacie okno na to upozorní a ponúkne tlačidlo na zapnutie.
 
 Súkromie a povolenia
-• Žiadny zber údajov, žiadna telemetria a žiadne externé sieťové pripojenia.
-• Povolenia sa využívajú iba lokálne v prehliadači na vykonanie presmerovania a zobrazenie stavu karty.
+• Žiadny zber údajov, žiadna analytika a žiadne externé sieťové požiadavky.
+• Vyžaduje iba declarativeNetRequestWithHostAccess, activeTab (po kliknutí na ikonu na kontrolu alebo presmerovanie aktuálnej karty) a prístup obmedzený na duckduckgo.com a www.duckduckgo.com. Nevyžaduje povolenie na históriu prehliadania.

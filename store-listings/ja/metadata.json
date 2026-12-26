@@ -1,8 +1,8 @@
 {
   "locale": "ja",
-  "name": "DuckDuckGo → Start リダイレクト",
-  "summary": "パスや検索クエリ、URLフラグメントを保持したまま duckduckgo.com と www.duckduckgo.com を start.duckduckgo.com に転送します。",
+  "name": "Start Redirect（非公式）",
+  "summary": "非公式ツール：duckduckgo.com と www.duckduckgo.com をパスや検索語ごと start.duckduckgo.com へ転送します。",
   "description_file": "description.txt",
-  "policy_revision": "2026-12-25.v1",
-  "en_source_sha256": "151bb11b0b51c633760115ed1e26d36237d28a98a591f7849cd24399b92ce543"
+  "policy_revision": "2026-12-26.v2",
+  "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"
 }

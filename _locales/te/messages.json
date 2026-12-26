@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start దారిమళ్లింపు",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (అనధికారికం)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "పాత్, శోధన ప్రశ్న, URL భాగాన్ని అలాగే ఉంచి duckduckgo.com మరియు www.duckduckgo.com ను start.duckduckgo.com కు మళ్లిస్తుంది.",
+    "message": "అనధికారిక సాధనం: duckduckgo.com, www.duckduckgo.com లను పాత్, క్వెరీతో start.duckduckgo.com కి మళ్లిస్తుంది.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (అనధికారికం)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "సక్రియం. DuckDuckGo సందర్శనలు దారిమళ్లించబడుతున్నాయి.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "యాక్టివ్. duckduckgo.com సందర్శనలు start.duckduckgo.com కి మళ్లించబడతాయి.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "ఈ ట్యాబ్ DuckDuckGo లో ఉంది — దారిమళ్లిస్తోంది…",
+    "message": "ఈ ట్యాబ్‌ను start.duckduckgo.com కి మళ్లిస్తోంది…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "సైట్ యాక్సెస్ ఆఫ్‌లో ఉంది. duckduckgo.com మళ్లించడానికి అనుమతి ఇవ్వండి.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "సైట్ యాక్సెస్ అనుమతించు",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "దారిమళ్లింపు నియమం",
+    "message": "మళ్లింపు నియమం",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ మరియు $WWW_HOST$ లను $TARGET_HOST$ కు దారిమళ్లిస్తుంది. పాత్ మరియు ప్రశ్న భద్రంగా ఉంటాయి.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$, $WWW_HOST$ లను పాత్, క్వెరీ మరియు హ్యాష్‌తో $TARGET_HOST$ కి మారుస్తుంది.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "స్వతంత్ర ఎక్స్‌టెన్షన్. DuckDuckGo, Inc. తో అనుబంధం లేదా ఆమోదం లేదు.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

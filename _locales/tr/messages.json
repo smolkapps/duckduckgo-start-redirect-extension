@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start Yönlendirici",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Resmi değil)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "duckduckgo.com ve www.duckduckgo.com adreslerini yol, sorgu ve URL parçasını koruyarak start.duckduckgo.com’a yönlendirir.",
+    "message": "Resmi olmayan araç: duckduckgo.com ve www.duckduckgo.com adreslerini yol ve sorguyla start.duckduckgo.com'a yönlendirir.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Resmi değil)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Etkin. DuckDuckGo ziyaretleri yönlendiriliyor.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Etkin. duckduckgo.com ziyaretleri start.duckduckgo.com adresine yönlendiriliyor.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Bu sekme DuckDuckGo’da — yönlendiriliyor…",
+    "message": "Bu sekme start.duckduckgo.com adresine yönlendiriliyor…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "Site erişimi kapalı. duckduckgo.com yönlendirmesi için erişime izin verin.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Site erişimine izin ver",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "Yönlendirme eşlemesi",
+    "message": "Yönlendirme kuralı",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ ve $WWW_HOST$ adreslerini $TARGET_HOST$ adresine yönlendirir. Yol ve sorgu korunur.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$ ve $WWW_HOST$ adreslerini yol, sorgu ve parçayı koruyarak $TARGET_HOST$ adresine yönlendirir.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Bağımsız uzantı. DuckDuckGo, Inc. ile bağlantılı değildir ve şirket tarafından onaylanmamıştır.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

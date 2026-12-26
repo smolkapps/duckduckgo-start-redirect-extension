@@ -1,14 +1,16 @@
-DuckDuckGo → Start Yönlendirici, duckduckgo.com ve www.duckduckgo.com ziyaretlerini URL yolunu, arama parametrelerini ve hash parçasını değiştirmeden otomatik olarak start.duckduckgo.com adresine gönderir.
+Start Redirect (Resmi değil), duckduckgo.com ve www.duckduckgo.com ziyaretlerini yol, arama sorgusu, parametreler ve hash bölümünü bozmadan start.duckduckgo.com adresine yönlendirir.
+
+Bu, bağımsız bir açık kaynak uzantıdır. DuckDuckGo, Inc. ile bağlantılı değildir, sponsorluğu veya onayı yoktur.
 
 Neden start.duckduckgo.com?
-start.duckduckgo.com, çerez açısından temiz bir başlangıç sayfası isteyen kullanıcıların tercih ettiği ayrı bir DuckDuckGo kaynağıdır (origin). Adres çubuğunu elle düzenlemeye veya ayrı yer imleri tutmaya gerek kalmadan duckduckgo.com üzerindeki her arama doğrudan start.duckduckgo.com üzerinde açılır.
+start.duckduckgo.com, duckduckgo.com adresinden ayrı bir kaynakta çalışır; bu nedenle duckduckgo.com üzerinde kaydedilen site ayarları taşınmayabilir. Adres çubuğunu elle düzenlemeden veya ayrı bir yer imi tutmadan start.duckduckgo.com üzerinde arama yapmak istiyorsanız bu uzantıyı kullanabilirsiniz.
 
 Nasıl çalışır?
-• Ağ katmanında yönlendirme (declarativeNetRequest): Sayfa yüklenmeden önce ana çerçeve isteğini yeniden yazar; ekran titremesi yaşanmaz ve Geri düğmesi geçmişinde fazladan kayıt oluşmaz.
-• Gezinme yedeği (webNavigation.onBeforeNavigate): Statik kuralın devreye girmediği geçişlerde Chrome ve Firefox üzerinde aynı tam alan adı kontrolünü çalıştırır.
-• Tam alan adı eşleşmesi: Yalnızca duckduckgo.com ve www.duckduckgo.com yönlendirilir. start., html., lite., links. alt alan adları ve gömülü çerçeveler olduğu gibi bırakılır.
-• HTTPS yükseltmesi: Şifresiz http:// istekleri doğrudan https://start.duckduckgo.com adresine yükseltilir.
+• Statik ağ yönlendirmesi (declarativeNetRequestWithHostAccess): Ana sayfa isteğini duckduckgo.com yüklenmeden önce yeniden yazar; sayfa parlaması, arka plan betiği veya Geri düğmesinde fazladan geçmiş kaydı oluşturmaz.
+• Tam alan adı eşleşmesi: Yalnızca duckduckgo.com ve www.duckduckgo.com yeniden yazılır. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com ve alt çerçevelere dokunulmaz.
+• Otomatik HTTPS yükseltmesi: duckduckgo.com veya www.duckduckgo.com için düz http:// istekleri https://start.duckduckgo.com adresine yönlendirilir.
+• Açık site erişimi durumu: Site erişimi kapalıysa (örneğin Firefox'ta veya Chrome'da "Tıklandığında" modunda) açılır pencere bunu bildirir ve izin vermek için bir düğme gösterir.
 
 Gizlilik ve izinler
-• Veri toplama yok, analiz/telemetri yok ve dış sunuculara hiçbir ağ isteği gönderilmez.
-• İzinler yalnızca tarayıcınızın içinde yönlendirmeyi gerçekleştirmek ve araç çubuğu penceresinde sekme durumunu göstermek için kullanılır.
+• Veri toplama yok, analitik yok, dış ağ isteği yok.
+• Yalnızca declarativeNetRequestWithHostAccess, activeTab (mevcut sekmeyi kontrol etmek veya yönlendirmek için simgeye tıkladığınızda) ve duckduckgo.com ile www.duckduckgo.com ile sınırlı site erişimi ister. Tarama geçmişi izni istemez.

@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start रीडायरेक्ट",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (अनधिकृत)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "पाथ, शोध क्वेरी आणि URL भाग कायम ठेवून duckduckgo.com व www.duckduckgo.com ला start.duckduckgo.com वर रीडायरेक्ट करते.",
+    "message": "अनधिकृत साधन: duckduckgo.com व www.duckduckgo.com पाथ आणि क्वेरीसह start.duckduckgo.com वर रीडायरेक्ट करते.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (अनधिकृत)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "सक्रिय. DuckDuckGo भेटी रीडायरेक्ट केल्या जात आहेत.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "सक्रिय. duckduckgo.com भेटी start.duckduckgo.com वर रीडायरेक्ट होतील.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "हा टॅब DuckDuckGo वर आहे — रीडायरेक्ट करत आहे…",
+    "message": "हा टॅब start.duckduckgo.com वर रीडायरेक्ट होत आहे…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "साइट प्रवेश बंद आहे. duckduckgo.com रीडायरेक्ट करण्यासाठी परवानगी द्या.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "साइट प्रवेशास परवानगी द्या",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "रीडायरेक्ट नियम",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ आणि $WWW_HOST$ यांना $TARGET_HOST$ वर रीडायरेक्ट करते. पाथ आणि क्वेरी जतन राहतात.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$ व $WWW_HOST$ यांना पाथ, क्वेरी आणि हॅशसह $TARGET_HOST$ वर पाठवते.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "स्वतंत्र एक्स्टेंशन. DuckDuckGo, Inc. शी संबंधित किंवा त्यांच्याद्वारे समर्थित नाही.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

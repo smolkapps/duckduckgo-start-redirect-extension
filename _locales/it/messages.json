@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Reindirizzamento DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Non ufficiale)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Reindirizza duckduckgo.com e www.duckduckgo.com a start.duckduckgo.com mantenendo percorso, query di ricerca e frammento.",
+    "message": "Strumento non ufficiale: invia duckduckgo.com e www.duckduckgo.com a start.duckduckgo.com mantenendo percorso e ricerca.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Non ufficiale)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Attivo. Le visite a DuckDuckGo vengono reindirizzate.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Attiva. Le visite a duckduckgo.com vengono reindirizzate a start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Questa scheda è su DuckDuckGo — reindirizzamento…",
+    "message": "Reindirizzamento di questa scheda a start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "Accesso al sito disattivato. Consenti l'accesso per reindirizzare duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Consenti accesso al sito",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "Mappatura di reindirizzamento",
+    "message": "Regola di reindirizzamento",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Reindirizza $APEX_HOST$ e $WWW_HOST$ a $TARGET_HOST$. Percorso e query vengono mantenuti.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Reindirizza $APEX_HOST$ e $WWW_HOST$ a $TARGET_HOST$ mantenendo percorso, query e frammento.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Estensione indipendente. Non affiliata né approvata da DuckDuckGo, Inc.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

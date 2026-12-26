@@ -1,117 +1,118 @@
-# DuckDuckGo → Start Redirect
+# Start Redirect (Unofficial)
 
-A tiny Manifest V3 WebExtension (Firefox + Chrome) that redirects
-`duckduckgo.com` and `www.duckduckgo.com` to **`start.duckduckgo.com`**,
-preserving your path, query string, and fragment.
+A small Manifest V3 browser extension for Chromium and Firefox that redirects `duckduckgo.com` and `www.duckduckgo.com` to **`start.duckduckgo.com`**, keeping your URL path, query string, and hash fragment intact.
 
-## Why
+> **Unofficial extension:** This is an independent, free, open-source project under the MIT license. It isn't affiliated with, sponsored by, or endorsed by DuckDuckGo, Inc.
 
-`start.duckduckgo.com` is a distinct origin from `duckduckgo.com`. Some people
-deliberately route their searches through `start.` for a cleaner /
-cookie-fresh search origin (the original author's stated goal was cookie
-clearing). This extension makes that automatic: type a query in the address
-bar, hit DuckDuckGo, and you land on `start.` every time — without manually
-editing the host or keeping a bookmark.
+<p align="center">
+  <img src="docs/screenshots/popup-light.png" alt="Start Redirect toolbar popup in light mode showing active status, duckduckgo.com to start.duckduckgo.com rule, and non-affiliation notice" width="320" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/popup-dark.png" alt="Start Redirect toolbar popup in dark mode showing active status, duckduckgo.com to start.duckduckgo.com rule, and non-affiliation notice" width="320" />
+</p>
 
+## Why use `start.duckduckgo.com`?
+
+`start.duckduckgo.com` runs on a separate origin from `duckduckgo.com`, so site settings saved on `duckduckgo.com` may not carry over. If you prefer searching on `start.duckduckgo.com` without editing the address bar by hand or keeping a separate bookmark, this extension sends any link, bookmark, or address-bar search aimed at `duckduckgo.com` straight there.
+
+```text
+https://duckduckgo.com/?q=privacy      ->  https://start.duckduckgo.com/?q=privacy
+https://www.duckduckgo.com/settings    ->  https://start.duckduckgo.com/settings
+https://duckduckgo.com/?q=cats#images  ->  https://start.duckduckgo.com/?q=cats#images
+http://duckduckgo.com/?q=upgrade       ->  https://start.duckduckgo.com/?q=upgrade
 ```
-https://duckduckgo.com/?q=privacy   →   https://start.duckduckgo.com/?q=privacy
-https://www.duckduckgo.com/settings →   https://start.duckduckgo.com/settings
+
+## Install
+
+Prebuilt Chromium and Firefox archives (with SHA-256 checksums) are published on the [GitHub Releases](https://github.com/smolkapps/duckduckgo-start-redirect-extension/releases/latest) page. The extension isn't yet listed on the Chrome Web Store or Mozilla Add-ons (AMO), so manual installation from a release zip is the current way to install it.
+
+### Chrome, Brave, Edge, or Arc (Chrome 96+)
+
+1. Download `start-redirect-ddg-chromium-<version>.zip` from the latest release and unzip it into a permanent folder (Chrome reads unpacked extensions directly from that folder).
+2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+
+### Firefox (temporary test load)
+
+1. Download `start-redirect-ddg-firefox-<version>.zip` from the latest release and unzip it.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and pick `manifest.json` inside the unzipped folder.
+
+Unsigned Firefox add-ons can only be loaded temporarily in standard Firefox releases, so Firefox removes them when you restart the browser. Note that the Firefox package passes Mozilla's `addons-linter` with 0 errors and 0 warnings, and targets Firefox 140+ / Firefox for Android 142+ in its manifest, but it hasn't yet been runtime-tested in a live Firefox desktop or Android browser. If Firefox starts with site access turned off for `duckduckgo.com`, open the toolbar popup and click **Allow site access**.
+
+### Private / Incognito windows
+
+Both Chrome and Firefox keep extensions disabled in Incognito or Private windows by default. If you want redirects there too, turn on **Allow in Incognito** (Chrome) or **Run in Private Windows** (Firefox) in your browser's extension details.
+
+### Verify downloads
+
+Each release includes `SHA256SUMS.txt` covering both archives. After downloading your zip and `SHA256SUMS.txt` into the same directory, run:
+
+```bash
+shasum -a 256 --ignore-missing -c SHA256SUMS.txt   # macOS
+sha256sum --ignore-missing -c SHA256SUMS.txt       # Linux
 ```
 
 ## How it works
 
-Two layers, both derived from one source of truth
-(`SOURCE_HOSTS` / `TARGET_HOST` in `src/rewrite.ts`):
+All redirect rules are generated from one file (`src/rewrite.ts`) into 4 static Manifest V3 `declarativeNetRequest` rules (`rules.json`, covering `http://` and `https://` for both `duckduckgo.com` and `www.duckduckgo.com`). Because the browser applies those static rules at the network layer before `duckduckgo.com` begins loading, network-layer redirects run with no background service worker, no page flash, and no extra entry added to your Back button history. Plain `http://` visits to either host are upgraded to `https://start.duckduckgo.com` at the same time.
 
-1. **`declarativeNetRequest` static rules** (`rules.json`, generated from
-   `src/rules.ts`). These fire at the network layer on the `main_frame`
-   request, before the original page loads — no flash of `duckduckgo.com`, no
-   extra back-button history entry. This is the primary mechanism.
-2. **`webNavigation.onBeforeNavigate` fallback** (`src/background.ts`). Runs the
-   identical pure `rewriteUrl()` logic as a belt-and-suspenders for installs /
-   transitions where the static rule doesn't apply, and to keep behavior
-   identical across browsers.
+If you already have a `duckduckgo.com` tab open (for instance before installing or before granting site access) and click the toolbar icon, the popup uses `activeTab` to redirect that open tab directly.
 
-### What it deliberately does *not* touch
+### What it leaves alone
 
-- `start.duckduckgo.com` itself — guarded against, so there is no redirect loop.
-- Other functional subdomains: `html.`, `lite.`, `links.`, etc. — left alone so
-  those endpoints keep working.
-- Suffix-spoof lookalikes like `duckduckgo.com.evil.example` — host matching is
-  **exact**, never a suffix match.
-- `http://` is upgraded to `https://` on the rewrite (never a cleartext
-  downgrade).
+- `start.duckduckgo.com` itself, so there is never a redirect loop.
+- Other DuckDuckGo subdomains (`html.duckduckgo.com`, `lite.duckduckgo.com`, `links.duckduckgo.com`, and others).
+- Subframes (`iframe` embeds) and subresources.
+- Lookalike domains such as `duckduckgo.com.example.com`, because matching is pinned to the exact host.
 
-## Permissions
+## Permissions and privacy
 
-| Permission             | Why |
-| ---------------------- | --- |
-| `declarativeNetRequest`| Apply the static host-redirect rule. |
-| `webNavigation`        | The fallback redirect listener. |
-| `tabs`                 | Issue `tabs.update()` in the fallback and reflect status in the popup. |
-| host: `*://(www.)duckduckgo.com/*` | Scope of the rules and listener. |
+This extension collects zero data, runs no analytics, makes no external network calls, and runs no background script.
 
-No analytics, no network calls of its own, no remote code.
+| Permission | Why it's needed |
+| --- | --- |
+| `declarativeNetRequestWithHostAccess` | Applies the 4 static host-redirect rules strictly on hosts you allow. Doesn't trigger Chrome's broad "Block content on any page" warning. |
+| `activeTab` | Lets the toolbar popup check and redirect the current tab when you click the icon (for example, a tab already open on `duckduckgo.com` before install). Doesn't request browsing-history access. |
+| Host access: `*://duckduckgo.com/*`, `*://www.duckduckgo.com/*` | Limits redirects to those two exact hosts. Chrome will still ask you to allow the extension to read and change data on `duckduckgo.com` and `www.duckduckgo.com`, and nothing else. If you switch site access to "On click" in Chrome or keep host access off in Firefox, the popup detects it and shows an **Allow site access** button. |
 
-## Build
+## Build from source
 
-All install/build/test is offloaded; locally you only need Node ≥ 20.
+Requires Node.js 20 or newer (plus Python 3 if you want to run the localization test suite).
 
 ```bash
 npm install
-npm run build      # gen rules → vite build → assemble & validate dist/
-npm test           # vitest unit tests
-npm run package    # build + produce web-ext.zip
+npm run typecheck  # TypeScript check
+npm run package    # build dist/ (Firefox) + dist-chromium/ (Chromium) + release zips + SHA256SUMS.txt
+npm test           # Vitest unit tests + Python localization and store-listing checks
 ```
 
-Output lands in `dist/` (a complete, loadable extension) and `web-ext.zip`
-(ready for AMO / Chrome Web Store).
+Built outputs land in:
 
-## Load it unpacked
-
-**Chrome / Edge**
-
-1. `npm run build`
-2. Go to `chrome://extensions`, enable *Developer mode*.
-3. *Load unpacked* → select the `dist/` folder.
-
-**Firefox**
-
-1. `npm run build`
-2. Go to `about:debugging#/runtime/this-firefox`.
-3. *Load Temporary Add-on…* → select `dist/manifest.json`.
+- `dist/` (Firefox MV3 layout with `browser_specific_settings` targeting Firefox 140+ / Firefox for Android 142+, plus a mirrored `nb` Norwegian locale folder; passes `addons-linter`, not yet runtime-tested on live Firefox)
+- `dist-chromium/` (Chromium MV3 layout omitting Firefox-only manifest keys and declaring `minimum_chrome_version: "96"`)
+- `release/start-redirect-ddg-chromium-<version>.zip`, `release/start-redirect-ddg-firefox-<version>.zip`, and `release/SHA256SUMS.txt`
 
 ## Project layout
 
-```
-_locales/         45 WebExtension locale bundles (incl. Burmese `my`)
-store-listings/   localized Chrome Web Store / AMO descriptions & policy revision metadata
+```text
+_locales/         45 WebExtension locale bundles (including RTL and Burmese `my`)
+docs/screenshots/ Light and dark popup screenshots captured from Chromium
+icons/            Brand-independent toolbar and store PNG icons (16, 32, 48, 128 px)
+store-listings/   Localized store summaries, descriptions, and policy-revision metadata
 src/
-  rewrite.ts      pure host-rewrite logic (the only thing with real behavior)
-  rules.ts        builds the declarativeNetRequest ruleset from rewrite.ts
-  background.ts   MV3 service worker + webNavigation fallback
-  i18n.ts         cross-browser WebExtension i18n + RTL/Bidi-safe DOM helper
-  popup.html/.ts  localized status popup
-  manifest.json   MV3 manifest (Chrome + Firefox via browser_specific_settings)
+  rewrite.ts      Pure host-rewrite logic and allowed host constants
+  rules.ts        Builds the 4 static declarativeNetRequest rules from rewrite.ts
+  i18n.ts         Cross-browser WebExtension i18n + RTL/Bidi-safe DOM interpolation
+  popup.html/.ts  Status popup with revocable host-permission detection
+  manifest.json   Manifest V3 source manifest
 scripts/
-  gen-rules.ts    src/rules.ts → src/rules.json
-  postbuild.ts    copy static assets & _locales/ into dist/ + validate manifest & i18n
-  zip.ts          dist/ → web-ext.zip
-test/             vitest suites for rewrite, rules, background, and popup i18n
-tests/            Python verification suite (`test_extension_i18n.py`) for all 45 locales
+  gen-rules.ts    Generates src/rules.json from src/rules.ts
+  postbuild.ts    Assembles and validates dist/ and dist-chromium/
+  zip.ts          Builds release zips and SHA256SUMS.txt
+test/             Vitest suites (rewrite, rules, i18n, popup)
+tests/            Python verification suite (test_extension_i18n.py) across all 45 locales
 ```
-
-## Tests
-
-The unit and localization suites cover the load-bearing logic exhaustively:
-apex/www rewriting, query/path/fragment preservation, http→https upgrade, the
-loop guard, exact-host matching (rejecting suffix spoofs and sibling
-subdomains), DNR rule shape, the background navigation handler, popup
-`browser.i18n`/`chrome.i18n` rendering (including RTL Bidi isolation and tall
-scripts), and deterministic validation across all 45 `_locales/` bundles and
-`store-listings/` (key/placeholder parity, `appName <= 45`, `appDesc <= 132`,
-NFC normalization, and policy-revision sync). See `test/` and `tests/`.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE). Free, open source, and has no tracking or paywalls.

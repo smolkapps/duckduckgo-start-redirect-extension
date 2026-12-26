@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-chromium/
+release/
 web-ext.zip
 *.log
 .DS_Store

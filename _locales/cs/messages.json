@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "Přesměrování DuckDuckGo → Start",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Neoficiální)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Přesměruje duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com se zachováním cesty, dotazu i fragmentu URL.",
+    "message": "Neoficiální nástroj: přesměruje duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com se zachováním cesty a dotazu.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Neoficiální)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktivní. Návštěvy DuckDuckGo jsou přesměrovány.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Aktivní. Návštěvy duckduckgo.com se přesměrovávají na start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Tato karta je na DuckDuckGo — přesměrování…",
+    "message": "Přesměrovávám tento panel na start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "Přístup k webu je vypnutý. Povolte přístup pro přesměrování duckduckgo.com.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Povolit přístup k webu",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "Pravidlo přesměrování",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Přesměruje $APEX_HOST$ a $WWW_HOST$ na $TARGET_HOST$. Cesta i dotaz zůstávají zachovány.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Přesměrovává $APEX_HOST$ a $WWW_HOST$ na $TARGET_HOST$ se zachováním cesty, dotazu a fragmentu.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Nezávislé rozšíření. Není spojeno se společností DuckDuckGo, Inc. ani jí podporováno.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

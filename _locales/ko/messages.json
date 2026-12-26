@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start 리디렉션",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (비공식)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "경로, 검색어, URL 해시를 그대로 유지하면서 duckduckgo.com과 www.duckduckgo.com을 start.duckduckgo.com으로 리디렉션합니다.",
+    "message": "비공식 도구: duckduckgo.com 및 www.duckduckgo.com을 경로·검색어 그대로 start.duckduckgo.com으로 이동합니다.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (비공식)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "활성화됨. DuckDuckGo 접속이 자동 리디렉션됩니다.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "활성화됨. duckduckgo.com 방문을 start.duckduckgo.com으로 리디렉션합니다.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "이 탭은 DuckDuckGo에 있습니다 — 리디렉션 중…",
+    "message": "이 탭을 start.duckduckgo.com으로 이동하는 중…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "사이트 액세스가 꺼져 있습니다. duckduckgo.com 리디렉션을 위해 권한을 허용하세요.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "사이트 액세스 허용",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
     "message": "리디렉션 규칙",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ 및 $WWW_HOST$ 주소를 $TARGET_HOST$ 주소로 리디렉션합니다. 경로와 검색어는 유지됩니다.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$ 및 $WWW_HOST$를 경로, 쿼리, 해시 그대로 $TARGET_HOST$로 전환합니다.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "독립 확장 프로그램입니다. DuckDuckGo, Inc.와 제휴하거나 승인받지 않았습니다.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

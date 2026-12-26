@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start -ohjaus",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect (Epävirallinen)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Ohjaa osoitteet duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com säilyttäen polun ja hakukyselyn.",
+    "message": "Epävirallinen työkalu: ohjaa duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com polku ja haku säilyttäen.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect (Epävirallinen)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Käytössä. DuckDuckGo-käynnit ohjataan edelleen.",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "Käytössä. Käynnit osoitteessa duckduckgo.com ohjataan osoitteeseen start.duckduckgo.com.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Tämä välilehti on DuckDuckGossa — ohjataan…",
+    "message": "Ohjataan tätä välilehteä osoitteeseen start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "Sivuston käyttöoikeus on pois päältä. Salli se, jotta duckduckgo.com ohjautuu.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "Salli sivuston käyttöoikeus",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "Uudelleenohjauksen kohde",
+    "message": "Uudelleenohjaussääntö",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Ohjaa osoitteet $APEX_HOST$ ja $WWW_HOST$ kohteeseen $TARGET_HOST$. Polku ja hakukysely säilyvät.",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "Ohjaa $APEX_HOST$ ja $WWW_HOST$ osoitteeseen $TARGET_HOST$ polku, haku ja tunniste säilyttäen.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "Itsenäinen laajennus. Ei liity DuckDuckGo, Inc:iin eikä ole sen hyväksymä.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

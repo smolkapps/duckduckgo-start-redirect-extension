@@ -1,35 +1,43 @@
 {
   "appName": {
-    "message": "DuckDuckGo → Start リダイレクト",
-    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters)."
+    "message": "Start Redirect（非公式）",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "パスや検索クエリ、URLフラグメントを保持したまま duckduckgo.com と www.duckduckgo.com を start.duckduckgo.com に転送します。",
+    "message": "非公式ツール：duckduckgo.com と www.duckduckgo.com をパスや検索語ごと start.duckduckgo.com へ転送します。",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect（非公式）",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
-    "message": "DuckDuckGo → Start",
+    "message": "Start Redirect",
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "有効です。DuckDuckGo へのアクセスを転送します。",
-    "description": "Popup status line when the extension is active and standing by."
+    "message": "有効です。duckduckgo.com へのアクセスを start.duckduckgo.com へ転送します。",
+    "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "このタブは DuckDuckGo です — リダイレクト中…",
+    "message": "このタブを start.duckduckgo.com へ転送しています…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
+  "statusNeedsAccess": {
+    "message": "サイトへのアクセスがオフです。duckduckgo.com を転送するには許可してください。",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "サイトアクセスを許可",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
   "flowAriaLabel": {
-    "message": "リダイレクト設定",
+    "message": "リダイレクト対応",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ と $WWW_HOST$ を $TARGET_HOST$ にリダイレクトします。パスと検索クエリは保持されます。",
-    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path and query preservation.",
+    "message": "$APEX_HOST$ と $WWW_HOST$ をパス・クエリ・フラグメント付きで $TARGET_HOST$ へ転送します。",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
         "content": "$1",
@@ -44,5 +52,9 @@
         "example": "start.duckduckgo.com"
       }
     }
+  },
+  "unofficialNotice": {
+    "message": "独立した拡張機能です。DuckDuckGo, Inc. との提携・公認はありません。",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

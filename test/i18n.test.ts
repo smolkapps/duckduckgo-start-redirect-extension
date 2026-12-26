@@ -37,12 +37,17 @@ function createFakeI18n(locale: string, dir: "ltr" | "rtl" = "ltr") {
       if (key === "@@bidi_dir") return dir;
       const entry = catalog[key];
       if (!entry) return "";
-      const subs =
+      const subs = (
         substitutions === undefined
           ? []
           : Array.isArray(substitutions)
             ? substitutions
-            : [substitutions];
+            : [substitutions]
+      ).map((s) => {
+        // Mirror Chromium's native C-string NUL termination in chrome.i18n.
+        const nul = s.indexOf("\u0000");
+        return nul >= 0 ? s.slice(0, nul) : s;
+      });
       let msg = entry.message;
       if (entry.placeholders) {
         for (const [phName, phDef] of Object.entries(entry.placeholders)) {
@@ -61,23 +66,18 @@ function createFakeI18n(locale: string, dir: "ltr" | "rtl" = "ltr") {
   };
 }
 
+const popupHtmlSource = readFileSync(resolve(here, "../src/popup.html"), "utf8");
+
 function mountPopupDom(): void {
-  document.documentElement.lang = "en";
-  document.documentElement.dir = "ltr";
-  document.head.innerHTML = `<title data-i18n="popupTitle">DuckDuckGo → Start</title>`;
-  document.body.innerHTML = `
-    <h1>
-      <span class="dot" aria-hidden="true"></span>
-      <span id="heading" data-i18n="popupTitle">DuckDuckGo → Start</span>
-    </h1>
-    <p id="status" data-i18n="statusActive">Active.</p>
-    <div class="flow" id="flow" dir="ltr" data-i18n-aria-label="flowAriaLabel" aria-label="Redirect mapping">
-      <span class="from">duckduckgo.com</span>
-      <span class="arrow" aria-hidden="true">→</span>
-      <span class="to">start.duckduckgo.com</span>
-    </div>
-    <footer id="footer"></footer>
-  `;
+  const withoutScripts = popupHtmlSource.replace(
+    /<script\b[^>]*>[\s\S]*?<\/script>/gi,
+    "",
+  );
+  const parsed = new DOMParser().parseFromString(withoutScripts, "text/html");
+  document.documentElement.lang = parsed.documentElement.lang || "en";
+  document.documentElement.dir = parsed.documentElement.dir || "ltr";
+  document.head.innerHTML = parsed.head.innerHTML;
+  document.body.innerHTML = parsed.body.innerHTML;
 }
 
 afterEach(() => {
@@ -89,7 +89,7 @@ describe("i18n helpers & popup rendering across canary locales", () => {
   it("falls back cleanly to English when neither browser nor chrome i18n is present", () => {
     expect(getUILanguage()).toBe("en");
     expect(getTextDirection()).toBe("ltr");
-    expect(getMessage("appName")).toBe("DuckDuckGo → Start Redirect");
+    expect(getMessage("appName")).toBe("Start Redirect (Unofficial)");
 
     const footer = document.createElement("footer");
     renderCodeInterpolatedMessage(footer, "popupFooter", [
@@ -98,7 +98,7 @@ describe("i18n helpers & popup rendering across canary locales", () => {
       "start.duckduckgo.com",
     ]);
     expect(footer.textContent).toBe(
-      "Redirects duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com. Path and query are preserved.",
+      "Rewrites duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com, keeping path, query, and fragment.",
     );
     expect(footer.querySelectorAll('code[dir="ltr"]')).toHaveLength(3);
   });
@@ -108,6 +108,7 @@ describe("i18n helpers & popup rendering across canary locales", () => {
     const updateSpy = vi.fn();
     (globalThis as unknown as { browser: unknown }).browser = {
       i18n: createFakeI18n("ar", "rtl"),
+      permissions: { contains: vi.fn().mockResolvedValue(true) },
       tabs: {
         query: vi.fn().mockResolvedValue([
           { id: 1, url: "https://start.duckduckgo.com/?q=privacy" },
@@ -118,10 +119,16 @@ describe("i18n helpers & popup rendering across canary locales", () => {
 
     await renderPopup(document);
 
+    const arCatalog = loadLocaleCatalog("ar");
     expect(document.documentElement.lang).toBe("ar");
     expect(document.documentElement.dir).toBe("rtl");
     expect(document.getElementById("flow")?.getAttribute("dir")).toBe("ltr");
-    expect(document.getElementById("status")?.textContent).toContain("DuckDuckGo");
+    expect(document.getElementById("status")?.textContent).toBe(
+      arCatalog.statusActive.message,
+    );
+    expect(document.getElementById("unofficial")?.textContent).toBe(
+      arCatalog.unofficialNotice.message,
+    );
     const codes = [...document.querySelectorAll("#footer code")];
     expect(codes.map((c) => c.textContent)).toEqual([
       "duckduckgo.com",
@@ -134,13 +141,14 @@ describe("i18n helpers & popup rendering across canary locales", () => {
     expect(updateSpy).not.toHaveBeenCalled();
   });
 
-  it("renders Burmese (my), Japanese (ja), and German (de) catalogs and triggers redirect status on duckduckgo.com", async () => {
+  it("renders Burmese (my), Japanese (ja), German (de), Traditional Chinese (zh_TW), and Hebrew (he) catalogs", async () => {
     for (const locale of ["my", "ja", "de", "zh_TW", "he"] as const) {
       mountPopupDom();
       const updateSpy = vi.fn();
       const dir = locale === "he" ? "rtl" : "ltr";
       (globalThis as unknown as { chrome: unknown }).chrome = {
         i18n: createFakeI18n(locale, dir),
+        permissions: { contains: vi.fn().mockResolvedValue(true) },
         tabs: {
           query: vi.fn().mockResolvedValue([
             { id: 42, url: "https://duckduckgo.com/?q=localized&ia=web#top" },
@@ -159,6 +167,9 @@ describe("i18n helpers & popup rendering across canary locales", () => {
       expect(document.getElementById("flow")?.getAttribute("aria-label")).toBe(
         catalog.flowAriaLabel.message,
       );
+      expect(document.getElementById("unofficial")?.textContent).toBe(
+        catalog.unofficialNotice.message,
+      );
       expect(updateSpy).toHaveBeenCalledWith(42, {
         url: "https://start.duckduckgo.com/?q=localized&ia=web#top",
       });
@@ -174,5 +185,40 @@ describe("i18n helpers & popup rendering across canary locales", () => {
     };
     const applied = applyDocumentLocale(document);
     expect(applied).toEqual({ lang: "he-IL", dir: "rtl" });
+  });
+
+  it("never passes NUL bytes in chrome.i18n substitutions (Chromium C-string safety)", () => {
+    const seenSubs: string[] = [];
+    const fake = createFakeI18n("en", "ltr");
+    (globalThis as unknown as { chrome: unknown }).chrome = {
+      i18n: {
+        getUILanguage: () => "en",
+        getMessage: (key: string, substitutions?: string | string[]) => {
+          if (Array.isArray(substitutions)) seenSubs.push(...substitutions);
+          else if (typeof substitutions === "string") seenSubs.push(substitutions);
+          return fake.getMessage(key, substitutions);
+        },
+      },
+    };
+
+    const footer = document.createElement("footer");
+    renderCodeInterpolatedMessage(footer, "popupFooter", [
+      "duckduckgo.com",
+      "www.duckduckgo.com",
+      "start.duckduckgo.com",
+    ]);
+
+    expect(seenSubs.length).toBe(3);
+    for (const s of seenSubs) {
+      expect(s).not.toContain("\u0000");
+    }
+    expect(footer.textContent).toBe(
+      "Rewrites duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com, keeping path, query, and fragment.",
+    );
+    expect([...footer.querySelectorAll("code")].map((c) => c.textContent)).toEqual([
+      "duckduckgo.com",
+      "www.duckduckgo.com",
+      "start.duckduckgo.com",
+    ]);
   });
 });

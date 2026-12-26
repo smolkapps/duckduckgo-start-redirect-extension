@@ -11,20 +11,29 @@ export type MessageKey =
   | "popupTitle"
   | "statusActive"
   | "statusRedirecting"
+  | "statusNeedsAccess"
+  | "grantAccessButton"
   | "flowAriaLabel"
-  | "popupFooter";
+  | "popupFooter"
+  | "unofficialNotice";
 
 const EN_FALLBACK: Readonly<Record<MessageKey, string>> = {
-  appName: "DuckDuckGo → Start Redirect",
+  appName: "Start Redirect (Unofficial)",
   appDesc:
-    "Redirects duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com, preserving your path, query, and URL fragment.",
-  actionTitle: "DuckDuckGo → Start",
-  popupTitle: "DuckDuckGo → Start",
-  statusActive: "Active. Visits to DuckDuckGo are redirected.",
-  statusRedirecting: "This tab is on DuckDuckGo — redirecting…",
+    "Unofficial tool redirecting duckduckgo.com and www.duckduckgo.com to start.duckduckgo.com, keeping path, query, and hash.",
+  actionTitle: "Start Redirect (Unofficial)",
+  popupTitle: "Start Redirect",
+  statusActive:
+    "Active. Visits to duckduckgo.com redirect to start.duckduckgo.com.",
+  statusRedirecting: "Redirecting this tab to start.duckduckgo.com…",
+  statusNeedsAccess:
+    "Site access is off. Allow access to redirect duckduckgo.com.",
+  grantAccessButton: "Allow site access",
   flowAriaLabel: "Redirect mapping",
   popupFooter:
-    "Redirects $1 and $2 to $3. Path and query are preserved.",
+    "Rewrites $1 and $2 to $3, keeping path, query, and fragment.",
+  unofficialNotice:
+    "Independent extension. Not affiliated with or endorsed by DuckDuckGo, Inc.",
 };
 
 const RTL_PRIMARY_SUBTAGS: ReadonlySet<string> = new Set([
@@ -79,59 +88,54 @@ export function getMessage(
       const resolved =
         substitutions === undefined
           ? i18n.getMessage(key)
-          : i18n.getMessage(key, substitutions as string & string[]);
-      if (typeof resolved === "string" && resolved.length > 0) {
-        return resolved;
-      }
+          : i18n.getMessage(key, substitutions);
+      if (resolved) return resolved;
     } catch {
-      // Fall through to English fallback if the host API throws.
+      // Fall back to English below.
     }
   }
-
-  if (Object.prototype.hasOwnProperty.call(EN_FALLBACK, key)) {
-    return substitutePositional(
-      EN_FALLBACK[key as MessageKey],
-      substitutions,
-    );
-  }
-  return "";
+  const fallback = EN_FALLBACK[key as MessageKey];
+  if (!fallback) return "";
+  return substitutePositional(fallback, substitutions);
 }
 
-/** Return the browser UI language (BCP-47 style, e.g. `en`, `pt-BR`, `my`). */
+/**
+ * Detect the active UI language normalized to BCP-47 hyphen form (e.g. `zh-TW`).
+ */
 export function getUILanguage(): string {
   const i18n = getExtensionApi()?.i18n;
-  try {
-    const raw = i18n?.getUILanguage?.();
-    if (typeof raw === "string" && raw.trim().length > 0) {
-      return raw.trim().replace(/_/g, "-");
+  if (i18n?.getUILanguage) {
+    try {
+      const raw = i18n.getUILanguage();
+      if (raw) return raw.replace(/_/g, "-");
+    } catch {
+      // Fall back to English below.
     }
-  } catch {
-    // Fall back to default English below.
   }
   return "en";
 }
 
 /**
- * Determine text direction (`ltr` or `rtl`) from WebExtension `@@bidi_dir`,
- * falling back to BCP-47 primary subtag inspection.
+ * Detect text direction (`ltr` or `rtl`) using `@@bidi_dir` when available and
+ * falling back to the primary language subtag.
  */
-export function getTextDirection(uiLang = getUILanguage()): "ltr" | "rtl" {
+export function getTextDirection(lang = getUILanguage()): "ltr" | "rtl" {
   const i18n = getExtensionApi()?.i18n;
-  try {
-    const bidiDir = i18n?.getMessage?.("@@bidi_dir");
-    if (bidiDir === "rtl" || bidiDir === "ltr") {
-      return bidiDir;
+  if (i18n?.getMessage) {
+    try {
+      const bidi = i18n.getMessage("@@bidi_dir");
+      if (bidi === "rtl" || bidi === "ltr") return bidi;
+    } catch {
+      // Fall back to primary-subtag detection below.
     }
-  } catch {
-    // Fall through to subtag detection.
   }
-  const primary = uiLang.split(/[-_]/)[0]?.toLowerCase() ?? "en";
+  const primary = lang.toLowerCase().split("-")[0] ?? "";
   return RTL_PRIMARY_SUBTAGS.has(primary) ? "rtl" : "ltr";
 }
 
 /**
- * Apply `<html lang="..." dir="ltr|rtl">` and populate static `[data-i18n]` /
- * `[data-i18n-aria-label]` attributes in the document.
+ * Apply `lang`, `dir`, and all static `[data-i18n]` / `[data-i18n-aria-label]`
+ * translations to the document without using `innerHTML`.
  */
 export function applyDocumentLocale(doc: Document = document): {
   lang: string;
@@ -144,54 +148,52 @@ export function applyDocumentLocale(doc: Document = document): {
 
   for (const el of doc.querySelectorAll<HTMLElement>("[data-i18n]")) {
     const key = el.dataset.i18n;
-    if (key) {
-      const text = getMessage(key);
-      if (text) el.textContent = text;
-    }
+    if (!key) continue;
+    const text = getMessage(key);
+    if (text) el.textContent = text;
   }
 
-  for (const el of doc.querySelectorAll<HTMLElement>(
-    "[data-i18n-aria-label]",
-  )) {
+  for (const el of doc.querySelectorAll<HTMLElement>("[data-i18n-aria-label]")) {
     const key = el.dataset.i18nAriaLabel;
-    if (key) {
-      const label = getMessage(key);
-      if (label) el.setAttribute("aria-label", label);
-    }
+    if (!key) continue;
+    const text = getMessage(key);
+    if (text) el.setAttribute("aria-label", text);
   }
 
   return { lang, dir };
 }
 
 /**
- * Render a localized message containing positional host/code placeholders into
- * `container` using safe DOM node creation (`createTextNode` + `<code dir="ltr">`),
- * avoiding `innerHTML` and isolating LTR hostnames inside RTL sentences.
+ * Render a localized message containing literal LTR hostnames wrapped in
+ * `<code dir="ltr">` elements via safe DOM nodes (no `innerHTML`, full RTL
+ * Bidi isolation).
  */
 export function renderCodeInterpolatedMessage(
   container: HTMLElement,
-  key: MessageKey | string,
+  key: MessageKey,
   codeTokens: readonly string[],
 ): void {
+  // Use pure printable ASCII sentinels — Chromium's native C++ chrome.i18n
+  // implementation truncates substitution strings at NUL (\u0000) bytes.
+  const sentinels = codeTokens.map((_, idx) => `[[__HOST_TOKEN_${idx}__]]`);
+  const resolved = getMessage(key, sentinels);
   const doc = container.ownerDocument;
-  const sentinels = codeTokens.map((_, idx) => `\uE000${idx}\uE001`);
-  const formatted = getMessage(key, sentinels);
+  container.textContent = "";
 
-  const nodes: Node[] = [];
-  const parts = formatted.split(/(\uE000\d+\uE001)/g);
+  const parts = resolved.split(/(\[\[__HOST_TOKEN_\d+__\]\])/g);
   for (const part of parts) {
     if (!part) continue;
-    const match = /^\uE000(\d+)\uE001$/.exec(part);
+    const match = /^\[\[__HOST_TOKEN_(\d+)__\]\]$/.exec(part);
     if (match) {
-      const idx = Number(match[1]);
-      const codeEl = doc.createElement("code");
-      codeEl.setAttribute("dir", "ltr");
-      codeEl.textContent = codeTokens[idx] ?? "";
-      nodes.push(codeEl);
-    } else {
-      nodes.push(doc.createTextNode(part));
+      const token = codeTokens[Number(match[1])];
+      if (token !== undefined) {
+        const code = doc.createElement("code");
+        code.dir = "ltr";
+        code.textContent = token;
+        container.appendChild(code);
+        continue;
+      }
     }
+    container.appendChild(doc.createTextNode(part));
   }
-
-  container.replaceChildren(...nodes);
 }

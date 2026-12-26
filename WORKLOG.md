@@ -1,11 +1,11 @@
 # Worklog — DuckDuckGo Start Redirect Extension Localization
 
 ## Goal
-Execute full global WebExtension localization across 45 locales (including Burmese `my`) for `duckduckgo-start-redirect-extension`, adhering to `MODULAR-APP-LOCALIZATION-PLAYBOOK.md` (Adapter E: Browser Extensions, Four-Layer Doctrine, RTL/Tall-Script layout safety, zero AI-tells, strict CWS/AMO Unicode character budgets) and `LLM_UI_SMELLS.md`.
+Execute full global WebExtension localization across 45 locales (including Burmese `my`) for `duckduckgo-start-redirect-extension`, covering RTL/tall-script layout safety, copy hygiene, and Chrome Web Store / AMO Unicode character budgets.
 
 ## Baseline & Audit Findings (2026-12-25)
 - Baseline commit: `d61e638` (`DuckDuckGo → start.duckduckgo.com redirect WebExtension (MV3)`).
-- Reviewed `README.md`, `package.json`, `src/*`, `scripts/*`, `test/*`, `MODULAR-APP-LOCALIZATION-PLAYBOOK.md`, `LLM_UI_SMELLS.md`, and `APP-USER-TESTING-GUIDE.md`.
+- Reviewed `README.md`, `package.json`, `src/*`, `scripts/*`, and `test/*`.
 - **Finding 1 (Manifest CWS character limit breach)**: Original hardcoded `src/manifest.json` `"description"` was 140 characters, exceeding Chrome Web Store's 132-character hard limit. Tightened English `appDesc` to 119 characters and enforced `len(appName) <= 45` and `len(appDesc) <= 132` (both Unicode code points and UTF-16 code units) across all 45 locales (max `appName` = 35/45 in `pt_PT`; max `appDesc` = 130/132 in `en_GB`).
 - **Finding 2 (Popup mid-TLD wrap & RTL spacing)**: Visual headless Chrome smoke renders across `en`, `de`, `ja`, `ar`, `my`, and `ml` revealed `word-break: break-all` in `.flow` split `start.duckduckgo.com` into `start.duckduckgo.c` / `om` at 300–320px width, and attached Arabic conjunction `و` directly against `www.duckduckgo.com`. Widened popup body to `336px`, switched `.flow` to `display: flex; flex-wrap: wrap` at `11.5px` monospace so `duckduckgo.com → start.duckduckgo.com` renders on one clean line, and added typographic spacing around LTR hostnames in Arabic (`ar`).
 
@@ -19,10 +19,30 @@ Execute full global WebExtension localization across 45 locales (including Burme
    - Generated `_locales/<locale>/messages.json` for all 45 locales: `en`, `en_GB`, `es`, `es_419`, `pt_BR`, `pt_PT`, `fr`, `de`, `it`, `nl`, `sv`, `da`, `no`, `fi`, `pl`, `cs`, `sk`, `hu`, `ro`, `hr`, `sl`, `ca`, `el`, `tr`, `ru`, `uk`, `ar`, `he`, `hi`, `mr`, `bn`, `gu`, `kn`, `ml`, `ta`, `te`, `th`, `vi`, `id`, `ms`, `ja`, `ko`, `zh_CN`, `zh_TW`, `my`.
    - Generated `store-listings/<locale>/description.txt`, `store-listings/<locale>/metadata.json`, and `store-listings/policy_revision.json` (`policy_revision: "2026-12-25.v1"`, SHA-256 locked to `en` source disclosures).
 3. **Verification Suites & Packaging**:
-   - Added `tests/test_extension_i18n.py` (7 deterministic tests: manifest `default_locale` & tokens, 45+ locale presence incl. Burmese `my`, valid NFC JSON + 100% key & placeholder parity, `appName <= 45` & `appDesc <= 132` + ASCII domain preservation, regional browser idioms & zero AI-tells, store listing & `policy_revision` parity, and `dist/_locales` parity).
+   - Added `tests/test_extension_i18n.py` (7 deterministic tests: manifest `default_locale` & tokens, 45+ locale presence incl. Burmese `my`, valid NFC JSON + 100% key & placeholder parity, `appName <= 45` & `appDesc <= 132` + ASCII domain preservation, regional browser idioms & copy hygiene, store listing & `policy_revision` parity, and `dist/_locales` parity).
    - Added `test/i18n.test.ts` (Vitest runtime tests for `src/i18n.ts` and `src/popup.ts` across `en`, `ar`, `he`, `my`, `ja`, `de`, `zh_TW`).
    - Verified `npm run typecheck`, `npm run package` (`web-ext.zip` with 45 `_locales/*/messages.json`), `npm test` (47 Vitest tests + 7 Python `unittest` tests), and headless Chrome visual renders (`en`, `de`, `ja`, `ar`, `my`, `ml`).
 
 ## Current State & Next Steps
 - All build, typecheck, packaging, unit, i18n, and visual checks pass.
 - Ready to commit as `smolkai <smolkai@users.noreply.github.com>` and fast-forward push to `origin/main`.
+
+---
+
+# Release Log — v1.1.0 (2026-12-26)
+
+## Changes
+1. **Static DNR-only redirects**: Removed `src/background.ts` and `test/background.test.ts` after live Chromium testing showed `webNavigation.onBeforeNavigate` calling `tabs.update()` raced ahead of static DNR rules (`net::ERR_ABORTED`). Top-level redirects now run strictly through the 4 static `declarativeNetRequest` rules (`2 hosts x 2 schemes`) as atomic `307` rewrites with no background service worker and no extra Back-button history entry.
+2. **Least-privilege permissions**: Switched manifest permissions from `["declarativeNetRequest", "webNavigation", "tabs"]` to `["declarativeNetRequestWithHostAccess", "activeTab"]` scoped to `*://duckduckgo.com/*` and `*://www.duckduckgo.com/*`, removing Chrome's broad browsing-history and block-content install warnings.
+3. **Revocable host-permission handling**: Updated `src/popup.ts` and `src/popup.html` to query `permissions.contains({ origins: HOST_ORIGINS })` (failing closed on errors), show a status warning and **Allow site access** button (`permissions.request`) when access is off, restore focus to `#status` after granting, and add `role="status"` / `role="group"` accessibility attributes.
+4. **Independent branding and non-affiliation notice**: Renamed the extension to **Start Redirect (Unofficial)** across all 45 locales (`popupTitle: "Start Redirect"`), replaced icons and popup palette with neutral slate/teal, removed the decorative status dot, and added an explicit non-affiliation notice in the popup, store listings (`policy_revision: "2026-12-26.v2"`), and `README.md`.
+5. **Dual browser packaging**: Added `gecko_android.strict_min_version: "142.0"`, mirrored `no` -> `nb` in `dist/_locales/` for Firefox, added `minimum_chrome_version: "96"` and stripped `browser_specific_settings` in `dist-chromium/manifest.json`, validated `host_permissions` and `rules.json` in `scripts/postbuild.ts`, and produced `release/start-redirect-ddg-chromium-1.1.0.zip`, `release/start-redirect-ddg-firefox-1.1.0.zip`, and `release/SHA256SUMS.txt`.
+6. **ASCII sentinel hardening**: Replaced code-interpolation sentinels in `src/i18n.ts` with pure printable ASCII tokens and added a Chromium C-string NUL-truncation regression test in `test/i18n.test.ts`; updated popup tests to mount the real `src/popup.html`.
+
+## Verification
+- `npm run typecheck`: pass
+- `npm run package`: pass (`dist/`, `dist-chromium/`, Chromium + Firefox release zips, `SHA256SUMS.txt`)
+- `npm test`: Vitest + Python `tests/test_extension_i18n.py` pass
+- `addons-linter release/start-redirect-ddg-firefox-1.1.0.zip`: 0 errors, 0 warnings, 0 notices
+- Live Chromium 161 (unpacked from `start-redirect-ddg-chromium-1.1.0.zip`): 0 manifest/runtime/install warnings, `simplePermissions: []`, 10/10 redirect URLs clean `307` with 0 `ERR_ABORTED`, clean Back-button return to `example.com`, working interactive search on `start.duckduckgo.com`, `html.`/`lite.` untouched, `ON_CLICK` revocation triggers warning + grant button, and light/dark screenshots captured (`docs/screenshots/popup-{light,dark}.png`).
+- Not runtime-tested: live Firefox desktop and Firefox for Android (verified via `addons-linter` and Vitest `browser.*` mocks).

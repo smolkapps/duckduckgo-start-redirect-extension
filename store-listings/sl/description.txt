@@ -1,14 +1,16 @@
-Preusmeritev DuckDuckGo → Start samodejno preusmeri obiske z naslovov duckduckgo.com in www.duckduckgo.com na start.duckduckgo.com, pri čemer ohrani pot URL-ja, iskalne parametre in fragment nespremenjene.
+Start Redirect (Neuradno) preusmeri obiske z duckduckgo.com in www.duckduckgo.com na start.duckduckgo.com ter pri tem ohrani pot, iskalno poizvedbo, parametre in del URL-ja za znakom #.
 
-Zakaj start.duckduckgo.com?
-start.duckduckgo.com je ločen izvor (origin) iskalnika DuckDuckGo, ki ga uporabniki pogosto izberejo za začetek iskanja s svežim stanjem piškotkov. Namesto ročnega popravljanja naslovne vrstice ali uporabe posebnih zaznamkov se vsako iskanje na duckduckgo.com odpre neposredno na start.duckduckgo.com.
+To je neodvisna odprtokodna razširitev. Ni povezana, sponzorirana ali odobrena s strani podjetja DuckDuckGo, Inc.
+
+Zakaj uporabljati start.duckduckgo.com?
+start.duckduckgo.com deluje na ločenem izvoru od duckduckgo.com, zato se nastavitve, shranjene na duckduckgo.com, morda ne bodo prenesle. Uporabite to razširitev, če raje iščete na start.duckduckgo.com brez ročnega urejanja naslovne vrstice ali posebnega zaznamka.
 
 Kako deluje
-• Preusmeritev na omrežni ravni (declarativeNetRequest): Prepiše zahtevo glavnega okvirja, še preden se duckduckgo.com naloži – brez utripanja strani in brez podvojenih vnosov v zgodovini gumba Nazaj.
-• Navigacijska varovalka (webNavigation.onBeforeNavigate): Izvede enako natančno preverjanje gostitelja v brskalnikih Chrome in Firefox, če prehod zaobide statično pravilo.
-• Natančno ujemanje gostitelja: Preusmerita se samo duckduckgo.com in www.duckduckgo.com. Poddomene start., html., lite., links. ter vdelani okvirji ostanejo nedotaknjeni.
-• Nadgradnja na HTTPS: Zahteve prek http:// se samodejno nadgradijo na https://start.duckduckgo.com.
+• Statična omrežna preusmeritev (declarativeNetRequestWithHostAccess): Prepiše zahtevo glavne strani, še preden se duckduckgo.com naloži, brez utripanja, brez delavca v ozadju in brez odvečnega vnosa za gumb Nazaj.
+• Natančno ujemanje gostitelja: Prepišeta se samo duckduckgo.com in www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com in podokvirji ostanejo nedotaknjeni.
+• Samodejni prehod na HTTPS: Navadni obiski http:// na duckduckgo.com ali www.duckduckgo.com se preusmerijo na https://start.duckduckgo.com.
+• Jasno stanje dostopa: Če je dostop do mesta izklopljen (na primer v Firefoxu ali v Chromu pri možnosti »Ob kliku«), pojavno okno na to opozori in ponudi gumb za vklop.
 
 Zasebnost in dovoljenja
-• Brez zbiranja podatkov, brez telemetrije in brez zunanjih omrežnih klicev.
-• Dovoljenja se uporabljajo izključno lokalno v brskalniku za izvedbo preusmeritve in prikaz stanja v pojavnem oknu.
+• Brez zbiranja podatkov, brez analitike in brez zunanjih omrežnih zahtev.
+• Zahteva le declarativeNetRequestWithHostAccess, activeTab (ob kliku ikone za preverjanje ali preusmeritev trenutnega zavihka) in dostop, omejen na duckduckgo.com ter www.duckduckgo.com. Dovoljenja za zgodovino brskanja ne zahteva.

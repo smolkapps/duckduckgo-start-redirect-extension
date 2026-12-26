@@ -1,14 +1,16 @@
-Pengubah Hala DuckDuckGo → Start menghantar lawatan daripada duckduckgo.com dan www.duckduckgo.com secara automatik ke start.duckduckgo.com sambil mengekalkan laluan URL, parameter carian dan fragmen hash.
+Start Redirect (Tidak rasmi) menghantar lawatan dari duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com sambil mengekalkan laluan, pertanyaan carian, parameter dan serpihan hash URL.
 
-Mengapa start.duckduckgo.com?
-start.duckduckgo.com ialah origin berasingan DuckDuckGo yang kerap digunakan untuk halaman permulaan carian yang bersih daripada kuki terkumpul. Tanpa perlu menyunting bar alamat secara manual atau menyimpan penanda buku khas, setiap carian di duckduckgo.com terus dibuka pada start.duckduckgo.com.
+Ini ialah sambungan sumber terbuka bebas. Ia tidak bergabung, ditaja atau disokong oleh DuckDuckGo, Inc.
+
+Mengapa gunakan start.duckduckgo.com?
+start.duckduckgo.com berjalan pada origin berasingan daripada duckduckgo.com, jadi tetapan tapak yang disimpan pada duckduckgo.com mungkin tidak dibawa bersama. Gunakan sambungan ini jika anda lebih suka mencari di start.duckduckgo.com tanpa menyunting bar alamat secara manual atau menyimpan penanda halaman berasingan.
 
 Cara ia berfungsi
-• Ubah hala peringkat rangkaian (declarativeNetRequest): Menulis semula permintaan bingkai utama sebelum duckduckgo.com dimuatkan — tiada kelipan halaman dan tiada entri berganda pada sejarah butang Undur.
-• Sandaran navigasi (webNavigation.onBeforeNavigate): Menjalankan semakan hos tepat yang sama pada Chrome dan Firefox jika navigasi memintas peraturan statik.
-• Padanan hos tepat: Hanya duckduckgo.com dan www.duckduckgo.com diubah hala. Subdomain start., html., lite., links. serta bingkai terbenam tidak disentuh.
-• Naik taraf HTTPS: Permintaan http:// dinaik taraf terus ke https://start.duckduckgo.com.
+• Pengalihan rangkaian statik (declarativeNetRequestWithHostAccess): Menulis semula permintaan halaman utama sebelum duckduckgo.com dimuatkan, tanpa kelipan halaman, tanpa skrip latar belakang dan tanpa entri tambahan dalam butang Kembali.
+• Padanan hos tepat: Hanya duckduckgo.com dan www.duckduckgo.com ditulis semula. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com dan subbingkai tidak disentuh.
+• Naik taraf HTTPS automatik: Lawatan http:// ke duckduckgo.com atau www.duckduckgo.com dialihkan ke https://start.duckduckgo.com.
+• Status akses tapak yang jelas: Jika akses tapak dimatikan (contohnya pada Firefox atau tetapan "Apabila diklik" pada Chrome), tetingkap timbul memaklumkan anda dan menyediakan butang untuk mengaktifkannya.
 
 Privasi dan kebenaran
-• Tiada pengumpulan data, tiada telemetri dan tiada panggilan rangkaian luaran.
-• Kebenaran digunakan secara setempat sahaja di dalam pelayar anda untuk melakukan ubah hala dan memaparkan status tab.
+• Tiada pengumpulan data, tiada analitik dan tiada permintaan rangkaian luar.
+• Hanya meminta declarativeNetRequestWithHostAccess, activeTab (apabila anda klik ikon untuk menyemak atau mengalihkan tab semasa) dan akses terhad kepada duckduckgo.com serta www.duckduckgo.com. Tiada kebenaran sejarah pelayaran diminta.

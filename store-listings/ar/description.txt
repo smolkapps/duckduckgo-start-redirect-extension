@@ -1,14 +1,16 @@
-تعمل إضافة تحويل DuckDuckGo إلى Start على توجيه الزيارات تلقائياً من duckduckgo.com و www.duckduckgo.com إلى start.duckduckgo.com مع الإبقاء على مسار الرابط ومعاملات البحث وجزء التجزئة كما هي دون تغيير.
+تعمل إضافة Start Redirect (غير رسمي) على توجيه الزيارات من duckduckgo.com و www.duckduckgo.com إلى start.duckduckgo.com مع الحفاظ على المسار واستعلام البحث والمعاملات وجزء الرابط كما هي.
+
+هذه إضافة مستقلة ومفتوحة المصدر. ليست تابعة لشركة DuckDuckGo, Inc. ولا مدعومة أو معتمدة منها.
 
 لماذا start.duckduckgo.com؟
-يمثل start.duckduckgo.com نطاق أصل منفصلاً في DuckDuckGo يفضله المستخدمون للحصول على صفحة بحث نظيفة من ملفات تعريف الارتباط المتراكمة. بدلاً من تعديل شريط العناوين يدوياً أو حفظ إشارات مرجعية خاصة، يفتح أي بحث عبر duckduckgo.com مباشرة على start.duckduckgo.com.
+يعمل start.duckduckgo.com على نطاق أصل منفصل عن duckduckgo.com، لذلك قد لا تنتقل إعدادات الموقع المحفوظة على duckduckgo.com إليه. استخدم هذه الإضافة إذا كنت تفضل البحث على start.duckduckgo.com دون تعديل شريط العنوان يدوياً أو حفظ إشارة مرجعية منفصلة.
 
-آلية العمل
-• توجيه على مستوى الشبكة (declarativeNetRequest): يعيد كتابة طلب الإطار الرئيسي قبل تحميل duckduckgo.com، من دون وميض للصفحة أو إدخالات إضافية في سجل زر الرجوع.
-• آلية احتياطية للتنقل (webNavigation.onBeforeNavigate): تطبق نفس التحقق الدقيق من اسم المضيف في Chrome وFirefox عند تجاوز القاعدة الثابتة.
-• مطابقة دقيقة للنطاق: يقتصر التحويل على duckduckgo.com و www.duckduckgo.com فقط، بينما تبقى النطاقات الفرعية start. و html. و lite. و links. والإطارات المضمنة دون أي تعديل.
-• ترقية تلقائية إلى HTTPS: يتم تحويل طلبات http:// مباشرة إلى https://start.duckduckgo.com.
+كيف تعمل الإضافة
+• إعادة توجيه شبكية ثابتة (declarativeNetRequestWithHostAccess): تعيد كتابة طلب الصفحة الرئيسية قبل تحميل duckduckgo.com، دون وميض للصفحة ودون مشغّل خلفي ودون إضافة خطوة زائدة لزر الرجوع.
+• مطابقة دقيقة للنطاق: تُعاد كتابة duckduckgo.com و www.duckduckgo.com فقط. تبقى نطاقات start.duckduckgo.com و html.duckduckgo.com و lite.duckduckgo.com و links.duckduckgo.com والإطارات الفرعية دون تعديل.
+• ترقية تلقائية إلى HTTPS: تُحوَّل زيارات http:// إلى duckduckgo.com أو www.duckduckgo.com تلقائياً إلى https://start.duckduckgo.com.
+• حالة وصول واضحة: إذا كان الوصول للموقع متوقفاً (مثلاً في Firefox أو وضع «عند النقر» في Chrome)، تنبهك النافذة المنبثقة وتوفر زراً لتفعيله.
 
 الخصوصية والأذونات
-• لا جمع للبيانات، ولا تحليلات، ولا اتصالات خارجية من أي نوع.
-• تُستخدم الأذونات محلياً فقط داخل متصفحك لتنفيذ إعادة التوجيه وعرض حالة علامة التبويب في النافذة المنبثقة.
+• لا جمع للبيانات، ولا تحليلات، ولا أي طلبات شبكة خارجية.
+• تطلب فقط declarativeNetRequestWithHostAccess و activeTab (عند النقر على الأيقونة لفحص التبويب الحالي أو توجيهه) والوصول المحدود إلى duckduckgo.com و www.duckduckgo.com. لا تطلب إذن قراءة سجل التصفح.

@@ -1,14 +1,16 @@
-DuckDuckGo → Start リダイレクトは、URL のパス・検索クエリ・ハッシュフラグメントをそのまま維持しながら、duckduckgo.com および www.duckduckgo.com へのアクセスを自動的に start.duckduckgo.com へ転送する拡張機能です。
+Start Redirect（非公式）は、duckduckgo.com および www.duckduckgo.com へのアクセスを、パス・検索クエリ・パラメーター・ハッシュをそのまま保って start.duckduckgo.com へ自動転送します。
+
+これは独立したオープンソース拡張機能です。DuckDuckGo, Inc. との提携、提供、または公認はありません。
 
 start.duckduckgo.com を使う理由
-start.duckduckgo.com は duckduckgo.com とは別のオリジンとして動作するため、Cookie をクリーンに保った検索開始ページとして利用されています。アドレスバーを手動で書き換えたり専用ブックマークを用意したりしなくても、通常どおり検索するだけで start.duckduckgo.com が開きます。
+start.duckduckgo.com は duckduckgo.com とは別のオリジンで動作するため、duckduckgo.com に保存されたサイト設定が引き継がれない場合があります。アドレスバーを手動で書き換えたり専用ブックマークを管理したりせず start.duckduckgo.com で検索したいときにこの拡張機能を使えます。
 
 仕組み
-• ネットワーク層でのリダイレクト（declarativeNetRequest）：ページ読み込み前にメインフレームのリクエストを書き換えるため、画面のちらつきがなく、「戻る」ボタンの履歴も重複しません。
-• ナビゲーション時のフォールバック（webNavigation.onBeforeNavigate）：静的ルールを通らない遷移でも、Chrome と Firefox の双方で同じ厳密なホスト判定を実行します。
-• 完全一致によるホスト判定：対象は duckduckgo.com と www.duckduckgo.com のみです。start. / html. / lite. / links. などのサブドメインや iframe 内には影響しません。
-• HTTPS への自動アップグレード：http:// でのアクセスも https://start.duckduckgo.com へ安全に転送します。
+• 静的ネットワークリダイレクト（declarativeNetRequestWithHostAccess）：duckduckgo.com が読み込まれる前にトップレベルのページ遷移を書き換えるため、画面のちらつきやバックグラウンドワーカー、戻るボタンの余計な履歴が発生しません。
+• ホスト完全一致：対象は duckduckgo.com と www.duckduckgo.com のみです。start.duckduckgo.com、html.duckduckgo.com、lite.duckduckgo.com、links.duckduckgo.com やサブフレームには触れません。
+• 自動 HTTPS アップグレード：http:// でのアクセスも https://start.duckduckgo.com へ転送します。
+• 明確なアクセス状態表示：Firefox や Chrome の「クリック時」設定などでサイトアクセスがオフになっている場合、ポップアップで通知し、許可を求めるボタンを表示します。
 
 プライバシーと権限
-• データ収集なし、アクセス解析なし、外部サーバーへの通信も一切ありません。
-• 要求する権限はすべてブラウザ内部でのリダイレクト処理およびポップアップでの状態表示にのみ使用されます。
+• データ収集なし、アナリティクスなし、外部ネットワーク通信なし。
+• 要求する権限は declarativeNetRequestWithHostAccess、activeTab（ツールバーアイコンを押したときに現在のタブを確認・転送するため）、および duckduckgo.com と www.duckduckgo.com に限定したホストアクセスのみです。閲覧履歴の権限は要求しません。

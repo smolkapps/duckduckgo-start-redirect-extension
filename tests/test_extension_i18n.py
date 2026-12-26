@@ -16,6 +16,7 @@ MANIFEST_PATH = REPO_ROOT / "src" / "manifest.json"
 LOCALES_DIR = REPO_ROOT / "_locales"
 STORE_LISTINGS_DIR = REPO_ROOT / "store-listings"
 DIST_DIR = REPO_ROOT / "dist"
+DIST_CHROMIUM_DIR = REPO_ROOT / "dist-chromium"
 
 REQUIRED_LOCALES = (
     "en",
@@ -65,7 +66,7 @@ REQUIRED_LOCALES = (
     "my",
 )
 
-BANNED_AI_TELLS = (
+BANNED_MARKETING_WORDS = (
     "delve",
     "supercharge",
     "unleash",
@@ -78,6 +79,16 @@ BANNED_AI_TELLS = (
     "next-generation",
     "empower",
     "streamline",
+    "utilize",
+    "leverage",
+    "facilitate",
+    "robust",
+    "comprehensive",
+    "showcase",
+    "boasts",
+    "foster",
+    "tapestry",
+    "load-bearing",
 )
 
 MSG_REF_RE = re.compile(r"__MSG_([A-Za-z0-9_@]+)__")
@@ -127,7 +138,12 @@ class ExtensionI18nTests(unittest.TestCase):
             "__MSG_actionTitle__",
         )
 
-        # Ensure redirect permissions and rules remain intact.
+        # Ensure least-privilege DNR permissions, no racing background worker, and Android gecko metadata.
+        self.assertEqual(
+            self.manifest.get("permissions"),
+            ["declarativeNetRequestWithHostAccess", "activeTab"],
+        )
+        self.assertNotIn("background", self.manifest)
         self.assertEqual(
             self.manifest.get("host_permissions"),
             ["*://duckduckgo.com/*", "*://www.duckduckgo.com/*"],
@@ -138,6 +154,12 @@ class ExtensionI18nTests(unittest.TestCase):
             .get("data_collection_permissions", {})
             .get("required"),
             ["none"],
+        )
+        self.assertEqual(
+            self.manifest.get("browser_specific_settings", {})
+            .get("gecko_android", {})
+            .get("strict_min_version"),
+            "142.0",
         )
 
         referenced_keys = collect_manifest_msg_keys(self.manifest)
@@ -163,8 +185,11 @@ class ExtensionI18nTests(unittest.TestCase):
                 "popupTitle",
                 "statusActive",
                 "statusRedirecting",
+                "statusNeedsAccess",
+                "grantAccessButton",
                 "flowAriaLabel",
                 "popupFooter",
+                "unofficialNotice",
             }.issubset(en_keys)
         )
 
@@ -280,6 +305,22 @@ class ExtensionI18nTests(unittest.TestCase):
                 f"{locale}: appDesc exceeds 132 UTF-16 code units ({utf16_len(app_desc)})",
             )
 
+            # Brand-independent extension titles (never impersonate official DuckDuckGo branding).
+            for title_key in ("appName", "actionTitle", "popupTitle"):
+                title_val = catalog[title_key]["message"]
+                self.assertNotIn(
+                    "duckduckgo",
+                    title_val.lower(),
+                    f"{locale}: {title_key} must not contain 'duckduckgo': {title_val!r}",
+                )
+
+            # Explicit unofficial notice must identify DuckDuckGo, Inc.
+            self.assertIn(
+                "duckduckgo",
+                catalog["unofficialNotice"]["message"].lower(),
+                f"{locale}: unofficialNotice must reference DuckDuckGo, Inc.",
+            )
+
             # Domain names must remain intact ASCII in appDesc.
             for host in (
                 "duckduckgo.com",
@@ -292,7 +333,7 @@ class ExtensionI18nTests(unittest.TestCase):
                     f"{locale}: appDesc must preserve literal hostname {host}",
                 )
 
-    def test_script_quality_regional_idioms_and_zero_ai_tells(self) -> None:
+    def test_script_quality_regional_idioms_and_copy_hygiene(self) -> None:
         # Burmese Unicode (NFC, non-Zawgyi, Myanmar block present, ASCII digits preserved).
         my_catalog = json.loads(
             (LOCALES_DIR / "my" / "messages.json").read_text(encoding="utf-8")
@@ -308,6 +349,28 @@ class ExtensionI18nTests(unittest.TestCase):
                 re.search(r"[\u1060-\u1097]", text),
                 f"Zawgyi code point detected in my.{key}",
             )
+            self.assertIsNone(
+                re.search(r"[\u0980-\u09FF]", text),
+                f"Stray Bengali code point detected in my.{key}",
+            )
+        my_listing = (STORE_LISTINGS_DIR / "my" / "description.txt").read_text(
+            encoding="utf-8"
+        )
+        self.assertIsNone(
+            re.search(r"[\u1060-\u1097\u0980-\u09FF]", my_listing),
+            "Zawgyi or stray Bengali code point detected in my store listing",
+        )
+
+        # Arabic spacing: conjunction و must not attach directly to LTR hostnames.
+        ar_combined = (LOCALES_DIR / "ar" / "messages.json").read_text(
+            encoding="utf-8"
+        ) + "\n" + (STORE_LISTINGS_DIR / "ar" / "description.txt").read_text(
+            encoding="utf-8"
+        )
+        self.assertIsNone(
+            re.search(r"و(?:duckduckgo|www\.duckduckgo|start\.duckduckgo)", ar_combined),
+            "Arabic conjunction و attached directly to LTR hostname",
+        )
 
         # Romanian comma-below diacritics (no legacy cedilla ş/ţ).
         ro_text = (LOCALES_DIR / "ro" / "messages.json").read_text(encoding="utf-8")
@@ -334,7 +397,7 @@ class ExtensionI18nTests(unittest.TestCase):
         self.assertIn("separador", pt_pt_catalog["statusRedirecting"]["message"])
         self.assertIn("guia", pt_br_catalog["statusRedirecting"]["message"])
 
-        # Zero AI-tells and zero raw Markdown formatting across messages & store listings.
+        # Avoid banned marketing buzzwords and raw Markdown formatting across messages & store listings.
         for locale in self.locale_dirs:
             msg_text = (LOCALES_DIR / locale / "messages.json").read_text(
                 encoding="utf-8"
@@ -343,16 +406,31 @@ class ExtensionI18nTests(unittest.TestCase):
                 STORE_LISTINGS_DIR / locale / "description.txt"
             ).read_text(encoding="utf-8")
             combined_lower = (msg_text + "\n" + listing_text).lower()
-            for banned in BANNED_AI_TELLS:
+            for banned in BANNED_MARKETING_WORDS:
                 self.assertNotIn(
                     banned,
                     combined_lower,
-                    f"Banned AI-tell {banned!r} found in locale '{locale}'",
+                    f"Banned marketing buzzword {banned!r} found in locale '{locale}'",
                 )
             self.assertNotIn("**", listing_text, f"Raw Markdown '**' in {locale} store listing")
             self.assertIsNone(
                 re.search(r"^#{1,6}\s", listing_text, flags=re.MULTILINE),
                 f"Raw Markdown heading in {locale} store listing",
+            )
+            self.assertNotIn(
+                "webNavigation",
+                listing_text,
+                f"Removed webNavigation still claimed in {locale} store listing",
+            )
+            self.assertIn(
+                "declarativeNetRequestWithHostAccess",
+                listing_text,
+                f"Missing declarativeNetRequestWithHostAccess in {locale} store listing",
+            )
+            self.assertIn(
+                "activeTab",
+                listing_text,
+                f"Missing activeTab in {locale} store listing",
             )
 
     def test_store_listings_and_policy_revision_parity(self) -> None:
@@ -380,6 +458,9 @@ class ExtensionI18nTests(unittest.TestCase):
                     "data_collection": "none",
                     "telemetry": False,
                     "remote_code": False,
+                    "permissions": ["declarativeNetRequestWithHostAccess", "activeTab"],
+                    "background_script": False,
+                    "unofficial_disclaimer": True,
                     "source_hosts": ["duckduckgo.com", "www.duckduckgo.com"],
                     "target_host": "start.duckduckgo.com",
                     "en_store_description": unicodedata.normalize("NFC", en_desc),
@@ -393,6 +474,12 @@ class ExtensionI18nTests(unittest.TestCase):
             expected_sha,
             "store-listings/policy_revision.json SHA-256 drifted from English source",
         )
+        self.assertEqual(
+            policy.get("invariants", {}).get("permissions"),
+            ["declarativeNetRequestWithHostAccess", "activeTab"],
+        )
+        self.assertFalse(policy.get("invariants", {}).get("background_script"))
+        self.assertTrue(policy.get("invariants", {}).get("unofficial_disclaimer"))
 
         for locale in self.locale_dirs:
             catalog = json.loads(
@@ -418,15 +505,38 @@ class ExtensionI18nTests(unittest.TestCase):
 
     def test_dist_bundle_locales_when_built(self) -> None:
         if not (DIST_DIR / "manifest.json").is_file():
-            return
+            self.skipTest("dist/ not built; run npm run build first")
         dist_manifest = json.loads(
             (DIST_DIR / "manifest.json").read_text(encoding="utf-8")
         )
         self.assertEqual(dist_manifest.get("default_locale"), "en")
+        self.assertNotIn("background", dist_manifest)
+        self.assertIn("browser_specific_settings", dist_manifest)
+        self.assertNotIn("minimum_chrome_version", dist_manifest)
         dist_locales = sorted(
             p.name for p in (DIST_DIR / "_locales").iterdir() if p.is_dir()
         )
-        self.assertEqual(dist_locales, self.locale_dirs)
+        self.assertEqual(dist_locales, sorted(set(self.locale_dirs) | {"nb"}))
+
+        if not (DIST_CHROMIUM_DIR / "manifest.json").is_file():
+            self.skipTest("dist-chromium/ not built; run npm run build first")
+        chr_manifest = json.loads(
+            (DIST_CHROMIUM_DIR / "manifest.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(chr_manifest.get("default_locale"), "en")
+        self.assertNotIn("background", chr_manifest)
+        self.assertNotIn("browser_specific_settings", chr_manifest)
+        self.assertEqual(chr_manifest.get("minimum_chrome_version"), "96")
+        self.assertEqual(
+            chr_manifest.get("permissions"),
+            ["declarativeNetRequestWithHostAccess", "activeTab"],
+        )
+        chr_locales = sorted(
+            p.name
+            for p in (DIST_CHROMIUM_DIR / "_locales").iterdir()
+            if p.is_dir()
+        )
+        self.assertEqual(chr_locales, self.locale_dirs)
 
 
 if __name__ == "__main__":

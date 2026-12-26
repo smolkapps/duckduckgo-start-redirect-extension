@@ -1,43 +1,82 @@
 /**
- * Produce a distributable `web-ext.zip` from the built `dist/` directory, ready
- * to upload to AMO (addons.mozilla.org) or the Chrome Web Store, or to load as
- * an unpacked/temporary add-on.
- *
- * Uses the pure-Node `archiver` package so the build needs NO system tools
- * (`zip` is not installed on every host). We zip the *contents* of dist/ so the
- * manifest sits at the archive root, which both stores require.
+ * Package browser-specific extension archives (`dist/` and `dist-chromium/`)
+ * plus a `SHA256SUMS.txt` manifest under `release/`, and maintain `web-ext.zip`
+ * at the repo root (Firefox build) for tooling compatibility.
  */
 import archiver from "archiver";
-import { createWriteStream, existsSync, rmSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { createHash } from "node:crypto";
+import {
+  copyFileSync,
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dist = resolve(here, "../dist");
-const out = resolve(here, "../web-ext.zip");
+const rootDir = resolve(here, "..");
+const distFirefox = resolve(rootDir, "dist");
+const distChromium = resolve(rootDir, "dist-chromium");
+const releaseDir = resolve(rootDir, "release");
 
-if (!existsSync(resolve(dist, "manifest.json"))) {
-  console.error("zip: dist/manifest.json not found — run `npm run build` first.");
-  process.exit(1);
+for (const dir of [distFirefox, distChromium]) {
+  if (!existsSync(resolve(dir, "manifest.json"))) {
+    console.error(`zip: ${dir}/manifest.json not found — run \`npm run build\` first.`);
+    process.exit(1);
+  }
 }
 
-if (existsSync(out)) rmSync(out);
+const manifest = JSON.parse(
+  readFileSync(resolve(distFirefox, "manifest.json"), "utf8"),
+) as { version: string };
+const version = manifest.version;
 
-const output = createWriteStream(out);
-const archive = archiver("zip", { zlib: { level: 9 } });
+mkdirSync(releaseDir, { recursive: true });
 
-output.on("close", () => {
-  console.log(`zip → ${out} (${archive.pointer()} bytes)`);
-});
-archive.on("warning", (err: NodeJS.ErrnoException) => {
-  if (err.code === "ENOENT") console.warn(err);
-  else throw err;
-});
-archive.on("error", (err: Error) => {
-  throw err;
-});
+function zipDirectory(sourceDir: string, outPath: string): Promise<number> {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const output = createWriteStream(outPath);
+    const archive = archiver("zip", { zlib: { level: 9 } });
 
-archive.pipe(output);
-// Add the *contents* of dist/ at the archive root.
-archive.directory(dist + "/", false);
-await archive.finalize();
+    output.on("close", () => resolvePromise(archive.pointer()));
+    archive.on("warning", (err: NodeJS.ErrnoException) => {
+      if (err.code === "ENOENT") console.warn(err);
+      else rejectPromise(err);
+    });
+    archive.on("error", rejectPromise);
+
+    archive.pipe(output);
+    archive.directory(sourceDir + "/", false);
+    void archive.finalize();
+  });
+}
+
+function sha256File(filePath: string): string {
+  return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+}
+
+const chromiumZip = resolve(
+  releaseDir,
+  `start-redirect-ddg-chromium-${version}.zip`,
+);
+const firefoxZip = resolve(
+  releaseDir,
+  `start-redirect-ddg-firefox-${version}.zip`,
+);
+
+const chromiumBytes = await zipDirectory(distChromium, chromiumZip);
+const firefoxBytes = await zipDirectory(distFirefox, firefoxZip);
+copyFileSync(firefoxZip, resolve(rootDir, "web-ext.zip"));
+
+const checksumLines = [chromiumZip, firefoxZip]
+  .map((p) => `${sha256File(p)}  ${basename(p)}`)
+  .sort();
+const sumsPath = resolve(releaseDir, "SHA256SUMS.txt");
+writeFileSync(sumsPath, checksumLines.join("\n") + "\n", "utf8");
+
+console.log(`zip → ${chromiumZip} (${chromiumBytes} bytes)`);
+console.log(`zip → ${firefoxZip} (${firefoxBytes} bytes)`);
+console.log(`zip → ${sumsPath}`);

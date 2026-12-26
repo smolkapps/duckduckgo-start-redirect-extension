@@ -1,10 +1,10 @@
 /**
  * Generates the static declarativeNetRequest (DNR) ruleset that performs the
  * host redirect at the network layer (before the page ever loads — no flash of
- * the original page, no extra navigation entry). The same rules are written to
- * `rules.json` at build time by `scripts/gen-rules.ts`, so the network-layer
- * behavior and the runtime fallback in `background.ts` stay derived from one
- * source of truth (`SOURCE_HOSTS` / `TARGET_HOST`).
+ * the original page, no extra navigation entry). The rules are written to
+ * `rules.json` at build time by `scripts/gen-rules.ts`, keeping the static
+ * network rules and popup tab-rewrite logic derived from one source of truth
+ * (`SOURCE_HOSTS` / `TARGET_HOST` in `src/rewrite.ts`).
  *
  * IMPORTANT — exact-host matching:
  *   DNR's `condition.requestDomains` matches the listed domain AND all of its
