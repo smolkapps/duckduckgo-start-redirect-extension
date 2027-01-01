@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Onofficieel)",
+    "message": "Start Redirect (niet-officieel)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Onofficiële tool die duckduckgo.com en www.duckduckgo.com naar start.duckduckgo.com stuurt met behoud van pad en query.",
+    "message": "Niet-officiële tool die duckduckgo.com en www.duckduckgo.com naar start.duckduckgo.com doorstuurt met behoud van pad, query en hash.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Onofficieel)",
+    "message": "Start Redirect (niet-officieel)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Stuurt $APEX_HOST$ en $WWW_HOST$ door naar $TARGET_HOST$ met behoud van pad, query en anker.",
+    "message": "Stuurt $APEX_HOST$ en $WWW_HOST$ door naar $TARGET_HOST$, met behoud van pad, query en fragment.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

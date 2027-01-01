@@ -1,0 +1,16 @@
+Start Redirect (Uoffisiell) sender besøk frå duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com og held sti, søkjeord, parametrar og hash-fragment uendra.
+
+Dette er ei uavhengig utviding med open kjeldekode. Ho er ikkje tilknytt, sponsa eller godkjend av DuckDuckGo, Inc.
+
+Kvifor bruke start.duckduckgo.com?
+start.duckduckgo.com køyrer på eit anna opphav enn duckduckgo.com, så nettstadinnstillingar som er lagra på duckduckgo.com, følgjer kanskje ikkje med. Bruk denne utvidinga om du helst vil søkje på start.duckduckgo.com utan å endre adressa for hand eller ha eit eige bokmerke.
+
+Slik fungerer ho
+• Statisk nettverksomdirigering (declarativeNetRequestWithHostAccess): Skriv om sideførespurnader på toppnivå før duckduckgo.com blir lasta inn, utan at sida blinkar, utan bakgrunnsprosess og utan ekstra oppføringar i historikken til Tilbake-knappen.
+• Eksakt samsvar på vertsnamn: Berre duckduckgo.com og www.duckduckgo.com blir skrivne om. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com og underrammer blir ikkje rørte.
+• Automatisk HTTPS-oppgradering: Vanlege http://-besøk til duckduckgo.com eller www.duckduckgo.com blir sende vidare til https://start.duckduckgo.com.
+• Tydeleg tilgangsstatus: Om vertstilgangen er slått av (til dømes i Firefox eller når nettstadstilgangen i Chrome er sett til «Ved klikk»), seier sprettoppvindauget frå og viser ein knapp for å slå han på.
+
+Personvern og løyve
+• Inga datainnsamling, ingen analyseverktøy og ingen eksterne nettverksførespurnader.
+• Bed berre om declarativeNetRequestWithHostAccess, activeTab (når du klikkar på ikonet i verktøylinja for å sjekke eller omdirigere gjeldande fane) og vertstilgang avgrensa til duckduckgo.com og www.duckduckgo.com. Utvidinga bed ikkje om løyve til nettlesarhistorikken.

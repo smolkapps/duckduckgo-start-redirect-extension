@@ -141,11 +141,11 @@ describe("i18n helpers & popup rendering across canary locales", () => {
     expect(updateSpy).not.toHaveBeenCalled();
   });
 
-  it("renders Burmese (my), Japanese (ja), German (de), Traditional Chinese (zh_TW), and Hebrew (he) catalogs", async () => {
-    for (const locale of ["my", "ja", "de", "zh_TW", "he"] as const) {
+  it("renders Burmese (my), Japanese (ja), German (de), Traditional Chinese (zh_TW), Norwegian Nynorsk (nn), Persian (fa), and Hebrew (he) catalogs", async () => {
+    for (const locale of ["my", "ja", "de", "zh_TW", "nn", "fa", "he"] as const) {
       mountPopupDom();
       const updateSpy = vi.fn();
-      const dir = locale === "he" ? "rtl" : "ltr";
+      const dir = locale === "he" || locale === "fa" ? "rtl" : "ltr";
       (globalThis as unknown as { chrome: unknown }).chrome = {
         i18n: createFakeI18n(locale, dir),
         permissions: { contains: vi.fn().mockResolvedValue(true) },

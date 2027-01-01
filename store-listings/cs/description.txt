@@ -1,16 +1,16 @@
-Start Redirect (Neoficiální) přesměrovává návštěvy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com a ponechává cestu, vyhledávací dotaz, parametry i fragment URL beze změny.
+Start Redirect (neoficiální) přesměrovává návštěvy z duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com a ponechává cestu, vyhledávací dotaz, parametry i fragment URL beze změny.
 
-Jde o nezávislé open-source rozšíření. Není nijak spojeno, sponzorováno ani schváleno společností DuckDuckGo, Inc.
+Jde o nezávislé open-source rozšíření. Není nijak spojeno se společností DuckDuckGo, Inc. a tato společnost jej nesponzoruje ani neschvaluje.
 
 Proč používat start.duckduckgo.com?
-start.duckduckgo.com běží na odděleném původu od duckduckgo.com, takže nastavení uložená na duckduckgo.com se nemusí přenést. Použijte toto rozšíření, pokud dáváte přednost vyhledávání na start.duckduckgo.com bez ručního přepisování adresního řádku nebo zvláštní záložky.
+start.duckduckgo.com má z pohledu prohlížeče jiný původ (origin) než duckduckgo.com, takže nastavení uložená na duckduckgo.com se tam nemusí přenést. Rozšíření se hodí, pokud dáváte přednost vyhledávání na start.duckduckgo.com a nechcete ručně upravovat adresu ani si udržovat zvláštní záložku.
 
 Jak to funguje
-• Statické síťové přesměrování (declarativeNetRequestWithHostAccess): Přepisuje hlavní požadavek dříve, než se načte duckduckgo.com, bez probliknutí stránky, bez skriptu na pozadí a bez zbytečného záznamu pro tlačítko Zpět.
-• Přesná shoda domény: Přepisují se jen duckduckgo.com a www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com ani vnořené rámce se nemění.
-• Automatický přechod na HTTPS: Obyčejné návštěvy http:// na duckduckgo.com nebo www.duckduckgo.com se přesměrují na https://start.duckduckgo.com.
-• Jasný stav oprávnění: Pokud je přístup k webu vypnutý (například ve Firefoxu nebo v Chromu v režimu „Při kliknutí“), vyskakovací okno vás upozorní a nabídne tlačítko pro povolení.
+• Statické síťové přesměrování (declarativeNetRequestWithHostAccess): Přepisuje požadavky na hlavní stránku ještě předtím, než se duckduckgo.com načte – bez probliknutí stránky, bez procesu na pozadí a bez záznamu navíc v historii tlačítka Zpět.
+• Přesná shoda hostitele: Přepisují se jen duckduckgo.com a www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com ani vnořené rámce se nemění.
+• Automatický přechod na HTTPS: Nešifrované návštěvy přes http:// na duckduckgo.com nebo www.duckduckgo.com se přesměrují na https://start.duckduckgo.com.
+• Přehledný stav přístupu k webu: Pokud je přístup k webu vypnutý (například ve Firefoxu nebo když je v Chromu přístup k webu nastaven na „Po kliknutí“), vyskakovací okno na liště vás upozorní a nabídne tlačítko pro jeho zapnutí.
 
 Soukromí a oprávnění
 • Žádný sběr dat, žádná analytika a žádné externí síťové požadavky.
-• Vyžaduje pouze declarativeNetRequestWithHostAccess, activeTab (po kliknutí na ikonu pro kontrolu nebo přesměrování aktivního panelu) a přístup omezený na duckduckgo.com a www.duckduckgo.com. Nežádá oprávnění ke čtení historie prohlížení.
+• Vyžaduje pouze declarativeNetRequestWithHostAccess, activeTab (když kliknutím na ikonu na liště kontrolujete nebo přesměrováváte aktuální panel) a přístup omezený na duckduckgo.com a www.duckduckgo.com. Nežádá oprávnění k historii prohlížení.

@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Inoffiziell)",
+    "message": "Start Redirect (inoffiziell)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Inoffizielles Tool: leitet duckduckgo.com und www.duckduckgo.com samt Pfad und Suche auf start.duckduckgo.com um.",
+    "message": "Inoffizielles Tool: leitet duckduckgo.com und www.duckduckgo.com samt Pfad, Parametern und Fragment auf start.duckduckgo.com um.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Inoffiziell)",
+    "message": "Start Redirect (inoffiziell)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Website-Zugriff ist aus. Erlaube Zugriff, um duckduckgo.com umzuleiten.",
+    "message": "Website-Zugriff ist deaktiviert. Erlaube den Zugriff, damit duckduckgo.com umgeleitet werden kann.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -32,11 +32,11 @@
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "Weiterleitungsziel",
+    "message": "Umleitungszuordnung",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Leitet $APEX_HOST$ und $WWW_HOST$ auf $TARGET_HOST$ um; Pfad, Anfrage und Fragment bleiben.",
+    "message": "Leitet $APEX_HOST$ und $WWW_HOST$ auf $TARGET_HOST$ um; Pfad, Parameter und Fragment bleiben erhalten.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Unabhängige Erweiterung. Weder verbunden mit noch unterstützt von DuckDuckGo, Inc.",
+    "message": "Unabhängige Erweiterung. Steht in keiner Verbindung zu DuckDuckGo, Inc. und wird von dort weder unterstützt noch empfohlen.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

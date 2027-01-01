@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Ανεπίσημο εργαλείο: στέλνει duckduckgo.com και www.duckduckgo.com στο start.duckduckgo.com κρατώντας διαδρομή και αναζήτηση.",
+    "message": "Ανεπίσημο εργαλείο: ανακατευθύνει τα duckduckgo.com και www.duckduckgo.com στο start.duckduckgo.com με διαδρομή, ερώτημα και hash.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -20,23 +20,23 @@
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "Ανακατεύθυνση αυτής της καρτέλας στο start.duckduckgo.com…",
+    "message": "Γίνεται ανακατεύθυνση της καρτέλας στο start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Η πρόσβαση ιστότοπου είναι ανενεργή. Επιτρέψτε την για ανακατεύθυνση του duckduckgo.com.",
+    "message": "Η πρόσβαση στον ιστότοπο είναι απενεργοποιημένη. Επιτρέψτε την για να γίνεται ανακατεύθυνση του duckduckgo.com.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "Να επιτρέπεται πρόσβαση",
+    "message": "Επιτρέψτε πρόσβαση στον ιστότοπο",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "Κανόνας ανακατεύθυνσης",
+    "message": "Αντιστοίχιση ανακατεύθυνσης",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Ανακατευθύνει τα $APEX_HOST$ και $WWW_HOST$ στο $TARGET_HOST$, διατηρώντας διαδρομή και αναζήτηση.",
+    "message": "Ανακατευθύνει τα $APEX_HOST$ και $WWW_HOST$ στο $TARGET_HOST$, διατηρώντας τη διαδρομή, το ερώτημα και το τμήμα hash (#).",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Ανεξάρτητη επέκταση. Δεν συνδέεται ούτε υποστηρίζεται από την DuckDuckGo, Inc.",
+    "message": "Ανεξάρτητη επέκταση. Δεν συνδέεται με την DuckDuckGo, Inc. ούτε έχει την έγκρισή της.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

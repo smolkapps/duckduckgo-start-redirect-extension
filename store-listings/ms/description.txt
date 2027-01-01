@@ -1,16 +1,16 @@
-Start Redirect (Tidak rasmi) menghantar lawatan dari duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com sambil mengekalkan laluan, pertanyaan carian, parameter dan serpihan hash URL.
+Start Redirect (Tidak rasmi) mengalihkan lawatan dari duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com sambil mengekalkan laluan, pertanyaan carian, parameter dan serpihan hash anda.
 
-Ini ialah sambungan sumber terbuka bebas. Ia tidak bergabung, ditaja atau disokong oleh DuckDuckGo, Inc.
+Ini ialah sambungan sumber terbuka bebas. Ia tidak mempunyai kaitan dengan, tidak ditaja dan tidak disokong oleh DuckDuckGo, Inc.
 
 Mengapa gunakan start.duckduckgo.com?
-start.duckduckgo.com berjalan pada origin berasingan daripada duckduckgo.com, jadi tetapan tapak yang disimpan pada duckduckgo.com mungkin tidak dibawa bersama. Gunakan sambungan ini jika anda lebih suka mencari di start.duckduckgo.com tanpa menyunting bar alamat secara manual atau menyimpan penanda halaman berasingan.
+start.duckduckgo.com berjalan pada asal (origin) yang berasingan daripada duckduckgo.com, jadi tetapan tapak yang disimpan pada duckduckgo.com mungkin tidak terpakai di sana. Gunakan sambungan ini jika anda lebih suka mencari di start.duckduckgo.com tanpa perlu menyunting bar alamat secara manual atau menyimpan penanda halaman berasingan.
 
 Cara ia berfungsi
-• Pengalihan rangkaian statik (declarativeNetRequestWithHostAccess): Menulis semula permintaan halaman utama sebelum duckduckgo.com dimuatkan, tanpa kelipan halaman, tanpa skrip latar belakang dan tanpa entri tambahan dalam butang Kembali.
+• Pengalihan rangkaian statik (declarativeNetRequestWithHostAccess): Menulis semula permintaan halaman peringkat atas sebelum duckduckgo.com dimuatkan, tanpa kelipan halaman, tanpa pekerja latar belakang dan tanpa entri tambahan dalam sejarah butang Kembali.
 • Padanan hos tepat: Hanya duckduckgo.com dan www.duckduckgo.com ditulis semula. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com dan subbingkai tidak disentuh.
-• Naik taraf HTTPS automatik: Lawatan http:// ke duckduckgo.com atau www.duckduckgo.com dialihkan ke https://start.duckduckgo.com.
-• Status akses tapak yang jelas: Jika akses tapak dimatikan (contohnya pada Firefox atau tetapan "Apabila diklik" pada Chrome), tetingkap timbul memaklumkan anda dan menyediakan butang untuk mengaktifkannya.
+• Naik taraf HTTPS automatik: Lawatan http:// biasa ke duckduckgo.com atau www.duckduckgo.com dialihkan ke https://start.duckduckgo.com.
+• Status akses tapak yang jelas: Jika akses hos dimatikan (contohnya pada Firefox atau apabila akses tapak Chrome ditetapkan kepada "Apabila diklik"), tetingkap timbul bar alat akan memaklumkan anda dan menyediakan butang untuk menghidupkannya.
 
 Privasi dan kebenaran
 • Tiada pengumpulan data, tiada analitik dan tiada permintaan rangkaian luar.
-• Hanya meminta declarativeNetRequestWithHostAccess, activeTab (apabila anda klik ikon untuk menyemak atau mengalihkan tab semasa) dan akses terhad kepada duckduckgo.com serta www.duckduckgo.com. Tiada kebenaran sejarah pelayaran diminta.
+• Hanya meminta declarativeNetRequestWithHostAccess, activeTab (apabila anda mengklik ikon bar alat untuk menyemak atau mengalihkan tab semasa) dan akses hos yang terhad kepada duckduckgo.com serta www.duckduckgo.com. Tiada kebenaran sejarah pelayaran diminta.

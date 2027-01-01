@@ -1,16 +1,16 @@
 Start Redirect (비공식)는 duckduckgo.com 및 www.duckduckgo.com 방문을 경로, 검색어, 매개변수, 해시 조각을 그대로 유지한 채 start.duckduckgo.com으로 자동 리디렉션합니다.
 
-이 프로그램은 독립적인 오픈소스 확장 프로그램이며 DuckDuckGo, Inc.와 제휴, 후원 또는 공식 승인 관계가 없습니다.
+이 프로그램은 독립적인 오픈소스 확장 프로그램이며 DuckDuckGo, Inc.와 제휴, 후원 또는 보증 관계가 없습니다.
 
 왜 start.duckduckgo.com을 쓰나요?
 start.duckduckgo.com은 duckduckgo.com과 분리된 출처에서 동작하므로 duckduckgo.com에 저장된 사이트 설정이 이어지지 않을 수 있습니다. 주소창을 직접 고치거나 별도 북마크를 두지 않고 start.duckduckgo.com에서 검색하고 싶을 때 이 확장 프로그램을 사용하세요.
 
 동작 방식
-• 정적 네트워크 리디렉션 (declarativeNetRequestWithHostAccess): duckduckgo.com이 로드되기 전에 최상위 페이지 요청을 다시 작성하므로 화면 깜박임, 백그라운드 워커, 뒤로 가기 버튼의 불필요한 기록이 생기지 않습니다.
-• 정확한 호스트 일치: duckduckgo.com과 www.duckduckgo.com만 전환합니다. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com 및 하위 프레임은 건드리지 않습니다.
-• 자동 HTTPS 업그레이드: http:// 요청도 https://start.duckduckgo.com으로 안전하게 이동합니다.
-• 명확한 사이트 액세스 상태: Firefox나 Chrome의 '클릭 시' 설정 등으로 호스트 권한이 꺼져 있으면 팝업에서 안내하고 바로 허용할 수 있는 버튼을 보여줍니다.
+• 정적 네트워크 리디렉션(declarativeNetRequestWithHostAccess): duckduckgo.com이 로드되기 전에 최상위 페이지 요청을 다시 작성하므로 화면 깜박임이나 뒤로 가기 기록이 추가로 생기지 않으며, 백그라운드 워커도 사용하지 않습니다.
+• 정확한 호스트 일치: duckduckgo.com과 www.duckduckgo.com만 리디렉션합니다. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com 및 하위 프레임은 건드리지 않습니다.
+• 자동 HTTPS 업그레이드: duckduckgo.com 또는 www.duckduckgo.com에 http://로 접속해도 https://start.duckduckgo.com으로 리디렉션합니다.
+• 명확한 사이트 액세스 상태: Firefox나 Chrome의 '클릭 시' 설정 등으로 호스트 권한이 꺼져 있으면 팝업에서 알려 주고 바로 허용할 수 있는 버튼을 보여 줍니다.
 
 개인정보 및 권한
 • 데이터 수집 없음, 분석 도구 없음, 외부 네트워크 요청 없음.
-• declarativeNetRequestWithHostAccess, activeTab(툴바 아이콘을 눌러 현재 탭을 확인하거나 이동할 때만 사용), 그리고 duckduckgo.com과 www.duckduckgo.com으로 제한된 호스트 권한만 요청합니다. 방문 기록 읽기 권한은 요청하지 않습니다.
+• declarativeNetRequestWithHostAccess, activeTab(툴바 아이콘을 눌러 현재 탭을 확인하거나 리디렉션할 때만 사용), 그리고 duckduckgo.com과 www.duckduckgo.com으로 제한된 호스트 권한만 요청합니다. 방문 기록 권한은 요청하지 않습니다.

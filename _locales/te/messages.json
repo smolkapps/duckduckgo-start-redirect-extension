@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "అనధికారిక సాధనం: duckduckgo.com, www.duckduckgo.com లను పాత్, క్వెరీతో start.duckduckgo.com కి మళ్లిస్తుంది.",
+    "message": "అనధికారిక సాధనం: duckduckgo.com, www.duckduckgo.com లను పాత్, క్వెరీ మరియు హ్యాష్‌తో start.duckduckgo.com కి మళ్లిస్తుంది.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,15 +24,15 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "సైట్ యాక్సెస్ ఆఫ్‌లో ఉంది. duckduckgo.com మళ్లించడానికి అనుమతి ఇవ్వండి.",
+    "message": "సైట్ యాక్సెస్ ఆఫ్‌లో ఉంది. duckduckgo.com ను మళ్లించడానికి అనుమతి ఇవ్వండి.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "సైట్ యాక్సెస్ అనుమతించు",
+    "message": "సైట్ యాక్సెస్‌ను అనుమతించండి",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "మళ్లింపు నియమం",
+    "message": "మళ్లింపు మ్యాపింగ్",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {

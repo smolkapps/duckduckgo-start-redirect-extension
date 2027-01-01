@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Neoficiálny nástroj: presmeruje duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com so zachovaním cesty a dopytu.",
+    "message": "Neoficiálny nástroj: presmeruje duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com so zachovaním cesty, dopytu a fragmentu.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Prístup k webu je vypnutý. Povoľte prístup na presmerovanie duckduckgo.com.",
+    "message": "Prístup k webu je vypnutý. Povoľte prístup k webu, aby sa duckduckgo.com presmeroval.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {

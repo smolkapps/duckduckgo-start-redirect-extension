@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "非官方工具：將 duckduckgo.com 與 www.duckduckgo.com 重新導向至 start.duckduckgo.com，保留路徑與搜尋參數。",
+    "message": "非官方工具：將 duckduckgo.com 與 www.duckduckgo.com 重新導向至 start.duckduckgo.com，並保留路徑、查詢參數與片段。",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -32,11 +32,11 @@
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "重新導向規則",
+    "message": "重新導向對應",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "將 $APEX_HOST$ 與 $WWW_HOST$ 重新導向至 $TARGET_HOST$，保留路徑、查詢與片段。",
+    "message": "將 $APEX_HOST$ 與 $WWW_HOST$ 改寫為 $TARGET_HOST$，並保留路徑、查詢與片段。",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

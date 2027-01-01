@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Inofficiellt verktyg som skickar duckduckgo.com och www.duckduckgo.com till start.duckduckgo.com med sökväg och fråga kvar.",
+    "message": "Inofficiellt verktyg som skickar duckduckgo.com och www.duckduckgo.com till start.duckduckgo.com med sökväg, fråga och hash kvar.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Webbplatsåtkomst är av. Tillåt åtkomst för att omdirigera duckduckgo.com.",
+    "message": "Webbplatsåtkomst är avstängd. Tillåt åtkomst för att omdirigera duckduckgo.com.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Skickar $APEX_HOST$ och $WWW_HOST$ till $TARGET_HOST$ och behåller sökväg, fråga och hash.",
+    "message": "Skriver om $APEX_HOST$ och $WWW_HOST$ till $TARGET_HOST$ och behåller sökväg, fråga och hash.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Oberoende tillägg. Inte anslutet till eller godkänt av DuckDuckGo, Inc.",
+    "message": "Oberoende tillägg. Inte kopplat till eller godkänt av DuckDuckGo, Inc.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

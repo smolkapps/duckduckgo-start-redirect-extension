@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "أداة غير رسمية تعيد توجيه duckduckgo.com و www.duckduckgo.com إلى start.duckduckgo.com مع إبقاء المسار والاستعلام.",
+    "message": "أداة غير رسمية تعيد توجيه duckduckgo.com و www.duckduckgo.com إلى start.duckduckgo.com مع إبقاء المسار والاستعلام وجزء الرابط.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "نشط. يُعاد توجيه الزيارات إلى duckduckgo.com نحو start.duckduckgo.com تلقائياً.",
+    "message": "نشط. يُعاد توجيه زيارات duckduckgo.com إلى start.duckduckgo.com.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -24,11 +24,11 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "الوصول إلى الموقع متوقف. اسمح بالوصول لإعادة توجيه duckduckgo.com.",
+    "message": "الوصول إلى الموقع معطَّل. اسمح بالوصول لإعادة توجيه duckduckgo.com.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "السماح بالوصول للموقع",
+    "message": "السماح بالوصول إلى الموقع",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "يعيد توجيه $APEX_HOST$ و $WWW_HOST$ إلى $TARGET_HOST$ مع إبقاء المسار والاستعلام والجزء.",
+    "message": "تعيد توجيه $APEX_HOST$ و $WWW_HOST$ إلى $TARGET_HOST$ مع إبقاء المسار والاستعلام وجزء الرابط (#).",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

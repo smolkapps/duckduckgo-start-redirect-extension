@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Неофициальное расширение: ведёт с duckduckgo.com и www.duckduckgo.com на start.duckduckgo.com, сохраняя путь и запрос.",
+    "message": "Неофициальное расширение: ведёт с duckduckgo.com и www.duckduckgo.com на start.duckduckgo.com, сохраняя путь, запрос и фрагмент.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Доступ к сайту выключен. Разрешите доступ для перенаправления duckduckgo.com.",
+    "message": "Доступ к сайту выключен. Разрешите доступ, чтобы перенаправлять duckduckgo.com.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Перенаправляет $APEX_HOST$ и $WWW_HOST$ на $TARGET_HOST$, сохраняя путь, запрос и якорь.",
+    "message": "Переписывает $APEX_HOST$ и $WWW_HOST$ на $TARGET_HOST$, сохраняя путь, запрос и фрагмент.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

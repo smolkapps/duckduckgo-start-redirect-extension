@@ -1,16 +1,16 @@
 A Start Redirect (Nem hivatalos) a duckduckgo.com és a www.duckduckgo.com látogatásait a start.duckduckgo.com címre irányítja, miközben érintetlenül hagyja az elérési utat, a keresési lekérdezést, a paramétereket és a hash-töredéket.
 
-Ez egy független, nyílt forráskódú bővítmény. Nem áll kapcsolatban a DuckDuckGo, Inc.-vel, nem szponzorált és nem hivatalos termék.
+Ez egy független, nyílt forráskódú bővítmény. Nem áll kapcsolatban a DuckDuckGo, Inc. céggel, és a cég nem szponzorálja és nem is hagyta jóvá.
 
 Miért érdemes a start.duckduckgo.com címet használni?
-A start.duckduckgo.com a duckduckgo.com oldaltól külön originen fut, ezért a duckduckgo.com címen mentett beállítások nem feltétlenül maradnak meg. Akkor használd ezt a bővítményt, ha a start.duckduckgo.com címen szeretnél keresni anélkül, hogy kézzel írnád át a címsort vagy külön könyvjelzőt tartanál fenn.
+A start.duckduckgo.com a duckduckgo.com-tól eltérő originnek számít, ezért a duckduckgo.com címen mentett webhelybeállítások nem feltétlenül érvényesek rajta. Akkor használd ezt a bővítményt, ha szívesebben keresel a start.duckduckgo.com címen, de nem akarod kézzel átírni a címsort, és külön könyvjelzőt sem szeretnél használni.
 
 Hogyan működik?
-• Statikus hálózati átirányítás (declarativeNetRequestWithHostAccess): Még a duckduckgo.com betöltése előtt átírja a főoldali kérést, felvillanás, háttérszkript és plusz Vissza-gombos előzménybejegyzés nélkül.
-• Pontos host-egyezés: Csak a duckduckgo.com és a www.duckduckgo.com íródik át. A start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com és a beágyazott keretek érintetlenek maradnak.
-• Automatikus HTTPS-frissítés: A sima http:// kérések a duckduckgo.com vagy www.duckduckgo.com címre automatikusan a https://start.duckduckgo.com címre irányulnak.
-• Egyértelmű hozzáférési állapot: Ha a webhely-hozzáférés ki van kapcsolva (például Firefoxban vagy Chrome-ban „Kattintásra” beállításnál), a felugró ablak jelzi ezt, és gombot ad az engedélyezéshez.
+• Statikus hálózati átirányítás (declarativeNetRequestWithHostAccess): Még a duckduckgo.com betöltése előtt átírja a legfelső szintű oldalkéréseket, így nincs villanás, nincs háttérfolyamat, és nem kerül plusz bejegyzés a Vissza gomb előzményeibe.
+• Pontos gazdagépnév-egyezés: Csak a duckduckgo.com és a www.duckduckgo.com címet írja át. A start.duckduckgo.com, a html.duckduckgo.com, a lite.duckduckgo.com, a links.duckduckgo.com és a beágyazott keretek érintetlenek maradnak.
+• Automatikus HTTPS-re váltás: A duckduckgo.com vagy a www.duckduckgo.com sima http:// címének megnyitása is a https://start.duckduckgo.com címre visz.
+• Egyértelmű hozzáférési állapot: Ha a webhely-hozzáférés ki van kapcsolva (például Firefoxban, vagy ha a Chrome-ban a webhely-hozzáférés „Kattintásra” értékre van állítva), az eszköztár felugró ablaka jelzi ezt, és egy gombbal be is kapcsolhatod.
 
 Adatvédelem és engedélyek
-• Nulla adatgyűjtés, nulla analitika és semmilyen külső hálózati kérés.
-• Csak a declarativeNetRequestWithHostAccess, az activeTab (az ikonra kattintva az aktuális lap ellenőrzéséhez vagy átirányításához) és a duckduckgo.com, illetve www.duckduckgo.com címekre korlátozott hozzáférést kéri. Böngészési előzményhez nem kér jogosultságot.
+• Nincs adatgyűjtés, nincs analitika, és nincsenek külső hálózati kérések.
+• Csak a declarativeNetRequestWithHostAccess, az activeTab (amikor az eszköztár ikonjára kattintasz az aktuális lap ellenőrzéséhez vagy átirányításához) és a duckduckgo.com, illetve a www.duckduckgo.com címre korlátozott gazdagép-hozzáférés engedélyét kéri. A böngészési előzményekhez nem kér engedélyt.

@@ -9,7 +9,7 @@ How it works
 • Static network redirect (declarativeNetRequestWithHostAccess): Rewrites top-level page requests before duckduckgo.com loads, with no page flash, no background worker, and no extra Back-button history entry.
 • Exact host matching: Only duckduckgo.com and www.duckduckgo.com are rewritten. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com, and subframes remain untouched.
 • Automatic HTTPS upgrade: Plain http:// visits to duckduckgo.com or www.duckduckgo.com redirect to https://start.duckduckgo.com.
-• Clear site-access status: If host access is switched off (for instance on Firefox or when Chrome site access is set to "On click"), the toolbar popup lets you know and offers a button to enable it.
+• Clear site-access status: If host access is switched off (for instance in Firefox or when Chrome site access is set to "On click"), the toolbar popup lets you know and offers a button to enable it.
 
 Privacy and permissions
 • Zero data collection, zero analytics, and no external network requests.

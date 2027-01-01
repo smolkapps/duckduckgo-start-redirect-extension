@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "गैर-आधिकारिक टूल: duckduckgo.com और www.duckduckgo.com को पाथ व क्वेरी सहित start.duckduckgo.com पर रीडायरेक्ट करता है।",
+    "message": "गैर-आधिकारिक टूल: duckduckgo.com और www.duckduckgo.com को पाथ, क्वेरी व हैश सहित start.duckduckgo.com पर रीडायरेक्ट करता है।",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "सक्रिय। duckduckgo.com विज़िट start.duckduckgo.com पर रीडायरेक्ट होंगी।",
+    "message": "सक्रिय। duckduckgo.com खोलने पर start.duckduckgo.com खुलेगा।",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "साइट एक्सेस बंद है। duckduckgo.com रीडायरेक्ट करने के लिए अनुमति दें।",
+    "message": "साइट एक्सेस बंद है। duckduckgo.com को रीडायरेक्ट करने के लिए एक्सेस की अनुमति दें।",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {

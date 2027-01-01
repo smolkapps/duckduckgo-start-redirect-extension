@@ -1,16 +1,16 @@
-Start Redirect (Neslužbeno) preusmjerava posjete s duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com čuvajući putanju, upit pretraživanja, parametre i fragment URL-a.
+Start Redirect (neslužbeno) preusmjerava posjete s duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com uz očuvanu putanju, upit pretraživanja, parametre i fragment URL-a.
 
-Ovo je neovisno proširenje otvorenog koda. Nije povezano, sponzorirano niti odobreno od strane tvrtke DuckDuckGo, Inc.
+Ovo je neovisno proširenje otvorenog koda. Nije povezano s tvrtkom DuckDuckGo, Inc., niti ga ona sponzorira ili podržava.
 
-Zašto koristiti start.duckduckgo.com?
-start.duckduckgo.com radi na zasebnom izvoru od duckduckgo.com, pa se postavke spremljene na duckduckgo.com možda neće prenijeti. Upotrijebite ovo proširenje ako radije pretražujete na start.duckduckgo.com bez ručnog uređivanja adresne trake ili posebne oznake.
+Zašto upotrebljavati start.duckduckgo.com?
+start.duckduckgo.com i duckduckgo.com zasebni su izvori (engl. origin), pa se postavke web-lokacije spremljene na duckduckgo.com možda neće prenijeti. Upotrijebite ovo proširenje ako radije pretražujete na start.duckduckgo.com, a ne želite ručno uređivati adresnu traku ni čuvati posebnu oznaku.
 
 Kako radi
-• Statičko mrežno preusmjeravanje (declarativeNetRequestWithHostAccess): Prepisuje glavni zahtjev prije nego što se duckduckgo.com učita, bez bljeska stranice, bez pozadinske skripte i bez suvišnog zapisa za gumb Natrag.
-• Točno podudaranje domene: Prepisuju se samo duckduckgo.com i www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com i podokviri ostaju netaknuti.
-• Automatska HTTPS nadogradnja: Obični http:// posjeti na duckduckgo.com ili www.duckduckgo.com preusmjeravaju se na https://start.duckduckgo.com.
-• Jasan status pristupa: Ako je pristup web-lokaciji isključen (npr. u Firefoxu ili u Chromeu pod „Na klik“), skočni prozor vas obavještava i nudi gumb za uključivanje.
+• Statičko mrežno preusmjeravanje (declarativeNetRequestWithHostAccess): preusmjerava zahtjeve za stranice najviše razine prije nego što se duckduckgo.com učita, bez bljeskanja stranice, bez pozadinskog procesa i bez dodatnog unosa u povijesti za gumb Natrag.
+• Točno podudaranje domene: preusmjeravaju se samo duckduckgo.com i www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com i podokviri ostaju netaknuti.
+• Automatski prelazak na HTTPS: posjeti adresama duckduckgo.com ili www.duckduckgo.com putem običnog http:// preusmjeravaju se na https://start.duckduckgo.com.
+• Jasan prikaz pristupa web-lokaciji: ako je pristup isključen (npr. u Firefoxu ili kad je pristup web-lokaciji u Chromeu postavljen na „Na klik“), skočni prozor na alatnoj traci upozorit će vas na to i ponuditi gumb za uključivanje.
 
 Privatnost i dopuštenja
-• Bez prikupljanja podataka, bez analitike i bez vanjskih mrežnih zahtjeva.
-• Traži samo declarativeNetRequestWithHostAccess, activeTab (kad kliknete ikonu za provjeru ili preusmjeravanje trenutne kartice) i pristup ograničen na duckduckgo.com i www.duckduckgo.com. Ne traži dopuštenje za povijest pregledavanja.
+• Nema prikupljanja podataka, analitike ni vanjskih mrežnih zahtjeva.
+• Traži samo declarativeNetRequestWithHostAccess, activeTab (kad kliknete ikonu na alatnoj traci da biste provjerili ili preusmjerili trenutačnu karticu) te pristup ograničen na duckduckgo.com i www.duckduckgo.com. Ne traži dopuštenje za povijest pregledavanja.

@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Neslužbeno)",
+    "message": "Start Redirect (neslužbeno)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Neslužbeni alat: preusmjerava duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com čuvajući putanju i upit.",
+    "message": "Neslužbeni alat: preusmjerava duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com uz očuvanu putanju, upit i fragment.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Neslužbeno)",
+    "message": "Start Redirect (neslužbeno)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktivno. Posjeti na duckduckgo.com preusmjeravaju se na start.duckduckgo.com.",
+    "message": "Aktivno. Posjeti stranici duckduckgo.com preusmjeravaju se na start.duckduckgo.com.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Pristup web-lokaciji je isključen. Dopustite pristup za preusmjeravanje duckduckgo.com.",
+    "message": "Pristup web-lokaciji isključen je. Dopustite pristup kako bi se stranica duckduckgo.com mogla preusmjeriti.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {

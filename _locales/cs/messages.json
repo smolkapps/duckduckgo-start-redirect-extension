@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Neoficiální)",
+    "message": "Start Redirect (neoficiální)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Neoficiální nástroj: přesměruje duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com se zachováním cesty a dotazu.",
+    "message": "Neoficiální nástroj: přesměruje duckduckgo.com a www.duckduckgo.com na start.duckduckgo.com se zachováním cesty, dotazu a fragmentu.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Neoficiální)",
+    "message": "Start Redirect (neoficiální)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Přístup k webu je vypnutý. Povolte přístup pro přesměrování duckduckgo.com.",
+    "message": "Přístup k webu je vypnutý. Pro přesměrování duckduckgo.com povolte přístup.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Nezávislé rozšíření. Není spojeno se společností DuckDuckGo, Inc. ani jí podporováno.",
+    "message": "Nezávislé rozšíření bez vazby na společnost DuckDuckGo, Inc. a bez jejího schválení.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

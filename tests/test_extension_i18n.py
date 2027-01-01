@@ -32,6 +32,8 @@ REQUIRED_LOCALES = (
     "sv",
     "da",
     "no",
+    "nb",
+    "nn",
     "fi",
     "pl",
     "cs",
@@ -46,6 +48,7 @@ REQUIRED_LOCALES = (
     "ru",
     "uk",
     "ar",
+    "fa",
     "he",
     "hi",
     "mr",
@@ -65,6 +68,8 @@ REQUIRED_LOCALES = (
     "zh_TW",
     "my",
 )
+
+FIREFOX_ONLY_LOCALES = frozenset({"nb", "nn"})
 
 BANNED_MARKETING_WORDS = (
     "delve",
@@ -170,10 +175,11 @@ class ExtensionI18nTests(unittest.TestCase):
             self.assertIn(key, self.en_catalog)
 
     def test_required_45_locales_present_including_burmese(self) -> None:
-        self.assertGreaterEqual(len(self.locale_dirs), 45)
+        self.assertGreaterEqual(len(self.locale_dirs), 48)
         missing = set(REQUIRED_LOCALES) - set(self.locale_dirs)
         self.assertFalse(missing, f"Missing required locales: {sorted(missing)}")
-        self.assertIn("my", self.locale_dirs)
+        for required_special in ("my", "no", "nb", "nn", "fa"):
+            self.assertIn(required_special, self.locale_dirs)
 
     def test_all_locales_valid_json_key_and_placeholder_parity(self) -> None:
         en_keys = set(self.en_catalog.keys())
@@ -397,6 +403,23 @@ class ExtensionI18nTests(unittest.TestCase):
         self.assertIn("separador", pt_pt_catalog["statusRedirecting"]["message"])
         self.assertIn("guia", pt_br_catalog["statusRedirecting"]["message"])
 
+        # Firefox Norwegian: `nb` (Bokmål) and authentic `nn` (Nynorsk) both present alongside `no`.
+        nn_catalog = json.loads(
+            (LOCALES_DIR / "nn" / "messages.json").read_text(encoding="utf-8")
+        )
+        self.assertIn("utviding", nn_catalog["unofficialNotice"]["message"].lower())
+        self.assertIn("ikkje", nn_catalog["unofficialNotice"]["message"].lower())
+
+        # Persian (`fa`) AMO store listing must replace U+200C ZWNJ with spaces (APP-LOCALIZATION-PLAYBOOK.md §6.4).
+        fa_store_desc = (STORE_LISTINGS_DIR / "fa" / "description.txt").read_text(
+            encoding="utf-8"
+        )
+        fa_store_meta = (STORE_LISTINGS_DIR / "fa" / "metadata.json").read_text(
+            encoding="utf-8"
+        )
+        self.assertNotIn("\u200c", fa_store_desc, "U+200C ZWNJ found in fa store description")
+        self.assertNotIn("\u200c", fa_store_meta, "U+200C ZWNJ found in fa store metadata")
+
         # Avoid banned marketing buzzwords and raw Markdown formatting across messages & store listings.
         for locale in self.locale_dirs:
             msg_text = (LOCALES_DIR / locale / "messages.json").read_text(
@@ -516,7 +539,9 @@ class ExtensionI18nTests(unittest.TestCase):
         dist_locales = sorted(
             p.name for p in (DIST_DIR / "_locales").iterdir() if p.is_dir()
         )
-        self.assertEqual(dist_locales, sorted(set(self.locale_dirs) | {"nb"}))
+        self.assertEqual(dist_locales, self.locale_dirs)
+        self.assertIn("nb", dist_locales)
+        self.assertIn("nn", dist_locales)
 
         if not (DIST_CHROMIUM_DIR / "manifest.json").is_file():
             self.skipTest("dist-chromium/ not built; run npm run build first")
@@ -536,7 +561,10 @@ class ExtensionI18nTests(unittest.TestCase):
             for p in (DIST_CHROMIUM_DIR / "_locales").iterdir()
             if p.is_dir()
         )
-        self.assertEqual(chr_locales, self.locale_dirs)
+        self.assertEqual(
+            chr_locales,
+            sorted(set(self.locale_dirs) - FIREFOX_ONLY_LOCALES),
+        )
 
 
 if __name__ == "__main__":

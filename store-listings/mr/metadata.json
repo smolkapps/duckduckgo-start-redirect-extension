@@ -1,7 +1,7 @@
 {
   "locale": "mr",
-  "name": "Start Redirect (अनधिकृत)",
-  "summary": "अनधिकृत साधन: duckduckgo.com व www.duckduckgo.com पाथ आणि क्वेरीसह start.duckduckgo.com वर रीडायरेक्ट करते.",
+  "name": "Start Redirect (अधिकृत नाही)",
+  "summary": "अधिकृत नसलेले साधन: duckduckgo.com व www.duckduckgo.com ला पाथ, क्वेरी व हॅशसह start.duckduckgo.com वर रीडायरेक्ट करते.",
   "description_file": "description.txt",
   "policy_revision": "2026-12-26.v2",
   "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"

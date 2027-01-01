@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (No oficial)",
+    "message": "Start Redirect (no oficial)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Eina no oficial que redirigeix duckduckgo.com i www.duckduckgo.com a start.duckduckgo.com conservant la ruta i cerca.",
+    "message": "Eina no oficial que redirigeix duckduckgo.com i www.duckduckgo.com a start.duckduckgo.com conservant camí, consulta i fragment.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (No oficial)",
+    "message": "Start Redirect (no oficial)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Extensió independent. No està afiliada ni avalada per DuckDuckGo, Inc.",
+    "message": "Extensió independent. No està afiliada a DuckDuckGo, Inc. ni avalada per aquesta empresa.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

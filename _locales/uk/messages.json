@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Неофіційний інструмент: веде з duckduckgo.com і www.duckduckgo.com на start.duckduckgo.com, зберігаючи шлях і запит.",
+    "message": "Неофіційний інструмент: веде з duckduckgo.com і www.duckduckgo.com на start.duckduckgo.com, зберігаючи шлях, запит і фрагмент.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Переспрямовує $APEX_HOST$ і $WWW_HOST$ на $TARGET_HOST$, зберігаючи шлях, запит і фрагмент.",
+    "message": "Замінює $APEX_HOST$ і $WWW_HOST$ на $TARGET_HOST$, зберігаючи шлях, запит і фрагмент.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

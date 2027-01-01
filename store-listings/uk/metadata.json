@@ -1,7 +1,7 @@
 {
   "locale": "uk",
   "name": "Start Redirect (Неофіційне)",
-  "summary": "Неофіційний інструмент: веде з duckduckgo.com і www.duckduckgo.com на start.duckduckgo.com, зберігаючи шлях і запит.",
+  "summary": "Неофіційний інструмент: веде з duckduckgo.com і www.duckduckgo.com на start.duckduckgo.com, зберігаючи шлях, запит і фрагмент.",
   "description_file": "description.txt",
   "policy_revision": "2026-12-26.v2",
   "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"

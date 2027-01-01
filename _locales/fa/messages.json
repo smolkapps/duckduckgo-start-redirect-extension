@@ -1,0 +1,60 @@
+{
+  "appName": {
+    "message": "Start Redirect (غیررسمی)",
+    "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
+  },
+  "appDesc": {
+    "message": "ابزار غیررسمی برای هدایت duckduckgo.com و www.duckduckgo.com به start.duckduckgo.com با حفظ مسیر، پرس وجو و بخش هش.",
+    "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "Start Redirect (غیررسمی)",
+    "description": "Tooltip shown when hovering over the toolbar action icon."
+  },
+  "popupTitle": {
+    "message": "Start Redirect",
+    "description": "Heading and document title of the toolbar status popup."
+  },
+  "statusActive": {
+    "message": "فعال. بازدیدها از duckduckgo.com به start.duckduckgo.com هدایت می‌شوند.",
+    "description": "Popup status line when host access is granted and the extension is standing by."
+  },
+  "statusRedirecting": {
+    "message": "در حال هدایت این زبانه به start.duckduckgo.com…",
+    "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
+  },
+  "statusNeedsAccess": {
+    "message": "دسترسی به وبگاه غیرفعال است. برای هدایت duckduckgo.com، اجازهٔ دسترسی بدهید.",
+    "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
+  },
+  "grantAccessButton": {
+    "message": "اجازهٔ دسترسی به وبگاه",
+    "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
+  },
+  "flowAriaLabel": {
+    "message": "نگاشت هدایت",
+    "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
+  },
+  "popupFooter": {
+    "message": "نشانی‌های $APEX_HOST$ و $WWW_HOST$ را با حفظ مسیر، پرس‌وجو و بخش هش به $TARGET_HOST$ بازنویسی می‌کند.",
+    "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
+    "placeholders": {
+      "apex_host": {
+        "content": "$1",
+        "example": "duckduckgo.com"
+      },
+      "www_host": {
+        "content": "$2",
+        "example": "www.duckduckgo.com"
+      },
+      "target_host": {
+        "content": "$3",
+        "example": "start.duckduckgo.com"
+      }
+    }
+  },
+  "unofficialNotice": {
+    "message": "افزونه‌ای مستقل؛ وابسته به شرکت DuckDuckGo, Inc. نیست و مورد تأیید آن نیز نیست.",
+    "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
+  }
+}

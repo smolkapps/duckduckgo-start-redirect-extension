@@ -1,7 +1,7 @@
 {
   "locale": "pl",
-  "name": "Start Redirect (Nieoficjalne)",
-  "summary": "Nieoficjalne narzędzie: przekierowuje duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com ze ścieżką i zapytaniem.",
+  "name": "Start Redirect (nieoficjalne)",
+  "summary": "Nieoficjalne narzędzie: kieruje duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com ze ścieżką, zapytaniem i fragmentem.",
   "description_file": "description.txt",
   "policy_revision": "2026-12-26.v2",
   "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"

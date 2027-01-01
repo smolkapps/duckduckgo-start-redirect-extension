@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "כלי לא רשמי שמפנה את duckduckgo.com ו-www.duckduckgo.com אל start.duckduckgo.com תוך שמירה על הנתיב והחיפוש.",
+    "message": "כלי לא רשמי שמפנה את duckduckgo.com ו-www.duckduckgo.com אל start.duckduckgo.com תוך שמירה על הנתיב, השאילתה וה-hash.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,19 +24,19 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "הגישה לאתר כבויה. אפשר גישה כדי להפנות את duckduckgo.com.",
+    "message": "הגישה לאתר מושבתת. יש לאפשר גישה כדי להפנות את duckduckgo.com.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "אפשר גישה לאתר",
+    "message": "מתן גישה לאתר",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "כלל הפניה",
+    "message": "מיפוי הפניה",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "מפנה את $APEX_HOST$ ו-$WWW_HOST$ אל $TARGET_HOST$ תוך שמירת נתיב, שאילתה ומקטע.",
+    "message": "מפנה את $APEX_HOST$ ו-$WWW_HOST$ אל $TARGET_HOST$ תוך שמירה על הנתיב, השאילתה וה-hash.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

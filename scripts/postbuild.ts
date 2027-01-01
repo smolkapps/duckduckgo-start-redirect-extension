@@ -86,14 +86,15 @@ writeFileSync(
   "utf8",
 );
 
-// 4b) Firefox resolves Norwegian Bokmål as `nb` (`nb-NO` -> `nb`), whereas
-//     Chrome Web Store accepts `no` and rejects `nb`. Mirror `no` -> `nb` in
-//     the Firefox `dist/` bundle only so both browsers localize Norwegian.
-const noLocaleSrc = resolve(localesSrc, "no", "messages.json");
-if (existsSync(noLocaleSrc)) {
-  const nbDistDir = resolve(localesDist, "nb");
-  mkdirSync(nbDistDir, { recursive: true });
-  copyFileSync(noLocaleSrc, resolve(nbDistDir, "messages.json"));
+// 4b) Firefox resolves Norwegian as `nb` (`nb-NO`) and `nn` (`nn-NO`) and
+//     never reads `no`, whereas Chrome Web Store accepts `no` and rejects `nb`
+//     and `nn`. Keep `nb` and `nn` in `dist/` (Firefox) and strip them from
+//     `dist-chromium/` (Chrome Web Store).
+for (const firefoxOnlyLocale of ["nb", "nn"]) {
+  rmSync(resolve(distChromium, "_locales", firefoxOnlyLocale), {
+    recursive: true,
+    force: true,
+  });
 }
 
 function collectMsgKeys(value: unknown, out: Set<string>): void {

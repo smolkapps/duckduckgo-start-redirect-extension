@@ -88,17 +88,17 @@ npm test           # Vitest unit tests + Python localization and store-listing c
 
 Built outputs land in:
 
-- `dist/` (Firefox MV3 layout with `browser_specific_settings` targeting Firefox 140+ / Firefox for Android 142+, plus a mirrored `nb` Norwegian locale folder; passes `addons-linter`, not yet runtime-tested on live Firefox)
-- `dist-chromium/` (Chromium MV3 layout omitting Firefox-only manifest keys and declaring `minimum_chrome_version: "96"`)
+- `dist/` (Firefox MV3 layout with `browser_specific_settings` targeting Firefox 140+ / Firefox for Android 142+ and all 48 `_locales/` bundles including Norwegian `nb` and `nn`; passes `addons-linter`, not yet runtime-tested on live Firefox)
+- `dist-chromium/` (Chromium MV3 layout omitting Firefox-only manifest keys and Firefox-only `nb`/`nn` locale folders, declaring `minimum_chrome_version: "96"`, and shipping 46 Chrome Web Store locales)
 - `release/start-redirect-ddg-chromium-<version>.zip`, `release/start-redirect-ddg-firefox-<version>.zip`, and `release/SHA256SUMS.txt`
 
 ## Project layout
 
 ```text
-_locales/         45 WebExtension locale bundles (including RTL and Burmese `my`)
+_locales/         48 WebExtension locale bundles (including RTL `ar`/`fa`/`he`, Firefox `nb`/`nn`, and Burmese `my`)
 docs/screenshots/ Light and dark popup screenshots captured from Chromium
 icons/            Brand-independent toolbar and store PNG icons (16, 32, 48, 128 px)
-store-listings/   Localized store summaries, descriptions, and policy-revision metadata
+store-listings/   Localized store summaries, descriptions, and policy-revision metadata (48 locales)
 src/
   rewrite.ts      Pure host-rewrite logic and allowed host constants
   rules.ts        Builds the 4 static declarativeNetRequest rules from rewrite.ts
@@ -110,7 +110,7 @@ scripts/
   postbuild.ts    Assembles and validates dist/ and dist-chromium/
   zip.ts          Builds release zips and SHA256SUMS.txt
 test/             Vitest suites (rewrite, rules, i18n, popup)
-tests/            Python verification suite (test_extension_i18n.py) across all 45 locales
+tests/            Python verification suite (test_extension_i18n.py) across all 48 locales
 ```
 
 ## License

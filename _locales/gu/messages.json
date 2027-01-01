@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "બિનસત્તાવાર સાધન: duckduckgo.com અને www.duckduckgo.com ને પાથ-ક્વેરી સાથે start.duckduckgo.com પર રીડાયરેક્ટ કરે છે.",
+    "message": "બિનસત્તાવાર સાધન: duckduckgo.com અને www.duckduckgo.com ને પાથ, ક્વેરી અને હૅશ સાથે start.duckduckgo.com પર રીડાયરેક્ટ કરે છે.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -16,15 +16,15 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "સક્રિય. duckduckgo.com મુલાકાતો start.duckduckgo.com પર રીડાયરેક્ટ થાય છે.",
+    "message": "સક્રિય. duckduckgo.com ની મુલાકાતો start.duckduckgo.com પર રીડાયરેક્ટ થાય છે.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "આ ટૅબને start.duckduckgo.com પર રીડાયરેક્ટ કરી રહ્યું છે…",
+    "message": "આ ટૅબને start.duckduckgo.com પર રીડાયરેક્ટ કરવામાં આવી રહ્યું છે…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "સાઇટ ઍક્સેસ બંધ છે. duckduckgo.com રીડાયરેક્ટ કરવા પરવાનગી આપો.",
+    "message": "સાઇટ ઍક્સેસ બંધ છે. duckduckgo.com ને રીડાયરેક્ટ કરવા માટે ઍક્સેસની મંજૂરી આપો.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -32,11 +32,11 @@
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "રીડાયરેક્ટ નિયમ",
+    "message": "રીડાયરેક્ટ મૅપિંગ",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ અને $WWW_HOST$ ને પાથ, ક્વેરી અને હૅશ સાથે $TARGET_HOST$ પર મોકલે છે.",
+    "message": "$APEX_HOST$ અને $WWW_HOST$ ને પાથ, ક્વેરી અને હૅશ જાળવીને $TARGET_HOST$ માં બદલે છે.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "સ્વતંત્ર એક્સટેન્શન. DuckDuckGo, Inc. સાથે સંકળાયેલ કે તેમના દ્વારા માન્ય નથી.",
+    "message": "સ્વતંત્ર એક્સટેન્શન. તે DuckDuckGo, Inc. સાથે સંકળાયેલ નથી અને તેના દ્વારા સમર્થિત નથી.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

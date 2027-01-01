@@ -3,13 +3,13 @@ Start Redirect (Não oficial) envia visitas de duckduckgo.com e www.duckduckgo.c
 Esta é uma extensão independente de código aberto. Não tem afiliação, patrocínio nem aprovação da DuckDuckGo, Inc.
 
 Porquê usar start.duckduckgo.com?
-start.duckduckgo.com funciona numa origem separada de duckduckgo.com, pelo que as definições guardadas em duckduckgo.com podem não transitar. Use esta extensão se preferir pesquisar em start.duckduckgo.com sem editar manualmente a barra de endereço nem manter um marcador separado.
+start.duckduckgo.com funciona numa origem separada de duckduckgo.com, pelo que as definições guardadas em duckduckgo.com podem não se aplicar. Use esta extensão se preferir pesquisar em start.duckduckgo.com sem editar manualmente a barra de endereço nem manter um marcador separado.
 
 Como funciona
-• Redirecionamento estático de rede (declarativeNetRequestWithHostAccess): Reescreve pedidos principais antes de duckduckgo.com carregar, sem cintilação da página, sem processo em segundo plano e sem entradas extra no botão Retroceder.
-• Correspondência exata de domínio: Apenas duckduckgo.com e www.duckduckgo.com são reescritos. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com e subframes permanecem intactos.
-• Atualização para HTTPS: Visitas http:// a duckduckgo.com ou www.duckduckgo.com são redirecionadas para https://start.duckduckgo.com.
-• Estado claro de acesso ao site: Se a permissão de domínio estiver desligada (por exemplo no Firefox ou no Chrome em "Ao clicar"), a janela emergente avisa e mostra um botão para a ativar.
+• Redirecionamento estático de rede (declarativeNetRequestWithHostAccess): reescreve os pedidos de página de nível superior antes de duckduckgo.com carregar, sem cintilação da página, sem processo em segundo plano e sem entradas adicionais no histórico do botão Retroceder.
+• Correspondência exata de domínio: apenas duckduckgo.com e www.duckduckgo.com são reescritos. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com e os subquadros permanecem intactos.
+• Atualização automática para HTTPS: as visitas por http:// a duckduckgo.com ou www.duckduckgo.com são redirecionadas para https://start.duckduckgo.com.
+• Estado claro do acesso ao site: se o acesso ao domínio estiver desligado (por exemplo, no Firefox ou no Chrome com o acesso ao site definido como "Ao clicar"), a janela emergente avisa e mostra um botão para o ativar.
 
 Privacidade e permissões
 • Zero recolha de dados, zero analítica e nenhum pedido externo.

@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Ferramenta não oficial: envia duckduckgo.com e www.duckduckgo.com a start.duckduckgo.com mantendo caminho e pesquisa.",
+    "message": "Ferramenta não oficial: envia duckduckgo.com e www.duckduckgo.com para start.duckduckgo.com mantendo caminho, pesquisa e fragmento.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Redireciona $APEX_HOST$ e $WWW_HOST$ para $TARGET_HOST$, mantendo caminho, pesquisa e fragmento.",
+    "message": "Reescreve $APEX_HOST$ e $WWW_HOST$ para $TARGET_HOST$, mantendo caminho, pesquisa e fragmento.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

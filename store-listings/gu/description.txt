@@ -1,16 +1,16 @@
 Start Redirect (બિનસત્તાવાર) duckduckgo.com અને www.duckduckgo.com ની મુલાકાતોને પાથ, શોધ ક્વેરી, પેરામીટર્સ અને હૅશ ભાગ જાળવી રાખીને start.duckduckgo.com પર રીડાયરેક્ટ કરે છે.
 
-આ એક સ્વતંત્ર ઓપન-સોર્સ એક્સટેન્શન છે. તે DuckDuckGo, Inc. સાથે જોડાયેલ, પ્રાયોજિત કે માન્ય નથી.
+આ એક સ્વતંત્ર ઓપન-સોર્સ એક્સટેન્શન છે. તે DuckDuckGo, Inc. સાથે સંકળાયેલ નથી, તેમજ તેના દ્વારા પ્રાયોજિત કે સમર્થિત નથી.
 
-start.duckduckgo.com કેમ?
-start.duckduckgo.com એ duckduckgo.com થી અલગ ઓરિજિન પર ચાલે છે, તેથી duckduckgo.com પર સાચવેલી સાઇટ સેટિંગ્સ અહીં લાગુ ન પડે તેવું બની શકે છે. સરનામું જાતે બદલ્યા વગર કે અલગ બુકમાર્ક રાખ્યા વગર start.duckduckgo.com પર શોધવા માટે આ એક્સટેન્શન વાપરો.
+start.duckduckgo.com શા માટે વાપરવું?
+start.duckduckgo.com એ duckduckgo.com થી અલગ ઓરિજિન પર ચાલે છે, તેથી duckduckgo.com પર સાચવેલી સાઇટ સેટિંગ્સ start.duckduckgo.com પર લાગુ ન પણ થાય. જો તમે ઍડ્રેસ બારમાં સરનામું જાતે બદલ્યા વગર કે અલગ બુકમાર્ક રાખ્યા વગર start.duckduckgo.com પર શોધવાનું પસંદ કરતા હો, તો આ એક્સટેન્શન વાપરો.
 
 તે કેવી રીતે કાર્ય કરે છે
-• સ્ટેટિક નેટવર્ક રીડાયરેક્ટ (declarativeNetRequestWithHostAccess): duckduckgo.com લોડ થાય તે પહેલાં મુખ્ય વિનંતી બદલે છે; પેજ ફ્લૅશ, બૅકગ્રાઉન્ડ વર્કર કે બૅક બટનમાં વધારાની નોંધ થતી નથી.
-• ચોક્કસ હોસ્ટ મેચિંગ: માત્ર duckduckgo.com અને www.duckduckgo.com બદલાય છે. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com અને સબફ્રેમ અકબંધ રહે છે.
-• આપમેળે HTTPS અપગ્રેડ: http:// મુલાકાતો સીધી https://start.duckduckgo.com પર જાય છે.
-• સ્પષ્ટ સાઇટ-ઍક્સેસ સ્થિતિ: જો સાઇટ ઍક્સેસ બંધ હોય (જેમ કે Firefox માં અથવા Chrome ની "ક્લિક કરવા પર" સેટિંગમાં), તો પૉપઅપ જાણ કરે છે અને મંજૂરી માટે બટન આપે છે.
+• સ્ટેટિક નેટવર્ક રીડાયરેક્ટ (declarativeNetRequestWithHostAccess): duckduckgo.com લોડ થાય તે પહેલાં જ ટોપ-લેવલ પેજ વિનંતીઓ બદલે છે. પેજ ફ્લૅશ થતું નથી, કોઈ બૅકગ્રાઉન્ડ વર્કર ચાલતું નથી અને બૅક બટનના ઇતિહાસમાં વધારાની એન્ટ્રી ઉમેરાતી નથી.
+• ચોક્કસ હોસ્ટ મેચિંગ: માત્ર duckduckgo.com અને www.duckduckgo.com જ બદલાય છે. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com અને સબફ્રેમ અકબંધ રહે છે.
+• આપમેળે HTTPS અપગ્રેડ: duckduckgo.com અથવા www.duckduckgo.com ની સાદી http:// મુલાકાતો https://start.duckduckgo.com પર રીડાયરેક્ટ થાય છે.
+• સ્પષ્ટ સાઇટ-ઍક્સેસ સ્થિતિ: જો હોસ્ટ ઍક્સેસ બંધ હોય (જેમ કે Firefox માં, અથવા Chrome માં સાઇટ ઍક્સેસ "ક્લિક કરવા પર" પર સેટ હોય ત્યારે), તો ટૂલબાર પૉપઅપ તમને જાણ કરે છે અને તેને ચાલુ કરવા માટે બટન આપે છે.
 
 ગોપનીયતા અને પરવાનગીઓ
-• કોઈ ડેટા સંગ્રહ, કોઈ ઍનૅલિટિક્સ અને કોઈ બાહ્ય નેટવર્ક વિનંતી નથી.
-• માત્ર declarativeNetRequestWithHostAccess, activeTab (વર્તમાન ટૅબ તપાસવા કે રીડાયરેક્ટ કરવા આઇકન પર ક્લિક કરો ત્યારે) અને duckduckgo.com તથા www.duckduckgo.com પૂરતી મર્યાદિત પરવાનગી માંગે છે. બ્રાઉઝિંગ ઇતિહાસની પરવાનગી માંગતું નથી.
+• કોઈ ડેટા એકત્રીકરણ નહીં, કોઈ ઍનાલિટિક્સ નહીં અને કોઈ બાહ્ય નેટવર્ક વિનંતી નહીં.
+• માત્ર declarativeNetRequestWithHostAccess, activeTab (વર્તમાન ટૅબ તપાસવા કે રીડાયરેક્ટ કરવા તમે ટૂલબાર આઇકન પર ક્લિક કરો ત્યારે) અને duckduckgo.com તથા www.duckduckgo.com પૂરતી મર્યાદિત હોસ્ટ ઍક્સેસ માંગે છે. બ્રાઉઝિંગ ઇતિહાસની કોઈ પરવાનગી માંગવામાં આવતી નથી.

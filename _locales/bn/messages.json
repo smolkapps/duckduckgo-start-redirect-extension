@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "অফিশিয়াল নয় এমন টুল: duckduckgo.com ও www.duckduckgo.com কে পাথ ও কুয়েরিসহ start.duckduckgo.com-এ রিডাইরেক্ট করে।",
+    "message": "অফিশিয়াল নয় এমন টুল: duckduckgo.com ও www.duckduckgo.com-কে পাথ, কুয়েরি ও হ্যাশসহ start.duckduckgo.com-এ রিডাইরেক্ট করে।",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "সক্রিয়। duckduckgo.com ভিজিটগুলো start.duckduckgo.com-এ রিডাইরেক্ট হবে।",
+    "message": "সক্রিয়। duckduckgo.com-এ গেলে start.duckduckgo.com-এ রিডাইরেক্ট করা হবে।",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -28,15 +28,15 @@
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "সাইট অ্যাক্সেস অনুমতি দিন",
+    "message": "সাইট অ্যাক্সেসের অনুমতি দিন",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "রিডাইরেক্ট নিয়ম",
+    "message": "রিডাইরেক্ট ম্যাপিং",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ ও $WWW_HOST$ কে পাথ, কুয়েরি ও হ্যাশসহ $TARGET_HOST$-এ পাঠায়।",
+    "message": "$APEX_HOST$ ও $WWW_HOST$-কে $TARGET_HOST$-এ বদলে দেয়; পাথ, কুয়েরি ও ফ্র্যাগমেন্ট অপরিবর্তিত থাকে।",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "স্বাধীন এক্সটেনশন। DuckDuckGo, Inc.-এর সাথে সম্পর্কিত বা অনুমোদিত নয়।",
+    "message": "স্বাধীন এক্সটেনশন। DuckDuckGo, Inc.-এর সাথে যুক্ত নয় এবং তাদের দ্বারা সমর্থিতও নয়।",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

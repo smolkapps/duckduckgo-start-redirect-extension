@@ -1,16 +1,16 @@
-Start Redirect (Uoffisiell) sender besøk fra duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com og beholder sti, søk, parametere og hash-fragment intakt.
+Start Redirect (Uoffisiell) sender besøk på duckduckgo.com og www.duckduckgo.com videre til start.duckduckgo.com og bevarer sti, søkeord, parametere og hash-fragment.
 
-Dette er en uavhengig utvidelse med åpen kildekode. Den er ikke tilknyttet, sponset eller godkjent av DuckDuckGo, Inc.
+Dette er en uavhengig utvidelse med åpen kildekode. Den har ingen tilknytning til DuckDuckGo, Inc., og er verken sponset eller godkjent av selskapet.
 
 Hvorfor bruke start.duckduckgo.com?
-start.duckduckgo.com kjører på et eget opphav adskilt fra duckduckgo.com, så innstillinger lagret på duckduckgo.com følger kanskje ikke med. Bruk denne utvidelsen hvis du foretrekker å søke på start.duckduckgo.com uten å redigere adressefeltet manuelt eller ha et eget bokmerke.
+start.duckduckgo.com har et annet opphav (origin) enn duckduckgo.com, så nettstedsinnstillinger som er lagret på duckduckgo.com, følger kanskje ikke med. Bruk denne utvidelsen hvis du foretrekker å søke på start.duckduckgo.com uten å redigere adressefeltet manuelt eller ha et eget bokmerke.
 
 Slik fungerer den
-• Statisk nettverksomdirigering (declarativeNetRequestWithHostAccess): Skriver om hovedforespørsler før duckduckgo.com lastes inn, uten sideblink, uten bakgrunnsprosesser og uten ekstra oppføringer i Tilbake-knappen.
-• Nøyaktig vertsmatching: Bare duckduckgo.com og www.duckduckgo.com omskrives. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com og underrammer forblir urørt.
-• Automatisk HTTPS-oppgradering: Vanlige http://-besøk til duckduckgo.com eller www.duckduckgo.com sendes videre til https://start.duckduckgo.com.
-• Tydelig tilgangsstatus: Hvis nettstedstilgang er slått av (for eksempel i Firefox eller i Chrome satt til "Ved klikk"), sier hurtigvinduet ifra og viser en knapp for å aktivere den.
+• Statisk nettverksomdirigering (declarativeNetRequestWithHostAccess): Skriver om sideforespørsler på toppnivå før duckduckgo.com lastes inn – uten at siden blinker, uten bakgrunnsprosess og uten ekstra oppføring i historikken for Tilbake-knappen.
+• Eksakt samsvar på vertsnavn: Bare duckduckgo.com og www.duckduckgo.com skrives om. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com og underrammer forblir urørt.
+• Automatisk oppgradering til HTTPS: Ukrypterte http://-besøk på duckduckgo.com eller www.duckduckgo.com sendes videre til https://start.duckduckgo.com.
+• Tydelig status for nettstedstilgang: Hvis nettstedstilgang er slått av (for eksempel i Firefox, eller når den i Chrome er satt til «Ved klikk»), gir popup-vinduet i verktøylinjen beskjed om det og viser en knapp for å slå den på.
 
 Personvern og tillatelser
-• Ingen datainnsamling, ingen analyse og ingen eksterne nettverkskall.
-• Ber bare om declarativeNetRequestWithHostAccess, activeTab (når du klikker på ikonet for å sjekke eller omdirigere gjeldende fane) og vertstilgang begrenset til duckduckgo.com og www.duckduckgo.com. Ingen tilgang til nettleserhistorikk etterspørres.
+• Ingen datainnsamling, ingen analyse og ingen eksterne nettverksforespørsler.
+• Ber bare om declarativeNetRequestWithHostAccess, activeTab (når du klikker på ikonet i verktøylinjen for å sjekke eller omdirigere gjeldende fane) og vertstilgang begrenset til duckduckgo.com og www.duckduckgo.com. Utvidelsen ber ikke om tilgang til nettleserloggen.

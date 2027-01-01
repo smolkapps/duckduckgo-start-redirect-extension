@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Nieoficjalne)",
+    "message": "Start Redirect (nieoficjalne)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Nieoficjalne narzędzie: przekierowuje duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com ze ścieżką i zapytaniem.",
+    "message": "Nieoficjalne narzędzie: kieruje duckduckgo.com i www.duckduckgo.com na start.duckduckgo.com ze ścieżką, zapytaniem i fragmentem.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Nieoficjalne)",
+    "message": "Start Redirect (nieoficjalne)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktywne. Wizyty na duckduckgo.com są przekierowywane na start.duckduckgo.com.",
+    "message": "Aktywne. Wejścia na duckduckgo.com są przekierowywane na start.duckduckgo.com.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Przekierowuje $APEX_HOST$ i $WWW_HOST$ na $TARGET_HOST$, zachowując ścieżkę, zapytanie i hash.",
+    "message": "Przekierowuje $APEX_HOST$ i $WWW_HOST$ na $TARGET_HOST$, zachowując ścieżkę, zapytanie i fragment.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Niezależne rozszerzenie. Brak powiązań z DuckDuckGo, Inc. i brak jego rekomendacji.",
+    "message": "Niezależne rozszerzenie. Niepowiązane z DuckDuckGo, Inc. ani przez tę firmę niepopierane.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

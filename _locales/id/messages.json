@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Tidak resmi)",
+    "message": "Start Redirect (Tidak Resmi)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Alat tidak resmi: mengalihkan duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com, menjaga path dan kueri.",
+    "message": "Alat tidak resmi: mengalihkan duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com, mempertahankan path, kueri, dan hash.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Tidak resmi)",
+    "message": "Start Redirect (Tidak Resmi)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Ekstensi independen. Tidak berafiliasi atau didukung oleh DuckDuckGo, Inc.",
+    "message": "Ekstensi independen. Tidak berafiliasi dengan DuckDuckGo, Inc. dan tidak didukung olehnya.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

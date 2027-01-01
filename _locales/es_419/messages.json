@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Herramienta no oficial: redirige duckduckgo.com y www.duckduckgo.com a start.duckduckgo.com conservando ruta y consulta.",
+    "message": "Herramienta no oficial: redirige duckduckgo.com y www.duckduckgo.com a start.duckduckgo.com conservando ruta, consulta y fragmento.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Redirige $APEX_HOST$ y $WWW_HOST$ a $TARGET_HOST$ conservando ruta, búsqueda y fragmento.",
+    "message": "Redirige $APEX_HOST$ y $WWW_HOST$ a $TARGET_HOST$ conservando la ruta, la consulta y el fragmento.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Extensión independiente. No afiliada ni respaldada por DuckDuckGo, Inc.",
+    "message": "Extensión independiente. No está afiliada a DuckDuckGo, Inc., ni cuenta con su respaldo.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

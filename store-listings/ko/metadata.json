@@ -1,7 +1,7 @@
 {
   "locale": "ko",
   "name": "Start Redirect (비공식)",
-  "summary": "비공식 도구: duckduckgo.com 및 www.duckduckgo.com을 경로·검색어 그대로 start.duckduckgo.com으로 이동합니다.",
+  "summary": "비공식 도구: duckduckgo.com 및 www.duckduckgo.com을 경로·쿼리·해시를 유지한 채 start.duckduckgo.com으로 리디렉션합니다.",
   "description_file": "description.txt",
   "policy_revision": "2026-12-26.v2",
   "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"

@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Uoffisielt verktøy som sender duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com med sti og søk bevart.",
+    "message": "Uoffisielt verktøy som omdirigerer duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com med sti, søk og hash bevart.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktiv. Besøk til duckduckgo.com omdirigeres til start.duckduckgo.com.",
+    "message": "Aktiv. Besøk på duckduckgo.com omdirigeres til start.duckduckgo.com.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Nettstedstilgang er av. Gi tilgang for å omdirigere duckduckgo.com.",
+    "message": "Nettstedstilgang er slått av. Gi tilgang for å omdirigere duckduckgo.com.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Uavhengig utvidelse. Ikke tilknyttet eller godkjent av DuckDuckGo, Inc.",
+    "message": "Uavhengig utvidelse. Ikke tilknyttet DuckDuckGo, Inc. og ikke godkjent av selskapet.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

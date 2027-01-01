@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "அதிகாரப்பூர்வமற்ற கருவி: duckduckgo.com, www.duckduckgo.com-ஐ பாதை, தேடலுடன் start.duckduckgo.com-க்கு மாற்றும்.",
+    "message": "அதிகாரப்பூர்வமற்ற கருவி: duckduckgo.com மற்றும் www.duckduckgo.com-ஐ பாதை, வினவல், ஹாஷ் மாறாமல் start.duckduckgo.com-க்கு மாற்றும்.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,19 +24,19 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "தள அணுகல் முடக்கப்பட்டுள்ளது. duckduckgo.com திருப்பிவிட அணுகலை அனுமதிக்கவும்.",
+    "message": "தள அணுகல் முடக்கப்பட்டுள்ளது. duckduckgo.com-ஐ திருப்பிவிட அணுகலை அனுமதிக்கவும்.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "தள அணுகலை அனுமதி",
+    "message": "தள அணுகலை அனுமதிக்கவும்",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "திசைதிருப்பல் விதி",
+    "message": "திசைதிருப்பல் பொருத்தம்",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$, $WWW_HOST$ ஆகியவற்றை பாதை, தேடல் மற்றும் ஹாஷுடன் $TARGET_HOST$-க்கு மாற்றும்.",
+    "message": "$APEX_HOST$ மற்றும் $WWW_HOST$-ஐ பாதை, வினவல், ஹாஷ் மாறாமல் $TARGET_HOST$-க்கு மாற்றியமைக்கும்.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {

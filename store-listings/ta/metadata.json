@@ -1,7 +1,7 @@
 {
   "locale": "ta",
   "name": "Start Redirect (அதிகாரப்பூர்வமற்றது)",
-  "summary": "அதிகாரப்பூர்வமற்ற கருவி: duckduckgo.com, www.duckduckgo.com-ஐ பாதை, தேடலுடன் start.duckduckgo.com-க்கு மாற்றும்.",
+  "summary": "அதிகாரப்பூர்வமற்ற கருவி: duckduckgo.com மற்றும் www.duckduckgo.com-ஐ பாதை, வினவல், ஹாஷ் மாறாமல் start.duckduckgo.com-க்கு மாற்றும்.",
   "description_file": "description.txt",
   "policy_revision": "2026-12-26.v2",
   "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"

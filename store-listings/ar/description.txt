@@ -1,16 +1,16 @@
-تعمل إضافة Start Redirect (غير رسمي) على توجيه الزيارات من duckduckgo.com و www.duckduckgo.com إلى start.duckduckgo.com مع الحفاظ على المسار واستعلام البحث والمعاملات وجزء الرابط كما هي.
+تعمل إضافة Start Redirect (غير رسمي) على توجيه الزيارات من duckduckgo.com و www.duckduckgo.com إلى start.duckduckgo.com مع الحفاظ على المسار واستعلام البحث والمعاملات وجزء الرابط (#) كما هي.
 
-هذه إضافة مستقلة ومفتوحة المصدر. ليست تابعة لشركة DuckDuckGo, Inc. ولا مدعومة أو معتمدة منها.
+هذه إضافة مستقلة ومفتوحة المصدر، وليست تابعة لشركة DuckDuckGo, Inc. ولا برعايتها ولا معتمدة منها.
 
 لماذا start.duckduckgo.com؟
-يعمل start.duckduckgo.com على نطاق أصل منفصل عن duckduckgo.com، لذلك قد لا تنتقل إعدادات الموقع المحفوظة على duckduckgo.com إليه. استخدم هذه الإضافة إذا كنت تفضل البحث على start.duckduckgo.com دون تعديل شريط العنوان يدوياً أو حفظ إشارة مرجعية منفصلة.
+يعمل start.duckduckgo.com على أصل (origin) منفصل عن duckduckgo.com، لذلك قد لا تنتقل إليه إعدادات الموقع المحفوظة على duckduckgo.com. استخدم هذه الإضافة إذا كنت تفضّل البحث على start.duckduckgo.com دون تعديل شريط العنوان يدوياً أو الاحتفاظ بإشارة مرجعية منفصلة.
 
 كيف تعمل الإضافة
-• إعادة توجيه شبكية ثابتة (declarativeNetRequestWithHostAccess): تعيد كتابة طلب الصفحة الرئيسية قبل تحميل duckduckgo.com، دون وميض للصفحة ودون مشغّل خلفي ودون إضافة خطوة زائدة لزر الرجوع.
-• مطابقة دقيقة للنطاق: تُعاد كتابة duckduckgo.com و www.duckduckgo.com فقط. تبقى نطاقات start.duckduckgo.com و html.duckduckgo.com و lite.duckduckgo.com و links.duckduckgo.com والإطارات الفرعية دون تعديل.
-• ترقية تلقائية إلى HTTPS: تُحوَّل زيارات http:// إلى duckduckgo.com أو www.duckduckgo.com تلقائياً إلى https://start.duckduckgo.com.
-• حالة وصول واضحة: إذا كان الوصول للموقع متوقفاً (مثلاً في Firefox أو وضع «عند النقر» في Chrome)، تنبهك النافذة المنبثقة وتوفر زراً لتفعيله.
+• إعادة توجيه ثابتة على مستوى الشبكة (declarativeNetRequestWithHostAccess): تعيد كتابة طلبات الصفحات في الإطار الرئيسي قبل تحميل duckduckgo.com، دون وميض للصفحة، ودون عامل يعمل في الخلفية، ودون إضافة إدخال زائد إلى سجل زر الرجوع.
+• مطابقة دقيقة للمضيف: لا تُعاد كتابة إلا duckduckgo.com و www.duckduckgo.com. أما start.duckduckgo.com و html.duckduckgo.com و lite.duckduckgo.com و links.duckduckgo.com والإطارات الفرعية فتبقى دون تعديل.
+• ترقية تلقائية إلى HTTPS: زيارات duckduckgo.com أو www.duckduckgo.com عبر http:// العادي تُوجَّه إلى https://start.duckduckgo.com.
+• حالة واضحة للوصول إلى الموقع: إذا كان الوصول إلى الموقع معطّلاً (مثلاً في Firefox، أو عند ضبط الوصول إلى المواقع في Chrome على «عند النقر»)، تنبّهك النافذة المنبثقة في شريط الأدوات وتعرض زراً لتفعيله.
 
 الخصوصية والأذونات
 • لا جمع للبيانات، ولا تحليلات، ولا أي طلبات شبكة خارجية.
-• تطلب فقط declarativeNetRequestWithHostAccess و activeTab (عند النقر على الأيقونة لفحص التبويب الحالي أو توجيهه) والوصول المحدود إلى duckduckgo.com و www.duckduckgo.com. لا تطلب إذن قراءة سجل التصفح.
+• لا تطلب سوى declarativeNetRequestWithHostAccess و activeTab (عند النقر على أيقونة شريط الأدوات لفحص علامة التبويب الحالية أو إعادة توجيهها) وإذن الوصول إلى duckduckgo.com و www.duckduckgo.com فقط. ولا تطلب إذن الوصول إلى سجل التصفح.

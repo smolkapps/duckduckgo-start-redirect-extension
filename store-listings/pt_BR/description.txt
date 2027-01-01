@@ -1,16 +1,16 @@
-Start Redirect (Não oficial) encaminha visitas de duckduckgo.com e www.duckduckgo.com para start.duckduckgo.com mantendo caminho, busca, parâmetros e fragmento da URL intactos.
+Start Redirect (Não oficial) redireciona visitas a duckduckgo.com e www.duckduckgo.com para start.duckduckgo.com, mantendo intactos o caminho, a busca, os parâmetros e o fragmento (hash) da URL.
 
 Esta é uma extensão independente de código aberto. Não é afiliada, patrocinada nem endossada pela DuckDuckGo, Inc.
 
 Por que usar start.duckduckgo.com?
-start.duckduckgo.com roda em uma origem separada de duckduckgo.com, então configurações salvas em duckduckgo.com podem não ser mantidas. Use esta extensão se preferir pesquisar em start.duckduckgo.com sem editar a barra de endereços manualmente nem manter um favorito separado.
+start.duckduckgo.com roda em uma origem separada de duckduckgo.com, então as configurações salvas em duckduckgo.com podem não valer lá. Use esta extensão se preferir pesquisar em start.duckduckgo.com sem editar a barra de endereços manualmente nem manter um favorito separado.
 
 Como funciona
-• Redirecionamento estático de rede (declarativeNetRequestWithHostAccess): Reescreve navegações principais antes de duckduckgo.com carregar, sem piscar a página, sem worker em segundo plano e sem criar entradas extras no botão Voltar.
-• Correspondência exata de host: Apenas duckduckgo.com e www.duckduckgo.com são reescritos. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com e subframes não são alterados.
-• Atualização para HTTPS: Acessos http:// a duckduckgo.com ou www.duckduckgo.com vão direto para https://start.duckduckgo.com.
-• Status claro de permissão: Se o acesso ao site estiver desativado (por exemplo no Firefox ou no Chrome em "Ao clicar"), o pop-up avisa e oferece um botão para liberar o acesso.
+• Redirecionamento estático de rede (declarativeNetRequestWithHostAccess): reescreve as requisições de página principal antes que duckduckgo.com carregue, sem a página piscar, sem worker em segundo plano e sem entradas extras no histórico do botão Voltar.
+• Correspondência exata de host: apenas duckduckgo.com e www.duckduckgo.com são reescritos. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com e subframes não são alterados.
+• Atualização automática para HTTPS: acessos via http:// a duckduckgo.com ou www.duckduckgo.com são redirecionados para https://start.duckduckgo.com.
+• Status claro do acesso ao site: se o acesso ao site estiver desativado (por exemplo, no Firefox ou quando o acesso a sites do Chrome estiver definido como "Ao clicar"), o pop-up da barra de ferramentas avisa e oferece um botão para ativá-lo.
 
 Privacidade e permissões
-• Zero coleta de dados, zero telemetria e nenhuma requisição externa.
-• Solicita apenas declarativeNetRequestWithHostAccess, activeTab (ao clicar no ícone para verificar ou redirecionar a guia atual) e acesso restrito a duckduckgo.com e www.duckduckgo.com. Nenhuma permissão de histórico de navegação é pedida.
+• Zero coleta de dados, zero análises e nenhuma requisição de rede externa.
+• Solicita apenas declarativeNetRequestWithHostAccess, activeTab (quando você clica no ícone da barra de ferramentas para verificar ou redirecionar a guia atual) e acesso restrito a duckduckgo.com e www.duckduckgo.com. Não solicita permissão de acesso ao histórico de navegação.

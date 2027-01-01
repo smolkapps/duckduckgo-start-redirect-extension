@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Epävirallinen)",
+    "message": "Start Redirect (epävirallinen)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Epävirallinen työkalu: ohjaa duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com polku ja haku säilyttäen.",
+    "message": "Ohjaa duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com säilyttäen polun, kyselyn ja ankkurin. Epävirallinen.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Epävirallinen)",
+    "message": "Start Redirect (epävirallinen)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Käytössä. Käynnit osoitteessa duckduckgo.com ohjataan osoitteeseen start.duckduckgo.com.",
+    "message": "Käytössä. Osoite duckduckgo.com ohjautuu osoitteeseen start.duckduckgo.com.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Sivuston käyttöoikeus on pois päältä. Salli se, jotta duckduckgo.com ohjautuu.",
+    "message": "Sivuston käyttöoikeus on pois päältä. Salli käyttöoikeus, jotta duckduckgo.com voidaan ohjata.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Ohjaa $APEX_HOST$ ja $WWW_HOST$ osoitteeseen $TARGET_HOST$ polku, haku ja tunniste säilyttäen.",
+    "message": "Ohjaa $APEX_HOST$ ja $WWW_HOST$ osoitteeseen $TARGET_HOST$ säilyttäen polun, kyselyn ja ankkurin.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Itsenäinen laajennus. Ei liity DuckDuckGo, Inc:iin eikä ole sen hyväksymä.",
+    "message": "Itsenäinen laajennus. Ei liity yhtiöön DuckDuckGo, Inc., eikä yhtiö ole hyväksynyt sitä.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

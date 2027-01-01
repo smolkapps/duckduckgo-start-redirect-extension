@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Công cụ không chính thức chuyển duckduckgo.com và www.duckduckgo.com sang start.duckduckgo.com, giữ đường dẫn và truy vấn.",
+    "message": "Công cụ không chính thức chuyển duckduckgo.com và www.duckduckgo.com sang start.duckduckgo.com, giữ cả đường dẫn, truy vấn, hash.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Tiện ích độc lập. Không liên kết hay được chứng thực bởi DuckDuckGo, Inc.",
+    "message": "Tiện ích độc lập. Không liên kết với, cũng không được tài trợ hay chứng thực bởi DuckDuckGo, Inc.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

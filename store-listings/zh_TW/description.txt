@@ -1,15 +1,15 @@
-Start Redirect（非官方）會將造訪 duckduckgo.com 與 www.duckduckgo.com 的連線自動重新導向至 start.duckduckgo.com，同時完整保留路徑、搜尋字詞、參數與 URL 片段。
+Start Redirect（非官方）會將造訪 duckduckgo.com 與 www.duckduckgo.com 的連線重新導向至 start.duckduckgo.com，同時完整保留路徑、搜尋字詞、參數與 URL 片段。
 
 這是一個獨立的開放原始碼擴充功能，與 DuckDuckGo, Inc. 沒有隸屬、贊助或官方背書關係。
 
 為什麼要使用 start.duckduckgo.com？
-start.duckduckgo.com 運作於與 duckduckgo.com 分離的來源，因此儲存在 duckduckgo.com 上的網站設定可能不會沿用。如果你習慣在 start.duckduckgo.com 上搜尋，又不想手動修改網址列或維護單獨書籤，可以使用這個擴充功能。
+start.duckduckgo.com 與 duckduckgo.com 屬於不同的來源（origin），因此儲存在 duckduckgo.com 上的網站設定可能不會沿用。如果你習慣在 start.duckduckgo.com 上搜尋，又不想手動修改網址列或另外維護書籤，可以使用這個擴充功能。
 
 運作方式
 • 靜態網路層重新導向（declarativeNetRequestWithHostAccess）：在 duckduckgo.com 載入前直接改寫頂層頁面請求，不會出現畫面閃爍、不需背景常駐程式，也不會在「上一頁」按鈕留下多餘紀錄。
 • 精確主機比對：僅改寫 duckduckgo.com 與 www.duckduckgo.com。start.duckduckgo.com、html.duckduckgo.com、lite.duckduckgo.com、links.duckduckgo.com 與子框架皆保持不變。
-• 自動升級 HTTPS：一般的 http:// 造訪會直接重新導向至 https://start.duckduckgo.com。
-• 清楚的存取狀態：若網站存取權限遭到關閉（例如在 Firefox 中，或 Chrome 設為「按一下時」），彈出視窗會提示你並提供開啟權限的按鈕。
+• 自動升級 HTTPS：以 http:// 造訪 duckduckgo.com 或 www.duckduckgo.com 時，會直接重新導向至 https://start.duckduckgo.com。
+• 清楚的存取狀態：若主機存取權限遭到關閉（例如在 Firefox 中，或 Chrome 的網站存取權限設為「點選時」），工具列彈出視窗會提示你，並提供開啟權限的按鈕。
 
 隱私權與權限
 • 零資料收集、零分析追蹤，且不發出任何外部網路請求。

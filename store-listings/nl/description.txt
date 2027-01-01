@@ -1,16 +1,16 @@
-Start Redirect (Onofficieel) stuurt bezoeken aan duckduckgo.com en www.duckduckgo.com door naar start.duckduckgo.com met behoud van pad, zoekopdracht, parameters en hashfragment.
+Start Redirect (niet-officieel) stuurt bezoeken aan duckduckgo.com en www.duckduckgo.com door naar start.duckduckgo.com, met behoud van je pad, zoekopdracht, parameters en hashfragment.
 
-Dit is een onafhankelijke open-source-extensie. Ze is niet gelieerd aan, gesponsord door of goedgekeurd door DuckDuckGo, Inc.
+Dit is een onafhankelijke opensource-extensie. Ze is niet gelieerd aan, gesponsord door of goedgekeurd door DuckDuckGo, Inc.
 
 Waarom start.duckduckgo.com gebruiken?
-start.duckduckgo.com draait op een aparte origin van duckduckgo.com, waardoor site-instellingen van duckduckgo.com mogelijk niet worden overgenomen. Gebruik deze extensie als je liever op start.duckduckgo.com zoekt zonder handmatig de adresbalk aan te passen of een aparte bladwijzer te bewaren.
+start.duckduckgo.com draait op een andere origin dan duckduckgo.com, dus site-instellingen die je op duckduckgo.com hebt opgeslagen, worden mogelijk niet overgenomen. Gebruik deze extensie als je liever op start.duckduckgo.com zoekt zonder de adresbalk handmatig aan te passen of een aparte bladwijzer bij te houden.
 
-Hoe het werkt
-• Statische netwerk-omleiding (declarativeNetRequestWithHostAccess): Herschrijft hoofdpagina-verzoeken nog voordat duckduckgo.com laadt, zonder flits, zonder achtergrondworker en zonder extra vermelding voor de Terug-knop.
-• Exacte host-matching: Alleen duckduckgo.com en www.duckduckgo.com worden herschreven. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com en subframes blijven ongemoeid.
-• Automatische HTTPS-upgrade: Gewone http://-bezoeken aan duckduckgo.com of www.duckduckgo.com gaan naar https://start.duckduckgo.com.
-• Duidelijke toegangsstatus: Als sitetoegang uit staat (bijvoorbeeld in Firefox of in Chrome op 'Bij klikken'), meldt de pop-up dat en biedt een knop om toegang te geven.
+Zo werkt het
+• Statische netwerkomleiding (declarativeNetRequestWithHostAccess): herschrijft paginaverzoeken op het hoogste niveau al voordat duckduckgo.com laadt, zonder dat de pagina even in beeld flitst, zonder achtergrondproces en zonder extra item in de geschiedenis van de Terug-knop.
+• Exacte hostvergelijking: alleen duckduckgo.com en www.duckduckgo.com worden herschreven. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com en subframes blijven ongemoeid.
+• Automatische upgrade naar HTTPS: gewone http://-bezoeken aan duckduckgo.com of www.duckduckgo.com worden doorgestuurd naar https://start.duckduckgo.com.
+• Duidelijke status van sitetoegang: als hosttoegang uit staat (bijvoorbeeld in Firefox, of als sitetoegang in Chrome op 'Bij klikken' staat), meldt de pop-up in de werkbalk dat en krijg je een knop om toegang in te schakelen.
 
 Privacy en machtigingen
-• Geen gegevensverzameling, geen statistieken en geen externe netwerkverzoeken.
-• Vraagt alleen declarativeNetRequestWithHostAccess, activeTab (wanneer je op het pictogram klikt om het huidige tabblad te controleren of door te sturen) en hosttoegang beperkt tot duckduckgo.com en www.duckduckgo.com. Er wordt geen toestemming voor browsegeschiedenis gevraagd.
+• Geen gegevensverzameling, geen analytics en geen externe netwerkverzoeken.
+• Vraagt alleen om declarativeNetRequestWithHostAccess, activeTab (wanneer je op het werkbalkpictogram klikt om het huidige tabblad te controleren of door te sturen) en hosttoegang die beperkt is tot duckduckgo.com en www.duckduckgo.com. Er wordt geen machtiging voor de browsegeschiedenis gevraagd.

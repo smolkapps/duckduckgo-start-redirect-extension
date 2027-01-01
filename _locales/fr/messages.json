@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Start Redirect (Non officiel)",
+    "message": "Start Redirect (non officiel)",
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Outil non officiel redirigeant duckduckgo.com et www.duckduckgo.com vers start.duckduckgo.com en gardant chemin et requête.",
+    "message": "Outil non officiel redirigeant duckduckgo.com et www.duckduckgo.com vers start.duckduckgo.com en gardant chemin, requête et ancre.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
-    "message": "Start Redirect (Non officiel)",
+    "message": "Start Redirect (non officiel)",
     "description": "Tooltip shown when hovering over the toolbar action icon."
   },
   "popupTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Actif. Les visites sur duckduckgo.com sont redirigées vers start.duckduckgo.com.",
+    "message": "Active. Les visites sur duckduckgo.com sont redirigées vers start.duckduckgo.com.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {

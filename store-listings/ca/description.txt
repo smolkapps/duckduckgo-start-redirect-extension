@@ -1,16 +1,16 @@
-Start Redirect (No oficial) envia les visites de duckduckgo.com i www.duckduckgo.com a start.duckduckgo.com conservant intactes el camí, la cerca, els paràmetres i el fragment d'URL.
+Start Redirect (no oficial) envia les visites de duckduckgo.com i www.duckduckgo.com a start.duckduckgo.com conservant intactes el camí, la cerca, els paràmetres i el fragment d'URL.
 
-Aquesta és una extensió independent de codi obert. No està afiliada, patrocinada ni avalada per DuckDuckGo, Inc.
+Aquesta és una extensió independent de codi obert. No té cap vinculació amb DuckDuckGo, Inc., ni està patrocinada ni avalada per aquesta empresa.
 
 Per què fer servir start.duckduckgo.com?
-start.duckduckgo.com funciona en un origen separat de duckduckgo.com, de manera que la configuració desada a duckduckgo.com pot no traslladar-se. Fes servir aquesta extensió si prefereixes cercar a start.duckduckgo.com sense editar la barra d'adreces a mà ni mantenir una adreça d'interès a banda.
+start.duckduckgo.com funciona en un origen diferent del de duckduckgo.com, de manera que és possible que la configuració del lloc desada a duckduckgo.com no s'hi apliqui. Fes servir aquesta extensió si prefereixes cercar a start.duckduckgo.com sense editar la barra d'adreces a mà ni mantenir una adreça d'interès a banda.
 
 Com funciona
-• Redirecció estàtica de xarxa (declarativeNetRequestWithHostAccess): Reescriu les peticions principals abans que es carregui duckduckgo.com, sense parpelleigs, sense procés en segon pla i sense entrades extra al botó Enrere.
-• Coincidència exacta de domini: Només es reescriuen duckduckgo.com i www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com i els subframes resten intactes.
-• Actualització automàtica a HTTPS: Les visites http:// a duckduckgo.com o www.duckduckgo.com es redirigeixen a https://start.duckduckgo.com.
-• Estat clar d'accés al lloc: Si l'accés al lloc és desactivat (per exemple al Firefox o al Chrome en mode «En fer clic»), la finestra emergent t'avisa i mostra un botó per activar-lo.
+• Redirecció estàtica de xarxa (declarativeNetRequestWithHostAccess): Reescriu les peticions de pàgina principals abans que es carregui duckduckgo.com, sense parpelleigs, sense procés en segon pla i sense entrades addicionals a l'historial del botó Enrere.
+• Coincidència exacta de domini: Només es reescriuen duckduckgo.com i www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com i els marcs inserits resten intactes.
+• Actualització automàtica a HTTPS: Les visites amb http:// a duckduckgo.com o www.duckduckgo.com es redirigeixen a https://start.duckduckgo.com.
+• Estat clar d'accés al lloc: Si l'accés al lloc està desactivat (per exemple, al Firefox o al Chrome amb l'opció «En fer clic»), la finestra emergent de la barra d'eines t'avisa i mostra un botó per activar-lo.
 
 Privadesa i permisos
-• Zero recollida de dades, zero analítiques i cap petició de xarxa externa.
-• Només demana declarativeNetRequestWithHostAccess, activeTab (quan fas clic a la icona per comprovar o redirigir la pestanya actual) i accés limitat a duckduckgo.com i www.duckduckgo.com. No demana permís per llegir l'historial de navegació.
+• Cap recollida de dades, cap analítica i cap petició de xarxa externa.
+• Només demana declarativeNetRequestWithHostAccess, activeTab (quan fas clic a la icona de la barra d'eines per comprovar o redirigir la pestanya actual) i accés limitat a duckduckgo.com i www.duckduckgo.com. No demana permís per llegir l'historial de navegació.

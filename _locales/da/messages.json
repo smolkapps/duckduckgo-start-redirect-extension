@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Uofficielt værktøj der sender duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com med sti og søgning intakt.",
+    "message": "Uofficielt værktøj, der sender duckduckgo.com og www.duckduckgo.com til start.duckduckgo.com og bevarer sti, søgning og hash.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Sender $APEX_HOST$ og $WWW_HOST$ til $TARGET_HOST$ og bevarer sti, søgning og fragment.",
+    "message": "Omskriver $APEX_HOST$ og $WWW_HOST$ til $TARGET_HOST$ og bevarer sti, forespørgsel og fragment.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Uafhængig udvidelse. Ikke tilknyttet eller godkendt af DuckDuckGo, Inc.",
+    "message": "Uafhængig udvidelse uden tilknytning til DuckDuckGo, Inc. og ikke godkendt af virksomheden.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

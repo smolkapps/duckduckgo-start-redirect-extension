@@ -1,16 +1,16 @@
-Start Redirect（非公式）は、duckduckgo.com および www.duckduckgo.com へのアクセスを、パス・検索クエリ・パラメーター・ハッシュをそのまま保って start.duckduckgo.com へ自動転送します。
+Start Redirect（非公式）は、duckduckgo.com と www.duckduckgo.com へのアクセスを、パス・検索クエリ・パラメーター・ハッシュ（フラグメント）を保ったまま start.duckduckgo.com へ転送します。
 
-これは独立したオープンソース拡張機能です。DuckDuckGo, Inc. との提携、提供、または公認はありません。
+これは独立したオープンソースの拡張機能です。DuckDuckGo, Inc. との提携、後援、公認はありません。
 
 start.duckduckgo.com を使う理由
-start.duckduckgo.com は duckduckgo.com とは別のオリジンで動作するため、duckduckgo.com に保存されたサイト設定が引き継がれない場合があります。アドレスバーを手動で書き換えたり専用ブックマークを管理したりせず start.duckduckgo.com で検索したいときにこの拡張機能を使えます。
+start.duckduckgo.com は duckduckgo.com とは別のオリジンで動作するため、duckduckgo.com で保存したサイト設定が引き継がれない場合があります。アドレスバーを手で書き換えたり、専用のブックマークを用意したりせずに start.duckduckgo.com で検索したい方におすすめです。
 
 仕組み
-• 静的ネットワークリダイレクト（declarativeNetRequestWithHostAccess）：duckduckgo.com が読み込まれる前にトップレベルのページ遷移を書き換えるため、画面のちらつきやバックグラウンドワーカー、戻るボタンの余計な履歴が発生しません。
-• ホスト完全一致：対象は duckduckgo.com と www.duckduckgo.com のみです。start.duckduckgo.com、html.duckduckgo.com、lite.duckduckgo.com、links.duckduckgo.com やサブフレームには触れません。
-• 自動 HTTPS アップグレード：http:// でのアクセスも https://start.duckduckgo.com へ転送します。
-• 明確なアクセス状態表示：Firefox や Chrome の「クリック時」設定などでサイトアクセスがオフになっている場合、ポップアップで通知し、許可を求めるボタンを表示します。
+• 静的ネットワークリダイレクト（declarativeNetRequestWithHostAccess）：duckduckgo.com が読み込まれる前に、トップレベルのページリクエストを書き換えます。画面のちらつきはなく、バックグラウンドワーカーも使わず、「戻る」ボタン用の余分な履歴も残りません。
+• ホストの完全一致：書き換えの対象は duckduckgo.com と www.duckduckgo.com のみです。start.duckduckgo.com、html.duckduckgo.com、lite.duckduckgo.com、links.duckduckgo.com、およびサブフレームは変更しません。
+• HTTPS への自動アップグレード：duckduckgo.com または www.duckduckgo.com への http:// でのアクセスは、https://start.duckduckgo.com へ転送します。
+• サイトへのアクセス状態をわかりやすく表示：ホストへのアクセスがオフの場合（Firefox の場合や、Chrome でサイトへのアクセスが「クリックされた場合」に設定されている場合など）は、ツールバーのポップアップでお知らせし、アクセスをオンにするボタンを表示します。
 
 プライバシーと権限
-• データ収集なし、アナリティクスなし、外部ネットワーク通信なし。
-• 要求する権限は declarativeNetRequestWithHostAccess、activeTab（ツールバーアイコンを押したときに現在のタブを確認・転送するため）、および duckduckgo.com と www.duckduckgo.com に限定したホストアクセスのみです。閲覧履歴の権限は要求しません。
+• データ収集なし、アナリティクスなし、外部へのネットワーク通信なし。
+• 要求する権限は declarativeNetRequestWithHostAccess、activeTab（ツールバーアイコンをクリックして現在のタブを確認・転送するときに使用）、duckduckgo.com と www.duckduckgo.com に限定したホストアクセスのみです。閲覧履歴の権限は要求しません。

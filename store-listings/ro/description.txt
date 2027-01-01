@@ -3,14 +3,14 @@ Start Redirect (Neoficial) trimite vizitele de pe duckduckgo.com și www.duckduc
 Aceasta este o extensie open-source independentă. Nu este afiliată, sponsorizată sau aprobată de DuckDuckGo, Inc.
 
 De ce start.duckduckgo.com?
-start.duckduckgo.com rulează pe o origine separată de duckduckgo.com, astfel încât setările salvate pe duckduckgo.com pot să nu se transfere. Folosește această extensie dacă preferi să cauți pe start.duckduckgo.com fără să modifici manual bara de adrese sau să păstrezi un marcaj separat.
+start.duckduckgo.com rulează pe o origine separată de duckduckgo.com, astfel încât setările salvate pe duckduckgo.com ar putea să nu fie preluate. Folosește această extensie dacă preferi să cauți pe start.duckduckgo.com fără să modifici manual bara de adrese sau să păstrezi un marcaj separat.
 
 Cum funcționează
-• Redirecționare statică de rețea (declarativeNetRequestWithHostAccess): Rescrie cererea principală înainte ca duckduckgo.com să se încarce, fără pâlpâire, fără worker în fundal și fără o intrare în plus la butonul Înapoi.
+• Redirecționare statică de rețea (declarativeNetRequestWithHostAccess): Rescrie cererile de pagină de nivel superior înainte ca duckduckgo.com să se încarce, fără clipirea paginii, fără worker în fundal și fără o intrare suplimentară în istoricul butonului Înapoi.
 • Potrivire exactă a domeniului: Sunt rescrise doar duckduckgo.com și www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com și cadrele secundare rămân neatinse.
 • Trecere automată la HTTPS: Vizitele http:// pe duckduckgo.com sau www.duckduckgo.com sunt redirecționate la https://start.duckduckgo.com.
-• Stare clară a accesului: Dacă accesul la site este oprit (de exemplu în Firefox sau în Chrome pe modul „La clic”), fereastra popup te anunță și oferă un buton pentru activare.
+• Stare clară a accesului: Dacă accesul la site este oprit (de exemplu în Firefox sau când accesul la site în Chrome este setat pe „La clic”), popup-ul din bara de instrumente te anunță și îți oferă un buton pentru activare.
 
 Confidențialitate și permisiuni
-• Zero colectare de date, zero analitice și nicio cerere de rețea externă.
+• Zero colectare de date, fără instrumente de analiză și nicio cerere de rețea externă.
 • Solicită doar declarativeNetRequestWithHostAccess, activeTab (când apeși pictograma pentru a verifica sau redirecționa fila curentă) și acces limitat la duckduckgo.com și www.duckduckgo.com. Nu solicită permisiune pentru istoricul de navigare.

@@ -1,7 +1,7 @@
 {
   "locale": "nl",
-  "name": "Start Redirect (Onofficieel)",
-  "summary": "Onofficiële tool die duckduckgo.com en www.duckduckgo.com naar start.duckduckgo.com stuurt met behoud van pad en query.",
+  "name": "Start Redirect (niet-officieel)",
+  "summary": "Niet-officiële tool die duckduckgo.com en www.duckduckgo.com naar start.duckduckgo.com doorstuurt met behoud van pad, query en hash.",
   "description_file": "description.txt",
   "policy_revision": "2026-12-26.v2",
   "en_source_sha256": "30e05699aa8d835ede33790c9f0640a4371abe01058b9a412c2c122fa97232f1"

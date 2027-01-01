@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "非官方工具：将 duckduckgo.com 和 www.duckduckgo.com 重定向到 start.duckduckgo.com，完整保留路径和搜索参数。",
+    "message": "非官方工具：将 duckduckgo.com 和 www.duckduckgo.com 重定向到 start.duckduckgo.com，并保留路径、查询参数和锚点。",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -20,7 +20,7 @@
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
-    "message": "正在将此标签页重定向至 start.duckduckgo.com…",
+    "message": "正在将当前标签页重定向至 start.duckduckgo.com…",
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "将 $APEX_HOST$ 与 $WWW_HOST$ 重定向到 $TARGET_HOST$，保留路径、查询与片段。",
+    "message": "将 $APEX_HOST$ 与 $WWW_HOST$ 改写为 $TARGET_HOST$，保留路径、查询参数与片段。",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "独立扩展程序，与 DuckDuckGo, Inc. 无关，未获其背书或认可。",
+    "message": "独立扩展程序，与 DuckDuckGo, Inc. 无隶属关系，亦未获其认可。",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

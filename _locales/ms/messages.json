@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Alat tidak rasmi: mengalih duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com dengan laluan dan carian kekal.",
+    "message": "Alat tidak rasmi: mengalihkan duckduckgo.com dan www.duckduckgo.com ke start.duckduckgo.com; laluan, pertanyaan dan hash kekal.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -32,11 +32,11 @@
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
-    "message": "Peraturan pengalihan",
+    "message": "Pemetaan pengalihan",
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Mengalihkan $APEX_HOST$ dan $WWW_HOST$ ke $TARGET_HOST$ dengan laluan, pertanyaan dan hash kekal.",
+    "message": "Menulis semula $APEX_HOST$ dan $WWW_HOST$ kepada $TARGET_HOST$ sambil mengekalkan laluan, pertanyaan dan serpihan.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Sambungan bebas. Tidak bergabung atau disokong oleh DuckDuckGo, Inc.",
+    "message": "Sambungan bebas. Tiada kaitan dengan DuckDuckGo, Inc. dan tidak disokong olehnya.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

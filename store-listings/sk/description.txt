@@ -6,11 +6,11 @@ Prečo používať start.duckduckgo.com?
 start.duckduckgo.com funguje na oddelenom pôvode od duckduckgo.com, takže nastavenia uložené na duckduckgo.com sa nemusia preniesť. Použite toto rozšírenie, ak uprednostňujete vyhľadávanie na start.duckduckgo.com bez ručného upravovania adresného riadka či osobitnej záložky.
 
 Ako to funguje
-• Statické sieťové presmerovanie (declarativeNetRequestWithHostAccess): Prepíše hlavnú požiadavku ešte pred načítaním duckduckgo.com, bez prebliknutia stránky, bez skriptu na pozadí a bez záznamu navyše v tlačidle Späť.
+• Statické sieťové presmerovanie (declarativeNetRequestWithHostAccess): Prepíše hlavnú požiadavku ešte pred načítaním duckduckgo.com, bez prebliknutia stránky, bez skriptu na pozadí a bez ďalšej položky v histórii tlačidla Späť.
 • Presná zhoda hostiteľa: Prepisujú sa iba duckduckgo.com a www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com a vnorený obsah zostávajú nedotknuté.
 • Automatický prechod na HTTPS: Bežné návštevy http:// na duckduckgo.com alebo www.duckduckgo.com sa presmerujú na https://start.duckduckgo.com.
-• Jasný stav prístupu k webu: Ak je prístup k doméne vypnutý (napríklad vo Firefoxe alebo v Chrome v režime „Po kliknutí“), vyskakovacie okno na to upozorní a ponúkne tlačidlo na zapnutie.
+• Jasný stav prístupu k webu: Ak je prístup k lokalite vypnutý (napríklad vo Firefoxe alebo v Chrome v režime „Po kliknutí“), vyskakovacie okno na to upozorní a ponúkne tlačidlo na zapnutie.
 
 Súkromie a povolenia
 • Žiadny zber údajov, žiadna analytika a žiadne externé sieťové požiadavky.
-• Vyžaduje iba declarativeNetRequestWithHostAccess, activeTab (po kliknutí na ikonu na kontrolu alebo presmerovanie aktuálnej karty) a prístup obmedzený na duckduckgo.com a www.duckduckgo.com. Nevyžaduje povolenie na históriu prehliadania.
+• Vyžaduje iba declarativeNetRequestWithHostAccess, activeTab (po kliknutí na ikonu na paneli nástrojov na kontrolu alebo presmerovanie aktuálnej karty) a prístup obmedzený na duckduckgo.com a www.duckduckgo.com. Nevyžaduje povolenie na históriu prehliadania.

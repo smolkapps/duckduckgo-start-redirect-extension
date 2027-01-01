@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "တရားဝင်မဟုတ်သောကိရိယာ- duckduckgo.com နှင့် www.duckduckgo.com ကို လမ်းကြောင်းနှင့်ရှာဖွေမှုမပျက် start.duckduckgo.com သို့လွှဲ။",
+    "message": "တရားဝင်မဟုတ်သောကိရိယာ- duckduckgo.com နှင့် www.duckduckgo.com ကို လမ်းကြောင်း၊ query၊ hash မပျက် start.duckduckgo.com သို့လွှဲ။",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "ဝဘ်ဆိုက်ခွင့်ပြုချက် ပိတ်ထားသည်။ duckduckgo.com လွှဲရန် ခွင့်ပြုပါ။",
+    "message": "ဝဘ်ဆိုက်ခွင့်ပြုချက် ပိတ်ထားသည်။ duckduckgo.com ကို လွှဲနိုင်ရန် ခွင့်ပြုပါ။",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "$APEX_HOST$ နှင့် $WWW_HOST$ ကို လမ်းကြောင်း၊ ရှာဖွေမှုနှင့် အပိုင်းမပျက်ဘဲ $TARGET_HOST$ သို့ လွှဲသည်။",
+    "message": "$APEX_HOST$ နှင့် $WWW_HOST$ ကို URL လမ်းကြောင်း၊ query နှင့် fragment (#) မပျက်ဘဲ $TARGET_HOST$ သို့ ပြောင်းလဲပေးသည်။",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "သီးခြား extension ဖြစ်သည်။ DuckDuckGo, Inc. နှင့် ဆက်နွယ်မှု သို့မဟုတ် ထောက်ခံချက် မရှိပါ။",
+    "message": "သီးခြား extension ဖြစ်သည်။ DuckDuckGo, Inc. နှင့် ဆက်နွယ်မှုမရှိသလို ၎င်း၏ ထောက်ခံချက်လည်း မရှိပါ။",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

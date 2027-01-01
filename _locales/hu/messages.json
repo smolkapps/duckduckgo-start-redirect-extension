@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Nem hivatalos eszköz: a duckduckgo.com és www.duckduckgo.com utat és keresést megtartva a start.duckduckgo.com címre küldi.",
+    "message": "Nem hivatalos: a duckduckgo.com és www.duckduckgo.com címet start.duckduckgo.com-ra irányítja, utat, lekérdezést, hasht megtartva.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -16,7 +16,7 @@
     "description": "Heading and document title of the toolbar status popup."
   },
   "statusActive": {
-    "message": "Aktív. A duckduckgo.com látogatások a start.duckduckgo.com címre irányulnak.",
+    "message": "Aktív. A duckduckgo.com címet a start.duckduckgo.com címre irányítja át.",
     "description": "Popup status line when host access is granted and the extension is standing by."
   },
   "statusRedirecting": {
@@ -24,7 +24,7 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "A webhely-hozzáférés ki van kapcsolva. Engedélyezd a duckduckgo.com átirányításához.",
+    "message": "A webhely-hozzáférés ki van kapcsolva. Engedélyezd a hozzáférést a duckduckgo.com átirányításához.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Független bővítmény. Nem áll kapcsolatban a DuckDuckGo, Inc.-vel, és nem az ő jóváhagyásukkal készült.",
+    "message": "Független bővítmény. A DuckDuckGo, Inc. nem áll kapcsolatban vele, és nem is támogatja.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

@@ -1,16 +1,16 @@
-Start Redirect (Epävirallinen) ohjaa käynnit osoitteista duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com säilyttäen polun, hakulausekkeen, parametrit ja ankkuriosan sellaisenaan.
+Start Redirect (epävirallinen) ohjaa käynnit osoitteista duckduckgo.com ja www.duckduckgo.com osoitteeseen start.duckduckgo.com säilyttäen polun, hakulausekkeen, parametrit ja ankkuriosan ennallaan.
 
-Tämä on itsenäinen avoimen lähdekoodin laajennus. Se ei ole sidoksissa DuckDuckGo, Inc:iin eikä sen tukema tai hyväksymä.
+Tämä on itsenäinen avoimen lähdekoodin laajennus. Se ei ole sidoksissa yhtiöön DuckDuckGo, Inc., eikä yhtiö ole sponsoroinut tai hyväksynyt sitä.
 
 Miksi käyttää osoitetta start.duckduckgo.com?
-start.duckduckgo.com toimii eri alkuperässä kuin duckduckgo.com, joten duckduckgo.com-sivustolle tallennetut asetukset eivät välttämättä siirry mukana. Käytä tätä laajennusta, jos haluat tehdä haut osoitteessa start.duckduckgo.com muokkaamatta osoiteriviä käsin tai ylläpitämättä erillistä kirjanmerkkiä.
+start.duckduckgo.com on selaimen kannalta eri alkuperä (origin) kuin duckduckgo.com, joten duckduckgo.com-sivustolle tallennetut asetukset eivät välttämättä siirry mukana. Laajennus sopii, jos haluat hakea osoitteessa start.duckduckgo.com muokkaamatta osoiteriviä käsin ja ilman erillistä kirjanmerkkiä.
 
 Näin se toimii
-• Staattinen verkkotason ohjaus (declarativeNetRequestWithHostAccess): Muuttaa pääsivun pyynnön ennen kuin duckduckgo.com ehtii latautua, ilman sivun välähdystä, ilman taustatyöntekijää ja ilman ylimääräistä merkintää Takaisin-painikkeen historiassa.
-• Tarkka isäntänimen täsmäys: Vain duckduckgo.com ja www.duckduckgo.com ohjataan. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com sekä alakehykset jäävät koskemattomiksi.
-• Automaattinen HTTPS-päivitys: Salaamatonta http://-osoitetta käyttävät käynnit osoitteisiin duckduckgo.com tai www.duckduckgo.com ohjataan osoitteeseen https://start.duckduckgo.com.
-• Selkeä käyttöoikeustila: Jos sivuston käyttöoikeus on pois päältä (esimerkiksi Firefoxissa tai Chromen "Klikattaessa"-tilassa), ponnahdusikkuna kertoo siitä ja tarjoaa painikkeen oikeuden myöntämiseen.
+• Staattinen verkkotason ohjaus (declarativeNetRequestWithHostAccess): muuttaa ylätason sivupyynnöt ennen kuin duckduckgo.com latautuu – ei sivun välähdystä, ei taustaprosessia eikä ylimääräistä merkintää Takaisin-painikkeen historiaan.
+• Tarkka isäntänimen täsmäys: vain duckduckgo.com ja www.duckduckgo.com ohjataan. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com ja alakehykset jäävät ennalleen.
+• Automaattinen HTTPS-päivitys: salaamattomat http://-käynnit osoitteisiin duckduckgo.com tai www.duckduckgo.com ohjataan osoitteeseen https://start.duckduckgo.com.
+• Selkeä käyttöoikeustila: jos sivuston käyttöoikeus on pois päältä (esimerkiksi Firefoxissa tai kun Chromen sivuston käyttöoikeudeksi on valittu ”Klikattaessa”), työkalupalkin ponnahdusikkuna kertoo siitä ja tarjoaa painikkeen oikeuden myöntämiseen.
 
 Tietosuoja ja käyttöoikeudet
 • Ei tiedonkeruuta, ei analytiikkaa eikä ulkoisia verkkopyyntöjä.
-• Pyytää vain oikeudet declarativeNetRequestWithHostAccess, activeTab (kun napsautat kuvaketta nykyisen välilehden tarkistamiseksi tai ohjaamiseksi) sekä isäntäoikeuden osoitteisiin duckduckgo.com ja www.duckduckgo.com. Selaushistorian lukuoikeutta ei pyydetä.
+• Pyytää vain oikeudet declarativeNetRequestWithHostAccess ja activeTab (kun napsautat työkalupalkin kuvaketta nykyisen välilehden tarkistamiseksi tai ohjaamiseksi) sekä isäntäoikeuden osoitteisiin duckduckgo.com ja www.duckduckgo.com. Selaushistorian lukuoikeutta ei pyydetä.

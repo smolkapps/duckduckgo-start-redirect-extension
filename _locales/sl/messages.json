@@ -4,7 +4,7 @@
     "description": "Extension name displayed in the browser toolbar, extensions manager, and web store (max 45 characters, brand-independent)."
   },
   "appDesc": {
-    "message": "Neuradno orodje: preusmeri duckduckgo.com in www.duckduckgo.com na start.duckduckgo.com ter ohrani pot in poizvedbo.",
+    "message": "Neuradno orodje, ki preusmeri duckduckgo.com in www.duckduckgo.com na start.duckduckgo.com ter ohrani pot, poizvedbo in fragment.",
     "description": "Short extension description shown in manifest.json and store summaries (max 132 characters)."
   },
   "actionTitle": {
@@ -24,11 +24,11 @@
     "description": "Popup status line shown briefly if the active tab is on duckduckgo.com and is being redirected."
   },
   "statusNeedsAccess": {
-    "message": "Dostop do spletnega mesta je izklopljen. Dovolite dostop za preusmeritev duckduckgo.com.",
+    "message": "Dostop do spletnega mesta je izklopljen. Dovolite dostop, da se duckduckgo.com preusmeri.",
     "description": "Popup warning line shown when required host permissions for duckduckgo.com are not granted."
   },
   "grantAccessButton": {
-    "message": "Dovoli dostop do mesta",
+    "message": "Dovoli dostop do spletnega mesta",
     "description": "Button label requesting host permissions for duckduckgo.com and www.duckduckgo.com."
   },
   "flowAriaLabel": {
@@ -36,7 +36,7 @@
     "description": "Accessible aria-label for the duckduckgo.com -> start.duckduckgo.com mapping card."
   },
   "popupFooter": {
-    "message": "Preusmeri $APEX_HOST$ in $WWW_HOST$ na $TARGET_HOST$ ter ohrani pot, poizvedbo in del URL-ja.",
+    "message": "Prepiše $APEX_HOST$ in $WWW_HOST$ v $TARGET_HOST$ ter ohrani pot, poizvedbo in fragment.",
     "description": "Popup footer note summarizing the exact hosts rewritten and confirming path, query, and fragment preservation.",
     "placeholders": {
       "apex_host": {
@@ -54,7 +54,7 @@
     }
   },
   "unofficialNotice": {
-    "message": "Neodvisna razširitev. Ni povezana s podjetjem DuckDuckGo, Inc. in nima njegove podpore.",
+    "message": "Neodvisna razširitev. Ni povezana s podjetjem DuckDuckGo, Inc., ki je tudi ne podpira.",
     "description": "Explicit non-affiliation notice shown in the popup footer stating this extension is independent of DuckDuckGo, Inc."
   }
 }

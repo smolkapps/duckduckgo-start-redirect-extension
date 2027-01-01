@@ -3,13 +3,13 @@ Start Redirect (Inofficiell) skickar besök från duckduckgo.com och www.duckduc
 Detta är ett oberoende tillägg med öppen källkod. Det har ingen koppling till och är varken sponsrat eller godkänt av DuckDuckGo, Inc.
 
 Varför använda start.duckduckgo.com?
-start.duckduckgo.com körs på ett separat ursprung från duckduckgo.com, så webbplatsinställningar som sparats på duckduckgo.com följer kanske inte med. Använd tillägget om du föredrar att söka på start.duckduckgo.com utan att ändra adressfältet manuellt eller ha ett eget bokmärke.
+start.duckduckgo.com körs på en separat origin från duckduckgo.com, så webbplatsinställningar som sparats på duckduckgo.com följer kanske inte med. Använd tillägget om du föredrar att söka på start.duckduckgo.com utan att ändra adressfältet manuellt eller hålla reda på ett eget bokmärke.
 
 Så fungerar det
-• Statisk nätverksomdirigering (declarativeNetRequestWithHostAccess): Skriver om huvudsidans begäran innan duckduckgo.com laddas, utan sidblink, utan bakgrundsscript och utan extra poster i Bakåt-knappens historik.
+• Statisk nätverksomdirigering (declarativeNetRequestWithHostAccess): Skriver om förfrågningar på översta nivån innan duckduckgo.com laddas, utan att sidan blinkar till, utan bakgrundsskript och utan extra poster i Bakåt-knappens historik.
 • Exakt värdmatchning: Endast duckduckgo.com och www.duckduckgo.com skrivs om. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com och underordnade ramar lämnas orörda.
-• Automatisk HTTPS-uppgradering: Vanliga http://-besök till duckduckgo.com eller www.duckduckgo.com går direkt till https://start.duckduckgo.com.
-• Tydlig behörighetsstatus: Om webbplatsåtkomst är avstängd (till exempel i Firefox eller i Chrome med inställningen "Vid klick") visar popupen det och ger en knapp för att slå på åtkomsten.
+• Automatisk HTTPS-uppgradering: Oskyddade http://-besök på duckduckgo.com eller www.duckduckgo.com omdirigeras till https://start.duckduckgo.com.
+• Tydlig status för webbplatsåtkomst: Om webbplatsåtkomst är avstängd (till exempel i Firefox eller i Chrome med inställningen "Vid klick") visar popupen det och ger en knapp för att slå på åtkomsten.
 
 Integritet och behörigheter
 • Ingen datainsamling, ingen analys och inga externa nätverksanrop.

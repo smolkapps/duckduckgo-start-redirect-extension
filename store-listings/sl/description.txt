@@ -6,9 +6,9 @@ Zakaj uporabljati start.duckduckgo.com?
 start.duckduckgo.com deluje na ločenem izvoru od duckduckgo.com, zato se nastavitve, shranjene na duckduckgo.com, morda ne bodo prenesle. Uporabite to razširitev, če raje iščete na start.duckduckgo.com brez ročnega urejanja naslovne vrstice ali posebnega zaznamka.
 
 Kako deluje
-• Statična omrežna preusmeritev (declarativeNetRequestWithHostAccess): Prepiše zahtevo glavne strani, še preden se duckduckgo.com naloži, brez utripanja, brez delavca v ozadju in brez odvečnega vnosa za gumb Nazaj.
+• Statična omrežna preusmeritev (declarativeNetRequestWithHostAccess): Prepiše zahteve za najvišjo raven strani, še preden se duckduckgo.com naloži, brez utripanja, brez delavca v ozadju in brez odvečnega vnosa za gumb Nazaj.
 • Natančno ujemanje gostitelja: Prepišeta se samo duckduckgo.com in www.duckduckgo.com. start.duckduckgo.com, html.duckduckgo.com, lite.duckduckgo.com, links.duckduckgo.com in podokvirji ostanejo nedotaknjeni.
-• Samodejni prehod na HTTPS: Navadni obiski http:// na duckduckgo.com ali www.duckduckgo.com se preusmerijo na https://start.duckduckgo.com.
+• Samodejni prehod na HTTPS: Obiski prek navadnega http:// na duckduckgo.com ali www.duckduckgo.com se preusmerijo na https://start.duckduckgo.com.
 • Jasno stanje dostopa: Če je dostop do mesta izklopljen (na primer v Firefoxu ali v Chromu pri možnosti »Ob kliku«), pojavno okno na to opozori in ponudi gumb za vklop.
 
 Zasebnost in dovoljenja
